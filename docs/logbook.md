@@ -3200,3 +3200,31 @@ edit view does with a stored rule, so `alerts.js` shows the asset field and the
 asset button's label on open. Not an edit: `editing` stays unset and the form
 posts to the create URL. A non-numeric `asset_id` is ignored. Every tier keeps
 priced rules, so the subject is always one the reader may choose.
+
+## inhouse/dustsweep/static/dustsweep/dustsweep.js: leaving app opt-ins (requests #27, #15, 2026-11-30)
+
+The engine's plan (`core/sweep.py`, engine 37e7b3c) now carries `apps`,
+`apps_summary`, `apps_unavailable`, `refused_apps`, and once no holding is
+next a `next` of kind `leave`: CloseOut or ClearState calls, simulated by the
+engine first (a refused CloseOut falls back to ClearState, user's decision;
+backend docs/logbook.md the same date). The widget view forwards the body
+unchanged, so `excluded_apps` needs no server change.
+
+- **`leaveProblems` checks the bytes against the plan's `apps`,** as
+  `closeOutProblems` does for holdings: every transaction an `appl` from the
+  swept account to a listed app, once, with the listed on-completion (2
+  CloseOut, 3 ClearState), no args, references, programs, rekey or payment
+  fields (`LEAVE_FORBIDDEN_FIELDS`), fee at most `MAX_CLOSE_OUT_FEE`. An opt-in
+  releases at least 100,000, so that bound keeps its "nine tenths come back"
+  property. `kind` is from the same response, so an app group labelled
+  `close` still meets `closeOutProblems` and is refused there (tested).
+- App lines render after the holdings, under "App opt-ins", with their own
+  choice map (`appChoices`; app and asset ids share no namespace) and a keep
+  checkbox on leavable ones only. Only unticked ones are sent, as
+  `excluded_apps`.
+- The summary strip adds the apps' recoverable, fees and prompts in
+  (`combined`) and an "Apps" figure only when the plan has leavable ones, so
+  an older engine's plan renders exactly as before.
+- Fixtures are algosdk-encoded (`tests/javascript/make_leave_fixtures.py` ->
+  `leave-groups.json`).
+- No new CSS: the badges reuse the `close` and `keep` tones.

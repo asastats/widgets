@@ -501,6 +501,107 @@ function closeOutProblems(encoded, address, described) {
   return problems;
 }
 
+/** On-completion codes a leave group may carry, by the plan's `action`. */
+var APP_ON_COMPLETE = { close: 2, clear: 3 };
+
+/** Fields leaving an opt-in never needs (args, references, programs, rekey, payments). */
+var LEAVE_FORBIDDEN_FIELDS = [
+  "apaa", "apat", "apfa", "apas", "apbx", "al", "apap", "apsu", "apgs", "apls",
+  "apep", "rekey", "close", "amt", "rcv",
+];
+
+/** Return the plan's app lines that are shaped like app lines. */
+function planApps(described) {
+  if (!Array.isArray(described)) return [];
+
+  return described.filter(function (one) {
+    return one && typeof one === "object" && one.id != null;
+  });
+}
+
+/**
+ * Return every way a leave group differs from the apps it claims to leave.
+ *
+ * Each transaction must be an app call from the swept account to a listed app,
+ * once, with that app's CloseOut or ClearState and nothing else (requests #27,
+ * #15; docs/logbook.md). The fee bound is `MAX_CLOSE_OUT_FEE`: an opt-in
+ * releases at least what a holding does.
+ *
+ * @param {Array<string>} encoded base64 msgpack transactions, in group order
+ * @param {string} address the account being swept
+ * @param {Array<Object>} described the plan's apps for this group
+ * @returns {Array<string>} problems, empty when the group is what it claimed
+ */
+function leaveProblems(encoded, address, described) {
+  var problems = [];
+  var owner = addressToBytes(address);
+  if (!owner) return ["the address being swept is unreadable"];
+
+  if (!Array.isArray(encoded) || encoded.length === 0) {
+    return ["the group carries no transactions"];
+  }
+
+  if (encoded.length > CLOSE_OUTS_PER_GROUP) {
+    problems.push(
+      "the group carries " + encoded.length + " transactions, over the limit of " +
+        CLOSE_OUTS_PER_GROUP
+    );
+  }
+
+  var expected = {};
+  planApps(described).forEach(function (one) {
+    expected[one.id] = APP_ON_COMPLETE[one.action];
+  });
+  var seen = {};
+
+  encoded.forEach(function (raw, index) {
+    var where = "transaction " + (index + 1) + " ";
+    var txn;
+    try {
+      txn = decodeMsgpack(b64ToBytes(raw));
+    } catch (error) {
+      txn = null;
+    }
+    if (!txn || typeof txn !== "object") {
+      problems.push(where + "could not be decoded");
+      return;
+    }
+
+    if (txn.type !== "appl") {
+      problems.push(where + "is a " + txn.type + ", not an app call");
+      return;
+    }
+
+    if ((Number(txn.fee) || 0) > MAX_CLOSE_OUT_FEE) {
+      problems.push(
+        where + "pays a fee of " + algo(txn.fee) + " ALGO, over the limit of " +
+          algo(MAX_CLOSE_OUT_FEE) + " ALGO"
+      );
+    }
+
+    if (!sameBytes(txn.snd, owner)) problems.push(where + "is not sent by you");
+
+    LEAVE_FORBIDDEN_FIELDS.forEach(function (field) {
+      if (txn[field] !== undefined) problems.push(where + "carries " + field);
+    });
+
+    var wanted = expected[txn.apid];
+    if (wanted === undefined) {
+      problems.push(where + "calls app " + txn.apid + ", which was not listed");
+      return;
+    }
+
+    if (seen[txn.apid]) problems.push(where + "calls app " + txn.apid + " twice");
+    seen[txn.apid] = true;
+
+    if ((txn.apan || 0) !== wanted) {
+      problems.push(where + "does not leave app " + txn.apid + " the way it was listed");
+    }
+  });
+
+  return problems;
+}
+
 /**
  * Return every forfeit destination the chain does not agree with.
  *
@@ -968,6 +1069,64 @@ function choicePayload(holdings, choices) {
   return { opted_in: optedIn, excluded: excluded };
 }
 
+/** Badges of an app opt-in the sweep can leave, by the plan's `action`. */
+var APP_ACTIONS = {
+  close: { label: "Close out", tone: "close" },
+  clear: { label: "Clear state", tone: "close" },
+};
+
+/** Return whether the sweep can leave this app opt-in. */
+function isLeavable(app) {
+  return Boolean(app) && Object.prototype.hasOwnProperty.call(APP_ACTIONS, app.action);
+}
+
+/** Return the badge an app opt-in wears. */
+function appBadge(app) {
+  return isLeavable(app) ? APP_ACTIONS[app.action] : INERT.keep;
+}
+
+/**
+ * @param {Object} app a plan app line
+ * @returns {{name: string, id: string}}
+ */
+function appLabels(app) {
+  var name = app && app.name;
+  if (!name) name = app && app.deleted ? "Deleted app" : "Unknown app";
+  return { name: name, id: "#" + (app && app.id != null ? app.id : "?") };
+}
+
+/**
+ * @param {Object} app a plan app line
+ * @param {Map} choices app id to the reader's explicit choice
+ * @returns {boolean} whether the sweep will leave it
+ */
+function isAppIncluded(app, choices) {
+  if (!isLeavable(app)) return false;
+  if (choices && choices.has(app.id)) return choices.get(app.id);
+  return true;
+}
+
+/**
+ * Return `excluded_apps`: the leavable opt-ins the reader unticked.
+ *
+ * @param {Array<Object>} apps the plan's apps
+ * @param {Map} choices app id to the reader's explicit choice
+ * @returns {{excluded_apps: Array<number>}}
+ */
+function appChoicePayload(apps, choices) {
+  var excluded = [];
+  (Array.isArray(apps) ? apps : []).forEach(function (app) {
+    if (isLeavable(app) && !isAppIncluded(app, choices)) excluded.push(app.id);
+  });
+  return { excluded_apps: excluded };
+}
+
+/** Return the app opt-ins a filter should show. */
+function visibleApps(apps, filter) {
+  var all = Array.isArray(apps) ? apps : [];
+  return filter === "all" ? all.slice() : all.filter(isLeavable);
+}
+
 /**
  * Return the holdings a filter should show.
  *
@@ -1104,6 +1263,14 @@ async function signAction(action, address, bridge, routerApp) {
     return await bridge.signAndSendPartial(partialGroup(action));
   }
 
+  if (action.kind === "leave") {
+    var leaving = leaveProblems(action.transactions, address, action.apps);
+    if (leaving.length) {
+      throw new Error("This group was refused: " + leaving.join("; "));
+    }
+    return await bridge.signAndSend(action.transactions.map(b64ToBytes), {});
+  }
+
   var problems = closeOutProblems(action.transactions, address, action.holdings);
   if (!problems.length) {
     // Only once the group is structurally what it claimed, because this half
@@ -1232,15 +1399,33 @@ function algo(microalgo) {
  * @returns {Array<{label: string, value: string}>}
  */
 function summaryFigures(plan) {
-  var summary = (plan && plan.summary) || {};
+  var summary = combined(plan);
   var swept =
     (summary.close || 0) + (summary.forfeit || 0) + (summary.convert || 0);
-  return [
+  var figures = [
     { label: "You recover", value: algo(summary.recoverable) + " ALGO" },
     { label: "Network fees", value: algo(summary.fees) + " ALGO" },
     { label: "Signatures", value: String(summary.prompts || 0) },
     { label: "Holdings", value: String(swept) },
   ];
+  if (summary.apps) figures.push({ label: "Apps", value: String(summary.apps) });
+  return figures;
+}
+
+/**
+ * Return the plan's holdings summary with its app opt-ins added in.
+ *
+ * @param {Object} plan the engine's answer
+ * @returns {Object} the summary; `apps` counts the opt-ins it will leave
+ */
+function combined(plan) {
+  var summary = Object.assign({}, (plan && plan.summary) || {});
+  var apps = (plan && plan.apps_summary) || {};
+  summary.recoverable = (summary.recoverable || 0) + (apps.recoverable || 0);
+  summary.fees = (summary.fees || 0) + (apps.fees || 0);
+  summary.prompts = (summary.prompts || 0) + (apps.prompts || 0);
+  summary.apps = apps.leavable || 0;
+  return summary;
 }
 
 /**
@@ -1250,7 +1435,7 @@ function summaryFigures(plan) {
  * @returns {string} a sentence
  */
 function summarise(plan) {
-  var summary = (plan && plan.summary) || {};
+  var summary = combined(plan);
   if (!plan || !plan.next) {
     return summary.unpriced
       ? "Nothing to sweep. " + summary.unpriced +
@@ -1292,7 +1477,7 @@ function ctaLabel(plan) {
  * @returns {string}
  */
 function progressLabel(plan, signed) {
-  var remaining = ((plan && plan.summary) || {}).prompts || 0;
+  var remaining = combined(plan).prompts;
   if (!remaining && !signed) return "";
 
   return "Signature " + (signed + 1) + " of " + (signed + remaining);
@@ -1331,6 +1516,7 @@ function state(routerApp) {
     address: "",
     plan: null,
     choices: new Map(),
+    appChoices: new Map(),
     filter: "sweeping",
     threshold: 1,
     signed: 0,
@@ -1492,6 +1678,7 @@ async function reload(modal, planUrl, current) {
     current.plan = await fetchPlan(planUrl, current.address, {
       threshold_algo: current.threshold,
       ...choicePayload(current.plan && current.plan.holdings, current.choices),
+      ...appChoicePayload(current.plan && current.plan.apps, current.appChoices),
     });
     render(modal, current);
   } catch (error) {
@@ -1562,6 +1749,27 @@ function degradedNotice(plan) {
     );
   }
 
+  if (plan.apps_unavailable) {
+    return "App opt-ins cannot be left right now. " + plan.apps_unavailable;
+  }
+
+  var refused = (Array.isArray(plan.refused_apps) ? plan.refused_apps : []).filter(
+    function (one) {
+      return one && one.app != null;
+    }
+  );
+  if (refused.length) {
+    return (
+      "Kept, because the app refused to be left: " +
+      refused
+        .map(function (one) {
+          return "#" + one.app;
+        })
+        .join(", ") +
+      "."
+    );
+  }
+
   return "";
 }
 
@@ -1573,8 +1781,9 @@ function renderLines(modal, current) {
     (current.plan && current.plan.holdings) || [],
     current.filter
   );
+  var apps = visibleApps(current.plan && current.plan.apps, current.filter);
 
-  if (!holdings.length) {
+  if (!holdings.length && !apps.length) {
     var empty = document.createElement("p");
     empty.className = "dustsweep-empty";
     empty.textContent =
@@ -1585,12 +1794,77 @@ function renderLines(modal, current) {
     return;
   }
 
-  var list = document.createElement("ul");
-  list.className = "dustsweep-lines";
-  holdings.forEach(function (holding) {
-    list.appendChild(renderLine(holding, current));
-  });
-  panel.appendChild(list);
+  if (holdings.length) {
+    var list = document.createElement("ul");
+    list.className = "dustsweep-lines";
+    holdings.forEach(function (holding) {
+      list.appendChild(renderLine(holding, current));
+    });
+    panel.appendChild(list);
+  }
+
+  // after the holdings, in the order the sweep leaves them
+  if (apps.length) {
+    var heading = document.createElement("p");
+    heading.className = "dustsweep-micro";
+    heading.textContent = "App opt-ins";
+    var appsList = document.createElement("ul");
+    appsList.className = "dustsweep-lines";
+    apps.forEach(function (app) {
+      appsList.appendChild(renderAppLine(app, current));
+    });
+    panel.append(heading, appsList);
+  }
+}
+
+/* istanbul ignore next -- DOM wiring */
+function renderAppLine(app, current) {
+  var row = document.createElement("li");
+  row.className = "dustsweep-line";
+  row.dataset.app = String(app.id);
+
+  var labels = appLabels(app);
+  var named = document.createElement("span");
+  named.className = "dustsweep-line-asset";
+  var unit = document.createElement("span");
+  unit.className = "dustsweep-line-unit";
+  unit.textContent = labels.name;
+  var appId = document.createElement("span");
+  appId.className = "dustsweep-line-id";
+  appId.textContent = labels.id;
+  named.append(unit, appId);
+
+  var tone = appBadge(app);
+  var badge = document.createElement("span");
+  badge.className = "dustsweep-badge dustsweep-badge-" + tone.tone;
+  badge.textContent = tone.label;
+
+  var value = document.createElement("span");
+  value.className = "dustsweep-line-value";
+  value.textContent = algo(app.minimum);
+
+  var reason = document.createElement("span");
+  reason.className = "dustsweep-line-reason";
+  reason.textContent = app.why || "";
+
+  row.append(named, badge, value, reason);
+
+  if (isLeavable(app)) {
+    var toggle = document.createElement("label");
+    toggle.className = "dustsweep-line-toggle";
+    var box = document.createElement("input");
+    box.type = "checkbox";
+    box.className = "dustsweep-line-include";
+    box.checked = isAppIncluded(app, current.appChoices);
+    box.addEventListener("change", function () {
+      current.appChoices.set(app.id, box.checked);
+      current.dirty = true;
+    });
+    toggle.appendChild(box);
+    row.insertBefore(toggle, value);
+  }
+
+  return row;
 }
 
 /* istanbul ignore next -- DOM wiring */
@@ -1730,8 +2004,20 @@ if (typeof module !== "undefined" && module.exports) {
     MAX_GROUP_FEE: MAX_GROUP_FEE,
     ROUTER_APP_ID: ROUTER_APP_ID,
     addressToBytes: addressToBytes,
+    APP_ACTIONS: APP_ACTIONS,
+    APP_ON_COMPLETE: APP_ON_COMPLETE,
+    LEAVE_FORBIDDEN_FIELDS: LEAVE_FORBIDDEN_FIELDS,
     algo: algo,
+    appBadge: appBadge,
+    appChoicePayload: appChoicePayload,
+    appLabels: appLabels,
     assetLabels: assetLabels,
+    combined: combined,
+    isAppIncluded: isAppIncluded,
+    isLeavable: isLeavable,
+    leaveProblems: leaveProblems,
+    planApps: planApps,
+    visibleApps: visibleApps,
     b64ToBytes: b64ToBytes,
     badgeFor: badgeFor,
     choicePayload: choicePayload,
