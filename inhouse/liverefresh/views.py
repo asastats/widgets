@@ -393,7 +393,9 @@ def _named_positions(payload):
         kind = fields.get("type") or ""
         name = fields.get("name") or ""
         band = (
-            "balance"
+            "stable"
+            if position.get("category") == "stable"
+            else "balance"
             if kind == "Balance"
             else "staked"
             if kind == "Staked" and "farm" not in name

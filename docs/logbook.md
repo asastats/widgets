@@ -3144,3 +3144,11 @@ separates them; inside the `<p>` the minifier keeps one space.
 The refusals that sent readers to `/subscriptions/` go through
 `core.appclient.subscriptions_redirect`, because that page is a 404 in the app
 now (frontend logbook).
+
+### inhouse/liverefresh/views.py `_named_positions`: the "stable" band (2026-11-30)
+
+Request #24 (frontend logbook, same date). The classic fragment replaces the
+whole `.program-value` span, `data-cat` included, so the band computed here
+must agree with `position_band`: a position whose engine payload carries
+`category == "stable"` (engine a08d8d8, `_live_positions`) is "stable" whatever
+its program. An older engine sends no `category` and the old rule applies.

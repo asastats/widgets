@@ -2103,6 +2103,35 @@ class TestLiveRefreshReloadCooldown:
 
         assert [position["asset"] for position in named] == [5]
 
+    def test_liverefresh_a_stable_position_keeps_its_stable_band(self):
+        """The engine's `category` wins over the program, as `position_band`."""
+        from widgets.inhouse.liverefresh.views import _named_positions
+
+        published = {
+            "positions": [
+                {
+                    "asset": 31566704,
+                    "fields": {"type": "Balance"},
+                    "links": [],
+                    "value": 2.0,
+                    "amount": 2,
+                    "category": "stable",
+                },
+                {
+                    "asset": 5,
+                    "fields": {"type": "Balance"},
+                    "links": [],
+                    "value": 2.0,
+                    "amount": 2,
+                    "category": None,
+                },
+            ]
+        }
+
+        named = _named_positions(published)
+
+        assert [position["band"] for position in named] == ["stable", "balance"]
+
     def test_liverefresh_a_payload_without_positions_is_not_an_error(self, mocker):
         """An engine that predates this sends no `positions` at all, and the
         two services deploy separately - so that window is real."""
