@@ -3189,3 +3189,14 @@ by the CSS keyword for that curve. The frontend's Tailwind build scans
 utility, so the build emitted that utility for nobody. Any string in
 `widgets/`, this logbook included, that reads like a Tailwind class name ends up
 in `style.tw.css`, which is why the keyword is not spelled out here.
+
+## inhouse/alerts/views.py `AlertsView`: a price rule pre-filled for a watched asset (2026-11-30)
+
+The frontend's watchlist (#21, #22; frontend logbook, same date) has an "Alert
+me" button per row. It loads this page's alerts modal with
+`?asset_id=<id>&asset_unit=<unit>`, and `AlertsView` then puts an
+`AlertRuleForm` with `subject=asa_price` and that asset in the context, as the
+edit view does with a stored rule, so `alerts.js` shows the asset field and the
+asset button's label on open. Not an edit: `editing` stays unset and the form
+posts to the create URL. A non-numeric `asset_id` is ignored. Every tier keeps
+priced rules, so the subject is always one the reader may choose.

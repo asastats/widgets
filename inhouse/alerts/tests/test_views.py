@@ -369,6 +369,43 @@ class TestInhouseAlertsViewsModal:
         assert context["rules_capped"] is True
         assert context["more_rules_available"] is True
 
+    def test_inhouse_alerts_views_modal_opens_a_price_rule_for_a_watched_asset(
+        self, mocker
+    ):
+        reader = _reader(tier="Intro")
+        request = RequestFactory().get(
+            "/", {"asset_id": "31566704", "asset_unit": "USDC"}
+        )
+        request.user = reader
+        view = AlertsView()
+        view.request = request
+        view.bundle = "BUNDLEHASH"
+        view.addresses = "A" * 58
+        view.kwargs = {}
+
+        form = view.get_context_data()["form"]
+
+        assert form.initial == {
+            "subject": Subject.ASA_PRICE,
+            "asset_id": 31566704,
+            "asset_unit": "USDC",
+        }
+        assert form.address == "A" * 58
+        assert form.user == reader
+
+    def test_inhouse_alerts_views_modal_ignores_an_asset_that_is_not_a_number(
+        self, mocker
+    ):
+        reader = _reader(tier="Intro")
+        request = RequestFactory().get("/", {"asset_id": "-1"})
+        request.user = reader
+        view = AlertsView()
+        view.request = request
+        view.bundle = "BUNDLEHASH"
+        view.kwargs = {}
+
+        assert "form" not in view.get_context_data()
+
     def test_inhouse_alerts_views_modal_offers_the_top_tier_no_upgrade(self, mocker):
         """A Cluster reader at their cap already has the largest allowance sold.
 

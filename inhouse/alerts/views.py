@@ -214,6 +214,18 @@ class AlertsView(WidgetAccessMixin, AlertsContextMixin, TemplateView):
         """
         context = super().get_context_data(*args, **kwargs)
         context.update(self.alerts_context(self.bundle))
+        # `?asset_id=&asset_unit=`: opened from a watchlist row, a price rule.
+        asset_id = str(self.request.GET.get("asset_id", ""))
+        if asset_id.isdigit():
+            context["form"] = AlertRuleForm(
+                initial={
+                    "subject": Subject.ASA_PRICE,
+                    "asset_id": int(asset_id),
+                    "asset_unit": str(self.request.GET.get("asset_unit", ""))[:32],
+                },
+                user=self.request.user,
+                address=self.page,
+            )
         return context
 
     def test_func(self):
