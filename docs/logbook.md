@@ -3152,3 +3152,40 @@ whole `.program-value` span, `data-cat` included, so the band computed here
 must agree with `position_band`: a position whose engine payload carries
 `category == "stable"` (engine a08d8d8, `_live_positions`) is "stable" whatever
 its program. An older engine sends no `category` and the old rule applies.
+
+## inhouse/liverefresh/static/liverefresh/liverefresh.js: flash on big moves (request #45, 2026-11-30)
+
+#45 asked that a row flash red or green when its price moves more than 1-2%
+between refreshes, "so you don't have to find which ASA moved the total".
+
+- `rememberExpanded` (before swap) also keeps each position value's old
+  `data-val` (`pv-` dynamic, `ppv-` classic); `settlePosition` (after swap)
+  calls `flashMoves`, which compares it with the new one. It is the **value**,
+  not the price: a fragment carries the value, and an amount change moving
+  the total is also what the requester wanted to spot.
+- The threshold is the frontend's display choice, read from `<html
+  data-flash-move>` (frontend `display.js`); missing means 2, 0 means off. A
+  zero or unreadable old value never flashes.
+- What flashes is the asset row's `<summary>` (`details.fitem[id^="f"]`), so a
+  collapsed row shows it; once per row per response even when several of its
+  positions moved. A value outside any row flashes itself.
+- Green `rgba(34, 197, 94, .35)` up, red `rgba(239, 68, 68, .35)` down, faded
+  over 2.5 s with the Web Animations API (one keyframe at offset 0, so it
+  fades back to whatever background the row has). With `prefers-reduced-motion:
+  reduce`, or without `element.animate`, the tint is held for 2.5 s and
+  removed, not faded. CSSOM only: no stylesheet change, nothing the CSP blocks.
+  `data-moved="up|down"` marks the row while it lasts.
+
+## inhouse/historic/tests/javascript/index.html: regenerated (2026-11-30)
+
+The frontend's `base.html` gained `#id-notices` and `notices.js` (staff
+notices, frontend logbook 2026-11-30), so `core/tests/test_jest_fixture.py`
+regenerated this fixture. Only that box, the script and per-render tokens
+changed.
+
+Correction, same day: the easing is written `cubic-bezier(0, 0, 0.2, 1)`, not
+by the CSS keyword for that curve. The frontend's Tailwind build scans
+`widgets/` as a source, and the keyword is also the name of a Tailwind easing
+utility, so the build emitted that utility for nobody. Any string in
+`widgets/`, this logbook included, that reads like a Tailwind class name ends up
+in `style.tw.css`, which is why the keyword is not spelled out here.

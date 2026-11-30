@@ -33,7 +33,8 @@
     
     <link href="/static/css/style.tw.css" type="text/css" rel="stylesheet" media="screen">
     
-    
+
+
     
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
@@ -120,6 +121,8 @@
   </div>
 </header>
 
+
+<div id="id-notices" class="mx-auto w-full max-w-6xl px-4" data-notices-url="/notices/active/" hidden></div>
 
 <main class="flex-1">
   <div class="mx-auto w-full max-w-6xl px-4 py-8">
@@ -215,7 +218,7 @@
             have been fixed, click below to start from scratch.
           </p>
           <form id="id-reset" method="get" action="/widgets/historic/540A5D8CEC896E073F9170AF0A962503E69147CF/reset">
-            <input type="hidden" name="csrfmiddlewaretoken" value="iAno2mHX9ejo5ziU2cr5kjQzBx78E2AeyCvoSvtVEMURzi3fj2UIR4bcgenG3odk">
+            <input type="hidden" name="csrfmiddlewaretoken" value="tq9LJ5it0cmQkIFqLzm7SYbBhFkkvjXAuZfiYnvLGKF3eZYlCKgDcao3zpG5qbKL">
             <button class="danger" type="submit" name="reset">Reset</button>
           </form>
         </section>
@@ -361,7 +364,7 @@
       
       <div id="modal-tab-login" class="modal-tab-panel is-active">
         <form class="login" id="modal_login_form" method="POST" action="/accounts/login/">
-          <input type="hidden" name="csrfmiddlewaretoken" value="iAno2mHX9ejo5ziU2cr5kjQzBx78E2AeyCvoSvtVEMURzi3fj2UIR4bcgenG3odk">
+          <input type="hidden" name="csrfmiddlewaretoken" value="tq9LJ5it0cmQkIFqLzm7SYbBhFkkvjXAuZfiYnvLGKF3eZYlCKgDcao3zpG5qbKL">
           <input type="hidden" name="next" value="" id="id_modal_login_next" />
           <label class="block">
             <span class="mb-1 block text-sm">Login:</span>
@@ -407,7 +410,7 @@
 
 
 <div id="wallet-connect" data-api-base="/api/v2/wallet/login">
-  <input type="hidden" name="csrfmiddlewaretoken" value="iAno2mHX9ejo5ziU2cr5kjQzBx78E2AeyCvoSvtVEMURzi3fj2UIR4bcgenG3odk">
+  <input type="hidden" name="csrfmiddlewaretoken" value="tq9LJ5it0cmQkIFqLzm7SYbBhFkkvjXAuZfiYnvLGKF3eZYlCKgDcao3zpG5qbKL">
 
   <h5 class="text-lg font-semibold">Sign in with your wallet</h5>
   <p class="mt-2 text-sm text-base-content/80">Connect a wallet you have already linked to your
@@ -597,7 +600,7 @@
      data-api-base="/api/v2/wallet/login"
      data-wc-project-id="111111111111111111111"
      class="">
-  <input type="hidden" name="csrfmiddlewaretoken" value="iAno2mHX9ejo5ziU2cr5kjQzBx78E2AeyCvoSvtVEMURzi3fj2UIR4bcgenG3odk">
+  <input type="hidden" name="csrfmiddlewaretoken" value="tq9LJ5it0cmQkIFqLzm7SYbBhFkkvjXAuZfiYnvLGKF3eZYlCKgDcao3zpG5qbKL">
 
   <h5>Other chains (EVM)</h5>
   <p>Connect an Ethereum-compatible wallet and prove control by signing a
@@ -636,6 +639,7 @@
 <script src="/static/js/fiat.js"></script>
 <script src="/static/js/theme.js"></script>
 <script src="/static/js/authmodal.js"></script>
+<script src="/static/js/notices.js"></script>
 <script type="module" src="/static/js/bundle.js"></script>
 
 

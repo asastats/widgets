@@ -17,6 +17,11 @@
   */
   var expanded = {};
   var classicValueAttributes = {};
+  /** `data-val` per position value id before its swap, for the flash (#45). */
+  var previousValues = {};
+  /** Flash length; `display.js` stamps the threshold on `<html data-flash-move>`. */
+  var FLASH_MS = 2500;
+  var DEFAULT_FLASH_PERCENT = 2;
   if (!marker || !window.htmx) {
     return;
   }
@@ -645,6 +650,9 @@
       if (target && isPositionValue(target)) {
         expanded[target.id] = target.getAttribute("aria-expanded");
       }
+      if (target && (isPositionValue(target) || isClassicValue(target))) {
+        previousValues[target.id] = target.getAttribute("data-val");
+      }
       if (target && isClassicValue(target)) {
         classicValueAttributes[target.id] = {
           className: target.className,
@@ -691,6 +699,73 @@
       }
       delete classicValueAttributes[classicId];
     }
+    flashMoves();
+  }
+
+  /**
+   * @returns {number} the reader's flash threshold in percent; 0 is off.
+   */
+  function flashThreshold() {
+    var raw = document.documentElement.getAttribute("data-flash-move");
+    var value = raw === null || raw === "" ? DEFAULT_FLASH_PERCENT : parseFloat(raw);
+    return isFinite(value) && value > 0 ? value : 0;
+  }
+
+  /**
+   * Flash the asset row of every swapped value that moved past the threshold.
+   * The row's summary, so a collapsed row shows it too.
+   */
+  function flashMoves() {
+    var threshold = flashThreshold();
+    var flashed = [];
+    for (var id in previousValues) {
+      if (!Object.prototype.hasOwnProperty.call(previousValues, id)) continue;
+      var before = parseFloat(previousValues[id]);
+      delete previousValues[id];
+      var element = document.getElementById(id);
+      if (!threshold || !element) continue;
+      var after = parseFloat(element.getAttribute("data-val"));
+      if (!isFinite(before) || !isFinite(after) || before === 0) continue;
+      var change = (after - before) / Math.abs(before);
+      if (Math.abs(change) * 100 < threshold) continue;
+      var row = element.closest && element.closest('details.fitem[id^="f"]');
+      var summary = row && row.querySelector(":scope > summary");
+      var subject = summary || element;
+      if (flashed.indexOf(subject) !== -1) continue;
+      flashed.push(subject);
+      flash(subject, change > 0 ? "up" : "down");
+    }
+  }
+
+  /**
+   * Tint `element` green or red and fade it out; held, not faded, for a
+   * reader who asks for reduced motion. CSSOM only, which the CSP allows.
+   * @param {Element} element - the row's summary or the value itself.
+   * @param {string} direction - "up" or "down".
+   */
+  function flash(element, direction) {
+    var colour = direction === "up" ? "rgba(34, 197, 94, 0.35)" : "rgba(239, 68, 68, 0.35)";
+    element.setAttribute("data-moved", direction);
+    var done = function () {
+      if (element.getAttribute("data-moved") === direction) {
+        element.removeAttribute("data-moved");
+      }
+    };
+    var reduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced && typeof element.animate === "function") {
+      element.animate([{ backgroundColor: colour, offset: 0 }], {
+        duration: FLASH_MS,
+        easing: "cubic-bezier(0, 0, 0.2, 1)",
+      }).onfinish = done;
+      return;
+    }
+    var was = element.style.backgroundColor;
+    element.style.backgroundColor = colour;
+    window.setTimeout(function () {
+      element.style.backgroundColor = was;
+      done();
+    }, FLASH_MS);
   }
 
   /**
@@ -843,6 +918,8 @@
       humanize,
       rememberExpanded,
       settlePosition,
+      flashThreshold,
+      flash,
       regroup,
       regrouped,
       adopt,

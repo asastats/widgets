@@ -2225,3 +2225,154 @@ describe("the live log below the charts", () => {
     expect(list.children.length).toBe(0);
   });
 });
+
+describe("flashing a row whose value moved (#45)", () => {
+  /** An asset row as both designs render it: `details.fitem#f<id>` > summary. */
+  function row(pid, value, { classic = false } = {}) {
+    page();
+    const id = (classic ? "ppv-" : "pv-") + pid;
+    document.body.innerHTML +=
+      '<details id="f5" class="fitem"><summary>Asset</summary>' +
+      '<div class="position"><span id="' + id + '" class="val" data-val="' + value +
+      '">x</span></div></details>';
+    return document.getElementById(id);
+  }
+
+  function swap(module, subject, newValue) {
+    module.rememberExpanded({ detail: { tasks: [{ target: subject }] } });
+    const fresh = subject.cloneNode(false);
+    fresh.setAttribute("data-val", newValue);
+    subject.replaceWith(fresh);
+    module.settlePosition({ detail: {} });
+    return fresh;
+  }
+
+  afterEach(() => {
+    document.documentElement.removeAttribute("data-flash-move");
+    delete window.matchMedia;
+    delete Element.prototype.animate;
+  });
+
+  test("the threshold is 2% unless display.js says otherwise; 0 is off", () => {
+    const module = load();
+    expect(module.flashThreshold()).toBe(2);
+    document.documentElement.setAttribute("data-flash-move", "");
+    expect(module.flashThreshold()).toBe(2);
+    document.documentElement.setAttribute("data-flash-move", "5");
+    expect(module.flashThreshold()).toBe(5);
+    document.documentElement.setAttribute("data-flash-move", "0");
+    expect(module.flashThreshold()).toBe(0);
+    document.documentElement.setAttribute("data-flash-move", "x");
+    expect(module.flashThreshold()).toBe(0);
+  });
+
+  test("a rise past the threshold tints the row's summary green, then clears", () => {
+    const subject = row("p1", "100");
+    const module = load();
+    swap(module, subject, "103");
+    const summary = document.querySelector("#f5 > summary");
+    expect(summary.getAttribute("data-moved")).toBe("up");
+    expect(summary.style.backgroundColor).toBe("rgba(34, 197, 94, 0.35)");
+    jest.advanceTimersByTime(2500);
+    expect(summary.hasAttribute("data-moved")).toBe(false);
+    expect(summary.style.backgroundColor).toBe("");
+  });
+
+  test("a classic value's fall tints red, negative values by their size", () => {
+    const subject = row("p1", "-100", { classic: true });
+    const module = load();
+    swap(module, subject, "-110");
+    expect(document.querySelector("#f5 > summary").getAttribute("data-moved")).toBe("down");
+  });
+
+  test("small moves, no move, a zero or unreadable start and an off threshold do nothing", () => {
+    for (const [before, after, threshold] of [
+      ["100", "101", null],
+      ["100", "100", null],
+      ["0", "50", null],
+      ["", "50", null],
+      ["100", "x", null],
+      ["100", "150", "0"],
+    ]) {
+      const subject = row("p1", before);
+      const module = load();
+      if (threshold !== null) document.documentElement.setAttribute("data-flash-move", threshold);
+      swap(module, subject, after);
+      expect(document.querySelector("[data-moved]")).toBeNull();
+      document.documentElement.removeAttribute("data-flash-move");
+    }
+  });
+
+  test("a value outside an asset row flashes itself, a vanished one is skipped", () => {
+    page();
+    document.body.innerHTML += '<span id="pv-lone" data-val="10"></span>';
+    const module = load();
+    const fresh = swap(module, document.getElementById("pv-lone"), "20");
+    expect(fresh.getAttribute("data-moved")).toBe("up");
+
+    const gone = document.createElement("span");
+    gone.id = "pv-gone";
+    gone.setAttribute("data-val", "10");
+    document.body.appendChild(gone);
+    module.rememberExpanded({ detail: { tasks: [{ target: gone }] } });
+    gone.remove();
+    expect(() => module.settlePosition({ detail: {} })).not.toThrow();
+  });
+
+  test("two positions of one asset flash its row once", () => {
+    const first = row("p1", "100");
+    first.parentNode.insertAdjacentHTML("beforeend", '<span id="pv-p2" data-val="100"></span>');
+    const second = document.getElementById("pv-p2");
+    const module = load();
+    const animate = jest.fn(() => ({}));
+    Element.prototype.animate = animate;
+    module.rememberExpanded({ detail: { tasks: [{ target: first }, { target: second }] } });
+    first.setAttribute("data-val", "200");
+    second.setAttribute("data-val", "50");
+    module.settlePosition({ detail: {} });
+    expect(animate).toHaveBeenCalledTimes(1);
+  });
+
+  test("with animations it fades out and clears on finish, unless flashed again", () => {
+    const summary = row("p1", "1") && document.querySelector("#f5 > summary");
+    const module = load();
+    const animations = [];
+    Element.prototype.animate = jest.fn(function () {
+      const animation = {};
+      animations.push(animation);
+      return animation;
+    });
+    module.flash(summary, "up");
+    expect(Element.prototype.animate).toHaveBeenCalledWith(
+      [{ backgroundColor: "rgba(34, 197, 94, 0.35)", offset: 0 }],
+      { duration: 2500, easing: "cubic-bezier(0, 0, 0.2, 1)" }
+    );
+    module.flash(summary, "down");
+    animations[0].onfinish();
+    expect(summary.getAttribute("data-moved")).toBe("down");
+    animations[1].onfinish();
+    expect(summary.hasAttribute("data-moved")).toBe(false);
+  });
+
+  test("reduced motion holds the tint instead of fading it", () => {
+    const summary = row("p1", "1") && document.querySelector("#f5 > summary");
+    const module = load();
+    Element.prototype.animate = jest.fn();
+    window.matchMedia = jest.fn(() => ({ matches: true }));
+    summary.style.backgroundColor = "blue";
+    module.flash(summary, "down");
+    expect(Element.prototype.animate).not.toHaveBeenCalled();
+    expect(window.matchMedia).toHaveBeenCalledWith("(prefers-reduced-motion: reduce)");
+    expect(summary.style.backgroundColor).toBe("rgba(239, 68, 68, 0.35)");
+    jest.advanceTimersByTime(2500);
+    expect(summary.style.backgroundColor).toBe("blue");
+  });
+
+  test("no reduced-motion preference, no animate: the timed tint", () => {
+    const summary = row("p1", "1") && document.querySelector("#f5 > summary");
+    const module = load();
+    window.matchMedia = jest.fn(() => ({ matches: false }));
+    module.flash(summary, "up");
+    expect(summary.getAttribute("data-moved")).toBe("up");
+  });
+});
