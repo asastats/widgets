@@ -1,0 +1,19 @@
+id = "nftgroups"
+name = "My NFT groups"
+version = "0.1.0"
+origin = "inhouse"
+capability = "public"
+revenue_account = ""
+
+# No engine endpoint: groups render from the collections the page already loads
+# (docs/logbook.md, inhouse/nftgroups). Saving to the account is Intro and up,
+# checked in views.py; groups kept in the browser need no account at all.
+data = ["profile:permission"]
+hosts = []
+
+[assets]
+templates = "templates/"
+
+[[required_permission]]
+max_addresses = 1000
+permission = 0

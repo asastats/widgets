@@ -3247,3 +3247,27 @@ sell off". The liquidity half, as the plan proposed and the user agreed (BACKLOG
   usually moves the price, which `asa_price_percent` with a short window catches) and the address-page badge for
   assets with such a rule.
 - Migration 0019 only adds the choice.
+
+## inhouse/nftgroups - My NFT groups (2026-12-02)
+
+Wiki request #30 (moloch10, issue #594, 2023-04): group NFTs "according to my own definitions" instead of the
+collections the page shows. The user's answer on the issue was a user widget, not core; the plan's details and
+limits were agreed on 2026-12-01 (BACKLOG-PLAN section 6 and 8).
+- **No engine endpoint** (`capability = "public"`). A group is `{name, items: [{c, id} | {c, all: true}]}`: each
+  member remembers its collection, because the engine serves NFTs a whole collection at a time
+  (`fetch_collection_items`). `NftGroupItemsView` (POST, so a 500-item group fits; it changes nothing, so no CSRF)
+  fetches each distinct collection once, keeps the members, and renders them with the layout's own item template,
+  so they read exactly as in their collection. At most 10 collections a group, so opening one costs at most ten
+  engine calls, and only when the reader opens it.
+- **Storage:** localStorage `nftgroups:<page>` for everyone, including anonymous readers. Signed-in readers at
+  Intro and up also keep them on the account (`NftGroupSet`, one row per reader and page; `NftGroupsView`). The
+  account copy wins when it has groups; an empty account receives the browser's. Limits: 20 groups and 500 grouped
+  NFTs a page, names 40 characters, checked in `clean_groups` and again in the script.
+- **Page side:** `nftgroups.js` adds "My groups" at the top of `.nftsec` (both designs), an "Add to a group"
+  choice on each NFT of an open collection (`details[data-collection-name] .fitem[id]`, numeric ids only) and one
+  for the whole collection. A group's rendered NFTs get `g-<id>` ids, so the page never holds two elements with
+  one NFT's id (the filter matches by id).
+- **Not built:** "hide grouped NFTs from their collections" and group values (the sum would need every member
+  loaded); both can follow if readers ask.
+- Migration 0020 creates `NftGroupSet`. The frontend repo registers the widget (`INHOUSE_WIDGETS`) and loads the
+  script from `_swap_entry.html`.

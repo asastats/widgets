@@ -1,0 +1,9 @@
+{% comment %} One group's NFTs, rendered by the layout's own item template so they
+   read exactly as they do in their collections. Context: rows, failed,
+   item_template. {% endcomment %}
+{% for row in rows %}
+  {% include item_template with row=row fetched=True %}
+{% empty %}
+  <p class="nft-items-unavailable text-xs opacity-70">{% if failed %}This group could not be loaded. Close and open it again to retry.{% else %}This group holds no NFTs on this page.{% endif %}</p>
+{% endfor %}
+{% if failed and rows %}<p class="nft-items-unavailable text-xs opacity-70">Some of this group's collections could not be loaded.</p>{% endif %}

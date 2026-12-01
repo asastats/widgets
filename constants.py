@@ -11,5 +11,6 @@ INHOUSE_WIDGETS = [
     "liverefresh",
     "alerts",
     "pnl",
+    "nftgroups",
 ]
 THIRDPARTY_WIDGETS = []

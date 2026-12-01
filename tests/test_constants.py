@@ -18,6 +18,7 @@ class TestWidgetsConstants:
             "liverefresh",
             "alerts",
             "pnl",
+            "nftgroups",
         ]
 
     def test_widgets_constants_lists_every_widget_it_discovers(self):

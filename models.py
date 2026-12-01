@@ -23,3 +23,4 @@ from widgets.inhouse.pnl.models import (  # noqa: F401
     PnlOverride,
     PnlSettings,
 )
+from widgets.inhouse.nftgroups.models import NftGroupSet  # noqa: F401

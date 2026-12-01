@@ -19,7 +19,7 @@ class TestWidgetsUrls:
         assert "widgets.inhouse.historic.urls" in str(url.urlconf_name)
 
     def test_widgets_urls_patterns_count(self):
-        assert len(urls.urlpatterns) == 10
+        assert len(urls.urlpatterns) == 11
 
     def test_widgets_urls_mounts_the_dust_sweep(self):
         """Mounted, which is what makes `dustsweep_plan` reversible.
@@ -70,6 +70,7 @@ class TestWidgetsUrlsFallback:
                 ("re", ("include", "inhouse.liverefresh.urls")),
                 ("re", ("include", "inhouse.alerts.urls")),
                 ("re", ("include", "inhouse.pnl.urls")),
+                ("re", ("include", "inhouse.nftgroups.urls")),
             ]
         finally:
             mocker.stopall()

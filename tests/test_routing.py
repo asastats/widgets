@@ -44,6 +44,7 @@ class TestWidgetsRouting:
                 ("inhouse.liverefresh.routing",),
                 ("inhouse.alerts.routing",),
                 ("inhouse.pnl.routing",),
+                ("inhouse.nftgroups.routing",),
             ]
         finally:
             mocker.stopall()
