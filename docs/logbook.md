@@ -3228,3 +3228,22 @@ unchanged, so `excluded_apps` needs no server change.
 - Fixtures are algosdk-encoded (`tests/javascript/make_leave_fixtures.py` ->
   `leave-groups.json`).
 - No new CSS: the badges reuse the `close` and `keep` tones.
+
+## inhouse/alerts/models.py, evaluate.py record_depths - pooled liquidity alerts (2026-12-02)
+
+Wiki request #46 (Discord, 2024-01): a warning "if there is a major liquidity event or massive token purchase or
+sell off". The liquidity half, as the plan proposed and the user agreed (BACKLOG-PLAN section 8, 2026-12-01).
+- **Subject `asa_liquidity_percent`** ("Asset's pooled liquidity, percentage move"), in `ASSET_SUBJECTS`,
+  `PRICED_SUBJECTS` and `PERCENT_SUBJECTS`. Being priced, the engine's alert price task already prices the asset and
+  sends `depths` (`carrier.pooled_depth_algo`) with the prices, so no engine change. Tiers follow
+  `asa_price_percent` (priced subjects are open to every tier with rules); the windows are the existing four (1 hour
+  to 7 days), since the price task runs every 5 minutes.
+- **The series is the website's own:** `record_depths` (called by `PricedView` before evaluating) writes
+  `lvdh:{asset}` in the shape of the engine's `lvah` (`{bucket}:{depth}`, 5-minute buckets, one member per bucket,
+  8 days kept). `percent_move` reads it with the same honesty rule: no answer until the series reaches back a
+  whole window, so a new rule is quiet for its first window. "Falls below -30%" means liquidity pulled, "rises above
+  50%" added.
+- **Not built:** single big trades (needs swap parsing by size per block; engine/collector work, and a big trade
+  usually moves the price, which `asa_price_percent` with a short window catches) and the address-page badge for
+  assets with such a rule.
+- Migration 0019 only adds the choice.

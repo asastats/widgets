@@ -35,6 +35,10 @@ class Subject(models.TextChoices):
 
     ASA_PRICE = "asa_price", "Asset price"
     ASA_PRICE_PERCENT = "asa_price_percent", "Asset price, percentage move"
+    ASA_LIQUIDITY_PERCENT = (
+        "asa_liquidity_percent",
+        "Asset's pooled liquidity, percentage move",
+    )
     ASA_AMOUNT = "asa_amount", "How much of an asset I hold"
     ASA_TOTAL = "asa_total", "What my holding of an asset is worth"
     TOTAL_VALUE = "total_value", "Portfolio total"
@@ -55,6 +59,7 @@ ASSET_SUBJECTS = frozenset(
     {
         Subject.ASA_PRICE,
         Subject.ASA_PRICE_PERCENT,
+        Subject.ASA_LIQUIDITY_PERCENT,
         Subject.ASA_AMOUNT,
         Subject.ASA_TOTAL,
     }
@@ -96,7 +101,9 @@ UP_ONLY_SUBJECTS = frozenset({Subject.OUTFLOW})
 #: page", which the live pass already publishes - an asset named only by those
 #: rules must not make the price task fetch anything. These two are the ones
 #: that need a price nobody else asked for.
-PRICED_SUBJECTS = frozenset({Subject.ASA_PRICE, Subject.ASA_PRICE_PERCENT})
+PRICED_SUBJECTS = frozenset(
+    {Subject.ASA_PRICE, Subject.ASA_PRICE_PERCENT, Subject.ASA_LIQUIDITY_PERCENT}
+)
 
 #: Subjects the per-page evaluator answers, and so the pages the engine's live
 #: pass has to keep valued - `population.publish_page` reads this.
@@ -108,7 +115,9 @@ PRICED_SUBJECTS = frozenset({Subject.ASA_PRICE, Subject.ASA_PRICE_PERCENT})
 PAGE_SUBJECTS = frozenset(set(Subject.values) - set(PRICED_SUBJECTS))
 
 #: Subjects expressed as a percentage move, and so require a window.
-PERCENT_SUBJECTS = frozenset({Subject.TOTAL_PERCENT, Subject.ASA_PRICE_PERCENT})
+PERCENT_SUBJECTS = frozenset(
+    {Subject.TOTAL_PERCENT, Subject.ASA_PRICE_PERCENT, Subject.ASA_LIQUIDITY_PERCENT}
+)
 
 #: How long a fired rule stays quiet, unless a tier says otherwise.
 #:

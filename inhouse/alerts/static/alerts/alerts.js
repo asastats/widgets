@@ -9,12 +9,13 @@
   var ASSET_SUBJECTS = [
     "asa_price",
     "asa_price_percent",
+    "asa_liquidity_percent",
     "asa_amount",
     "asa_total",
   ];
 
   /** Subjects expressed as a percentage, mirroring `models.PERCENT_SUBJECTS`. */
-  var PERCENT_SUBJECTS = ["total_percent", "asa_price_percent"];
+  var PERCENT_SUBJECTS = ["total_percent", "asa_price_percent", "asa_liquidity_percent"];
 
   /** Subjects with no currency, mirroring `models.CURRENCY_SUBJECTS` inverted. */
   var UNITLESS_SUBJECTS = PERCENT_SUBJECTS.concat(["asa_amount"]);

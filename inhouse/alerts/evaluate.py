@@ -63,6 +63,9 @@ SKIPPED = {
     Subject.ASA_PRICE_PERCENT: (
         "is per-asset, and is answered by the periodic price task"
     ),
+    Subject.ASA_LIQUIDITY_PERCENT: (
+        "is per-asset, and is answered by the periodic price task"
+    ),
 }
 
 #: Where the engine keeps a page's totals over time: `lvth:{page}`.
@@ -77,6 +80,44 @@ HISTORY_KEY = "lvth"
 #: Written by the periodic price task, which already has the prices - see the
 #: engine's `CACHE_KEY_LIVE_ASSET_HISTORY`.
 ASSET_HISTORY_KEY = "lvah"
+
+#: Where this website keeps an asset's pooled depth over time: `lvdh:{asset_id}`.
+#: Same member shape as `lvah` (`{bucket}:{depth}`); written by `record_depths`.
+DEPTH_HISTORY_KEY = "lvdh"
+#: Five-minute buckets, kept a day longer than the longest window (7 days).
+DEPTH_BUCKET_SECONDS = 300
+DEPTH_KEEP_SECONDS = 8 * 86400
+
+
+def record_depths(depths, client=None, now=None):
+    """Add each asset's pooled depth to `lvdh:{asset}`; never raise (#46).
+
+    :param depths: {asset id: pooled depth in ALGO}
+    :type depths: dict
+    :param client: an open Redis client, or None to make one
+    :param now: unix time, for tests
+    """
+    from utils.clients import redis_instance  # noqa: PLC0415
+
+    if not depths:
+        return
+    now = time.time() if now is None else now
+    bucket = int(now // DEPTH_BUCKET_SECONDS)
+    try:
+        client = client or redis_instance()
+        pipeline = client.pipeline()
+        for asset_id, depth in depths.items():
+            if depth is None:
+                continue
+            key = f"{DEPTH_HISTORY_KEY}:{asset_id}"
+            # one member per bucket: drop this bucket's earlier reading first
+            pipeline.zremrangebyscore(key, bucket * DEPTH_BUCKET_SECONDS, now)
+            pipeline.zadd(key, {f"{bucket}:{float(depth)}": now})
+            pipeline.zremrangebyscore(key, "-inf", now - DEPTH_KEEP_SECONDS)
+            pipeline.expire(key, DEPTH_KEEP_SECONDS)
+        pipeline.execute()
+    except Exception as error:  # noqa: BLE001 - a webhook must not 500 on this
+        logger.warning("could not record the pooled depths: %s", error)
 
 
 def _with_delivery(queryset):
@@ -144,7 +185,9 @@ def in_rule_currency(rule, algo_figure, algo_per_usd):
     # a fiat other than USD at the engine's latest ECB rate; see docs/logbook.md
     rate = 1.0 if code == "USD" else latest_rates().get(code)
     if not rate:
-        logger.warning("alerts: rule %s is in %s and no rate was published", rule.pk, code)
+        logger.warning(
+            "alerts: rule %s is in %s and no rate was published", rule.pk, code
+        )
         return None
     return float(algo_figure) / float(algo_per_usd) * rate
 
@@ -563,6 +606,15 @@ def evaluate_prices(
         # `in_rule_currency`.
         if rule.subject == Subject.ASA_PRICE:
             value = in_rule_currency(rule, value, algo_per_usd)
+        if rule.subject == Subject.ASA_LIQUIDITY_PERCENT:
+            value = percent_move(
+                rule.asset_id,
+                rule.window_seconds,
+                depths.get(rule.asset_id),
+                client=client,
+                now=unix_now,
+                prefix=DEPTH_HISTORY_KEY,
+            )
         if rule.subject == Subject.ASA_PRICE_PERCENT:
             # **The same honesty rule as `total_percent`**: compared against
             # the newest point at or before the window's far edge, or refused.

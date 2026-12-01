@@ -32,7 +32,7 @@ from utils.fiat import fiat_for_user
 from widgethost.enforcement import WidgetAccessMixin
 
 from .display import describe, disclosure, plain_threshold
-from .evaluate import evaluate_page, evaluate_prices, payload_for
+from .evaluate import evaluate_page, evaluate_prices, payload_for, record_depths
 from .forms import UNIT_CHOICES, WINDOW_CHOICES, AlertRuleForm
 from .manifest import MANIFEST
 from .models import (
@@ -855,6 +855,7 @@ class AlertsPricedView(View):
             except (TypeError, ValueError):
                 logger.warning("alerts: unusable depth for asset %r", key)
 
+        record_depths(depths)
         fired = evaluate_prices(readings, depths=depths, algo_per_usd=algo_per_usd)
         notified = _notify_all(fired, "/")
         return JsonResponse(

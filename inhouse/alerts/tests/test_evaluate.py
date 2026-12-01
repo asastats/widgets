@@ -19,6 +19,7 @@ from widgets.inhouse.alerts.evaluate import (
     in_rule_currency,
     payload_for,
     percent_move,
+    record_depths,
     reading_for,
 )
 from widgets.inhouse.alerts.models import (
@@ -484,6 +485,89 @@ class TestAlertsEvaluatePricesHeld:
         self._price_rule(reader)
 
         assert len(evaluate_prices({31566704: 0.5})) == 1
+
+
+@pytest.mark.django_db
+class TestAlertsEvaluateLiquidityPercent:
+    """Testing class for `asa_liquidity_percent`, read from `lvdh` (#46)."""
+
+    def _rule(self, reader, **overrides):
+        fields = {
+            "user": reader,
+            "subject": Subject.ASA_LIQUIDITY_PERCENT,
+            "direction": Direction.DOWN,
+            "threshold": "30",
+            "asset_id": 393537671,
+            "window_seconds": 3600,
+            "last_value": "-1",
+        }
+        fields.update(overrides)
+        return AlertRule.objects.create(**fields)
+
+    def test_alerts_evaluate_liquidity_pulled_fires(self, reader, mocker):
+        client = mocker.MagicMock()
+        client.zrevrangebyscore.return_value = [b"1000:600000.0"]
+        self._rule(reader)
+        fired = evaluate_prices(
+            {393537671: 0.01},
+            client=client,
+            unix_now=10_000,
+            depths={393537671: 410_000.0},
+        )
+        assert len(fired) == 1
+        assert fired[0].depth_algo == 410_000.0
+        assert client.zrevrangebyscore.call_args[0][0] == "lvdh:393537671"
+
+    def test_alerts_evaluate_liquidity_without_a_depth_is_skipped(self, reader, mocker):
+        client = mocker.MagicMock()
+        client.zrevrangebyscore.return_value = [b"1000:600000.0"]
+        rule = self._rule(reader)
+        assert evaluate_prices({393537671: 0.01}, client=client) == []
+        client.zrevrangebyscore.assert_not_called()
+        rule.refresh_from_db()
+        assert float(rule.last_value) == -1
+
+    def test_alerts_evaluate_liquidity_added_fires_an_up_rule(self, reader, mocker):
+        client = mocker.MagicMock()
+        client.zrevrangebyscore.return_value = [b"1000:100.0"]
+        self._rule(reader, direction=Direction.UP, threshold="50")
+        fired = evaluate_prices(
+            {393537671: 0.01}, client=client, depths={393537671: 200.0}
+        )
+        assert len(fired) == 1
+
+
+class TestAlertsEvaluateRecordDepths:
+    """Testing class for :func:`record_depths` (#46)."""
+
+    def test_alerts_record_depths_writes_one_member_per_bucket(self, mocker):
+        client = mocker.MagicMock()
+        pipeline = client.pipeline.return_value
+        record_depths({5: 10.5, 6: None}, client=client, now=3_000)
+        pipeline.zremrangebyscore.assert_any_call("lvdh:5", 3_000, 3_000)
+        pipeline.zadd.assert_called_once_with("lvdh:5", {"10:10.5": 3_000})
+        pipeline.zremrangebyscore.assert_any_call("lvdh:5", "-inf", 3_000 - 8 * 86400)
+        pipeline.expire.assert_called_once_with("lvdh:5", 8 * 86400)
+        pipeline.execute.assert_called_once_with()
+
+    def test_alerts_record_depths_nothing_to_record(self, mocker):
+        client = mocker.MagicMock()
+        record_depths({}, client=client)
+        record_depths(None, client=client)
+        client.pipeline.assert_not_called()
+
+    def test_alerts_record_depths_never_raises(self, mocker, caplog):
+        client = mocker.MagicMock()
+        client.pipeline.side_effect = ConnectionError("redis")
+        with caplog.at_level(logging.WARNING):
+            record_depths({5: 1.0}, client=client)
+        assert "could not record the pooled depths" in caplog.text
+
+    def test_alerts_record_depths_default_client_and_time(self, mocker):
+        made = mocker.patch("utils.clients.redis_instance")
+        record_depths({5: 1.0})
+        made.assert_called_once_with()
+        assert made.return_value.pipeline.return_value.zadd.called
 
 
 @pytest.mark.django_db

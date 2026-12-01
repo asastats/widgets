@@ -191,6 +191,7 @@ class TestInhouseAlertsViewsContext:
         assert [value for value, _ in context["subjects"]] == [
             Subject.ASA_PRICE,
             Subject.ASA_PRICE_PERCENT,
+            Subject.ASA_LIQUIDITY_PERCENT,
         ]
 
     def test_inhouse_alerts_views_context_marks_an_unentitled_reader(self, mocker):
@@ -332,7 +333,7 @@ class TestInhouseAlertsViewsModal:
         assert context["rules_kept"] == 1
         # The form's choices are server-rendered, so anything else the browser
         # posts was typed by hand - which `test_forms` relies on.
-        assert len(context["subjects"]) == 8
+        assert len(context["subjects"]) == 9
         assert len(context["windows"]) == 4
 
     def test_inhouse_alerts_views_modal_is_not_capped_with_room_left(self, mocker):
@@ -1045,6 +1046,15 @@ class TestInhouseAlertsViewsPriced:
         self._post(mocker, {"prices": {"31566704": 0.25}})
 
         assert evaluate.call_args.args[0] == {31566704: 0.25}
+
+    def test_inhouse_alerts_views_priced_records_the_depths(self, mocker, settings):
+        settings.ALERTS_WEBHOOK_SECRET = "s3"
+        mocker.patch("widgets.inhouse.alerts.views.evaluate_prices", return_value=[])
+        recorded = mocker.patch("widgets.inhouse.alerts.views.record_depths")
+
+        self._post(mocker, {"prices": {"5": 1.0}, "depths": {"5": 410000}})
+
+        recorded.assert_called_once_with({5: 410000.0})
 
     def test_inhouse_alerts_views_priced_keeps_a_null_price(self, mocker, settings):
         settings.ALERTS_WEBHOOK_SECRET = "s3"

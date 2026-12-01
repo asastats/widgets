@@ -36,6 +36,7 @@ from .models import AMOUNT_SUBJECTS, COLLECTION_SUBJECTS, PERCENT_SUBJECTS, Subj
 SENTENCES = {
     Subject.ASA_PRICE: "{target} price",
     Subject.ASA_PRICE_PERCENT: "{target} price change",
+    Subject.ASA_LIQUIDITY_PERCENT: "{target} pooled liquidity change",
     Subject.ASA_AMOUNT: "My {target} holding",
     Subject.ASA_TOTAL: "My {target} holding's value",
     Subject.TOTAL_VALUE: "Portfolio total for {target}",

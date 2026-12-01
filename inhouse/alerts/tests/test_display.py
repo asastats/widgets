@@ -350,6 +350,9 @@ class TestAlertsDisplayTheAssetAndItsCurrency:
         cases = {
             Subject.ASA_PRICE: "HOG price rises above 1,000",
             Subject.ASA_PRICE_PERCENT: "HOG price change rises above 1000%",
+            Subject.ASA_LIQUIDITY_PERCENT: (
+                "HOG pooled liquidity change rises above 1000%"
+            ),
             Subject.ASA_AMOUNT: "My HOG holding rises above 1,000",
             Subject.ASA_TOTAL: "My HOG holding's value rises above 1000.00 ALGO",
             Subject.TOTAL_VALUE: (f"Portfolio total for {page} rises above 1000.00 ALGO"),
