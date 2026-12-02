@@ -64,6 +64,9 @@ def clean_groups(groups):
             if entry not in items:
                 items.append(entry)
                 collections.add(entry["c"])
+        # "all of" a collection covers its single NFTs
+        whole = {entry["c"] for entry in items if entry.get("all")}
+        items = [entry for entry in items if entry.get("all") or entry["c"] not in whole]
         if len(collections) > MAX_COLLECTIONS_PER_GROUP:
             raise ValueError(f"at most {MAX_COLLECTIONS_PER_GROUP} collections a group")
         total += len(items)

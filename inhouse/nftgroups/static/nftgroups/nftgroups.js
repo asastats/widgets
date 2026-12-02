@@ -147,31 +147,57 @@
   }
 
   /**
-   * @param {string} name - the group.
-   * @param {number} id - the NFT to take out of it.
+   * Drop single NFTs a group also holds through "all of" their collection.
+   * @param {Array} groups - changed in place.
+   * @returns {boolean} whether anything was dropped.
    */
-  function removeItem(name, id) {
-    state.groups.forEach(function (group) {
-      if (group.name === name) {
-        group.items = group.items.filter(function (item) {
-          return item.id !== id;
-        });
-      }
+  function normalize(groups) {
+    var changed = false;
+    groups.forEach(function (group) {
+      var whole = {};
+      group.items.forEach(function (item) {
+        if (item.all) whole[item.c] = true;
+      });
+      var kept = group.items.filter(function (item) {
+        return item.all || !whole[item.c];
+      });
+      changed = changed || kept.length !== group.items.length;
+      group.items = kept;
     });
+    return changed;
   }
 
   /**
+   * Take one NFT out of a group. One held through "all of" its collection
+   * turns that entry into the collection's other NFTs, one by one.
    * @param {string} name - the group.
-   * @param {string} collection - the collection whose "all of" entry goes.
+   * @param {number} id - the NFT to take out of it.
+   * @param {string} [collection] - the NFT's collection.
+   * @param {Array<number>} [others] - that collection's NFTs shown in the group.
+   * @returns {string} "" when removed, else why not.
    */
-  function removeCollection(name, collection) {
+  function removeItem(name, id, collection, others) {
+    var refused = "";
     state.groups.forEach(function (group) {
-      if (group.name === name) {
-        group.items = group.items.filter(function (item) {
-          return !(item.all && item.c === collection);
+      if (group.name !== name) return;
+      var whole = group.items.some(function (item) {
+        return item.all && item.c === collection;
+      });
+      var items = group.items.filter(function (item) {
+        return item.id !== id && !(whole && item.all && item.c === collection);
+      });
+      if (whole) {
+        (others || []).forEach(function (other) {
+          if (other !== id) items.push({ c: collection, id: other });
         });
       }
+      if (itemCount() - group.items.length + items.length > LIMITS.items) {
+        refused = "A page can hold " + LIMITS.items + " grouped NFTs.";
+        return;
+      }
+      group.items = items;
     });
+    return refused;
   }
 
   /** @returns {HTMLSelectElement} an "Add to group" choice for one item or collection. */
@@ -238,22 +264,11 @@
         body.innerHTML = html;
         // the same NFTs are in their collections: no second element with their id
         body.querySelectorAll(".fitem[id]").forEach(function (item) {
-          var id = Number(item.id);
-          var single = group.items.some(function (each) {
-            return each.id === id;
-          });
-          var holder = item.closest("[data-nftgroups-collection]");
           var button = document.createElement("button");
           button.type = "button";
           button.className = "btn btn-xs btn-ghost";
-          if (single || !holder) {
-            button.textContent = "Remove from group";
-            button.setAttribute("data-nftgroups-remove", item.id);
-          } else {
-            // here through "all of" its collection: only that entry can go
-            button.textContent = "Remove all of " + holder.getAttribute("data-nftgroups-collection") + " from group";
-            button.setAttribute("data-nftgroups-remove-all", holder.getAttribute("data-nftgroups-collection"));
-          }
+          button.textContent = "Remove from group";
+          button.setAttribute("data-nftgroups-remove", item.id);
           item.setAttribute("data-nft-id", item.id);
           item.id = "g-" + item.id;
           item.appendChild(button);
@@ -334,21 +349,38 @@
     if (!target.getAttribute) return;
     var drop = target.getAttribute("data-nftgroups-delete");
     var remove = target.getAttribute("data-nftgroups-remove");
-    var removeAll = target.getAttribute("data-nftgroups-remove-all");
     var group = target.closest("[data-nftgroups-group]");
+    var reopen = null;
     if (drop !== null) {
       if (!window.confirm("Delete the group " + drop + "? Its NFTs stay where they are.")) return;
       removeGroup(drop);
     } else if (remove !== null && group) {
-      removeItem(group.getAttribute("data-nftgroups-group"), Number(remove));
-    } else if (removeAll !== null && group) {
-      removeCollection(group.getAttribute("data-nftgroups-group"), removeAll);
+      reopen = group.getAttribute("data-nftgroups-group");
+      var holder = target.closest("[data-nftgroups-collection]");
+      var collection = holder ? holder.getAttribute("data-nftgroups-collection") : null;
+      var others = [];
+      group.querySelectorAll("[data-nftgroups-collection]").forEach(function (each) {
+        if (each.getAttribute("data-nftgroups-collection") !== collection) return;
+        each.querySelectorAll("[data-nft-id]").forEach(function (nft) {
+          others.push(Number(nft.getAttribute("data-nft-id")));
+        });
+      });
+      var refused = removeItem(reopen, Number(remove), collection, others);
+      if (refused) {
+        window.alert(refused);
+        return;
+      }
     } else {
       return;
     }
     save();
     render();
     refreshChoosers();
+    if (reopen === null) return;
+    // reopened, so the page stays where it was and the group reloads without the NFT
+    document.querySelectorAll("[data-nftgroups-group]").forEach(function (details) {
+      if (details.getAttribute("data-nftgroups-group") === reopen) details.open = true;
+    });
   }
 
   /** @param {Event} event - a `<details>` opened or closed (captured). */
@@ -396,7 +428,8 @@
           save();
         } else if (answer.groups && answer.groups.length) {
           state.groups = answer.groups;
-          store(state.key, JSON.stringify(state.groups));
+          if (normalize(state.groups) && state.sync) save();
+          else store(state.key, JSON.stringify(state.groups));
         } else if (state.sync && state.groups.length) {
           save();
         }
@@ -423,6 +456,7 @@
       groups: [],
     };
     state.groups = loadLocal();
+    if (normalize(state.groups)) store(state.key, JSON.stringify(state.groups));
     document.addEventListener("change", onChange);
     document.addEventListener("click", onClick);
     document.addEventListener("toggle", onToggle, true);
@@ -444,7 +478,7 @@
     addItem: addItem,
     removeGroup: removeGroup,
     removeItem: removeItem,
-    removeCollection: removeCollection,
+    normalize: normalize,
     label: label,
     render: render,
     decorate: decorate,

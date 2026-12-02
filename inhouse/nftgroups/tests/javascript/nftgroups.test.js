@@ -115,10 +115,40 @@ describe("nftgroups.js", () => {
     expect(G.state().groups[1].items).toHaveLength(1);
     G.removeGroup("A");
     expect(G.state().groups.map((group) => group.name)).toEqual(["B"]);
+    // one NFT out of "all of y": the others stay, one by one
     G.addItem("B", { c: "y", all: true });
-    G.removeCollection("B", "y");
-    G.removeCollection("nope", "x");
-    expect(G.state().groups[0].items).toEqual([{ c: "x", id: 1 }]);
+    expect(G.removeItem("B", 5, "y", [4, 5, 6])).toBe("");
+    expect(G.state().groups[0].items).toEqual([{ c: "x", id: 1 }, { c: "y", id: 4 }, { c: "y", id: 6 }]);
+    G.addItem("B", { c: "z", all: true });
+    expect(G.removeItem("B", 9, "z")).toBe("");
+    expect(G.state().groups[0].items).toHaveLength(3);
+    G.state().groups.push({ name: "Big", items: new Array(G.LIMITS.items - 4).fill({ c: "q", id: 1 }) });
+    expect(G.addItem("C", { c: "w", all: true })).toBe("");
+    expect(G.removeItem("C", 1, "w", [1, 2, 3])).toContain("grouped NFTs");
+    expect(G.state().groups[2].items).toEqual([{ c: "w", all: true }]);
+  });
+
+  test("normalize drops single NFTs their whole collection covers", () => {
+    const groups = [{ name: "A", items: [{ c: "x", id: 1 }, { c: "x", all: true }, { c: "y", id: 2 }] }, { name: "B", items: [] }];
+    expect(G.normalize(groups)).toBe(true);
+    expect(groups[0].items).toEqual([{ c: "x", all: true }, { c: "y", id: 2 }]);
+    expect(G.normalize(groups)).toBe(false);
+  });
+
+  test("groups from before the fix are cleaned on load", async () => {
+    window.localStorage.setItem("nftgroups:" + PAGE, '[{"name": "Old", "items": [{"c": "x", "id": 1}, {"c": "x", "all": true}]}]');
+    const state = start();
+    expect(state.groups[0].items).toEqual([{ c: "x", all: true }]);
+    expect(window.localStorage.getItem(state.key)).not.toContain('"id"');
+    global.fetch = jest.fn(() => answer({ groups: [{ name: "S", items: [{ c: "x", id: 1 }, { c: "x", all: true }] }], sync: true }));
+    await G.syncFromAccount();
+    await flush();
+    expect(state.groups[0].items).toEqual([{ c: "x", all: true }]);
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+    global.fetch = jest.fn(() => answer({ groups: [{ name: "T", items: [{ c: "x", id: 1 }, { c: "x", all: true }] }], sync: false }));
+    await G.syncFromAccount();
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    expect(window.localStorage.getItem(state.key)).toContain('"T"');
   });
 
   test("labels count single NFTs and name whole collections", () => {
@@ -224,20 +254,37 @@ describe("nftgroups.js", () => {
     expect(shown.querySelector("[data-nftgroups-remove]").textContent).toBe("Remove from group");
   });
 
-  test("an NFT there through its whole collection offers to remove the collection", async () => {
+  test("removing an NFT held through its whole collection keeps the others, and the group stays open", async () => {
+    window.alert = jest.fn();
     start();
     G.addItem("Mine", { c: "Al Goanna", all: true });
+    G.addItem("Mine", { c: "Other", id: 31 });
+    G.addItem("Second", { c: "Other", id: 32 });
     G.render();
     global.fetch = jest.fn(() =>
-      answer({}, true, '<div class="contents" data-nftgroups-collection="Al Goanna"><div id="11" class="fitem">art</div></div><div id="12" class="fitem">old markup</div>')
+      answer(
+        {},
+        true,
+        '<div class="contents" data-nftgroups-collection="Al Goanna"><div id="11" class="fitem">a</div></div>' +
+          '<div class="contents" data-nftgroups-collection="Al Goanna"><div id="12" class="fitem">b</div></div>' +
+          '<div class="contents" data-nftgroups-collection="Other"><div id="31" class="fitem">c</div></div>'
+      )
     );
-    const group = document.querySelector("[data-nftgroups-group]");
+    let group = document.querySelector("[data-nftgroups-group]");
     await G.loadItems(group.lastChild, G.state().groups[0]);
-    const button = group.querySelector("[data-nftgroups-remove-all]");
-    expect(button.textContent).toBe("Remove all of Al Goanna from group");
-    expect(group.querySelector("[data-nft-id='12'] [data-nftgroups-remove]")).not.toBeNull();
-    G.onClick({ target: button });
-    expect(G.state().groups[0].items).toEqual([]);
+    G.onClick({ target: group.querySelector('[data-nftgroups-remove="11"]') });
+    expect(G.state().groups[0].items).toEqual([{ c: "Other", id: 31 }, { c: "Al Goanna", id: 12 }]);
+    const [mine, second] = document.querySelectorAll("[data-nftgroups-group]");
+    expect(mine.open).toBe(true);
+    expect(second.open).toBe(false);
+    group = mine;
+    // over the page limit: refused, nothing changes
+    G.state().groups.push({ name: "Big", items: new Array(G.LIMITS.items).fill({ c: "q", id: 1 }) });
+    G.state().groups[0].items = [{ c: "Al Goanna", all: true }];
+    await G.loadItems(group.lastChild, G.state().groups[0]);
+    G.onClick({ target: group.querySelector('[data-nftgroups-remove="11"]') });
+    expect(window.alert).toHaveBeenCalledWith(expect.stringContaining("grouped NFTs"));
+    expect(G.state().groups[0].items).toEqual([{ c: "Al Goanna", all: true }]);
   });
 
   test("a group that fails to load says so", async () => {
@@ -287,9 +334,6 @@ describe("nftgroups.js", () => {
     G.onClick({ target: {} });
     const stray = document.createElement("button");
     stray.setAttribute("data-nftgroups-remove", "1");
-    G.onClick({ target: stray });
-    stray.removeAttribute("data-nftgroups-remove");
-    stray.setAttribute("data-nftgroups-remove-all", "x");
     G.onClick({ target: stray });
   });
 

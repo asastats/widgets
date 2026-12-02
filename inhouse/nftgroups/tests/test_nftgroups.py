@@ -46,6 +46,7 @@ class TestNftGroupsCleanGroups:
                 "items": [
                     {"c": "A", "id": 1},
                     {"c": "A", "id": 1},
+                    {"c": "B", "id": 7},
                     {"c": "B", "all": True, "id": 3},
                 ],
             },

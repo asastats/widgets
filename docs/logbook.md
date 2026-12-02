@@ -3290,3 +3290,15 @@ logic alone was right (replayed in jsdom with real events). What went wrong arou
   account copy.
 - **A second run of the file** (the partial swapped in again) now calls the first copy's `reset()`, so two closures
   with different state never both answer the same events.
+
+**Correction (2026-12-02, second report):** "Remove from group" still left the NFT in place. The group closed, the
+page jumped to the NFT's own collection, and the NFT was back on reopen. Production served the new script (checked
+byte for byte; the page loads it under a hashed name). The user's group came from the first try and held the NFT
+twice: as a single entry and through "all of" its collection. Removing the single entry left the other. Changes:
+- `normalize` drops single NFTs that a group's "all of" entry covers, on load (browser and account copy), and
+  `clean_groups` does the same on the server.
+- "Remove from group" always removes just that NFT. For one held through "all of", that entry becomes the
+  collection's other NFTs shown in the group, one by one (refused when that would pass the 500-NFT page limit). The
+  "Remove all of X" button from the first correction is gone, and "Delete group" covers the rest.
+- After a removal the same group is reopened (and reloads), so the block's redraw no longer closes it. A closed group
+  shrinks the page, and that read as a jump to the original collection.
