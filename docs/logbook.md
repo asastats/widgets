@@ -3271,3 +3271,22 @@ limits were agreed on 2026-12-01 (BACKLOG-PLAN section 6 and 8).
   loaded); both can follow if readers ask.
 - Migration 0020 creates `NftGroupSet`. The frontend repo registers the widget (`INHOUSE_WIDGETS`) and loads the
   script from `_swap_entry.html`.
+
+**Correction (2026-12-02, after the user's first try):** the user made a group, added two NFTs, added one of them
+again and saw "(3)"; removing an NFT left "(3)", and reopening the group brought the NFT back. The add/remove
+logic alone was right (replayed in jsdom with real events). What went wrong around it:
+- **The script listened for `htmx:afterSwap`, the htmx 2 name.** This site runs htmx 4, which fires
+  `htmx:after:swap`, so `onSwap` never ran. When a collection's items arrived by `innerMorph`, the per-NFT choosers
+  added on `toggle` could be dropped, which left the whole-collection chooser as the only one visible. Picking it
+  adds `{c, all: true}`: a third entry, and every NFT of the collection shows in the group. "Remove from group" on
+  one of those removed nothing, because only the `all` entry held it. Now it listens for `htmx:after:swap`.
+- **Whole-collection entries are explicit now.** The summary reads "G (2 + all of Al Goanna)". Adding a whole
+  collection drops that collection's single NFTs, and adding a single NFT it already covers is refused with a
+  message. `_items.html` wraps each row in `<div class="contents" data-nftgroups-collection="...">`, so an NFT that
+  is in the group only through its collection gets "Remove all of <collection> from group" instead.
+- **Account saves could fail without a sound.** The address page is cached and may set no CSRF cookie. The GET
+  answer now carries `csrf` (`get_token`, as the watchlist does). A failed POST leaves `nftgroups:<page>:unsynced`
+  in localStorage, and on the next load this browser's groups are sent up instead of being replaced by the stale
+  account copy.
+- **A second run of the file** (the partial swapped in again) now calls the first copy's `reset()`, so two closures
+  with different state never both answer the same events.

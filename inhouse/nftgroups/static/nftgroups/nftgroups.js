@@ -9,11 +9,12 @@
   var LIMITS = { groups: 20, items: 500, collections: 10, name: 40 };
   var NEW = "__new__";
 
-  /** {root, page, key, groupsUrl, itemsUrl, signedIn, sync, groups}; null until init. */
+  /** {root, page, key, groupsUrl, itemsUrl, signedIn, sync, csrf, groups}; null until init. */
   var state = null;
 
-  /** @returns {string} the CSRF cookie, or "". */
+  /** @returns {string} the token the account answer carried, else the CSRF cookie, else "". */
   function csrf() {
+    if (state && state.csrf) return state.csrf;
     var match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
     return match ? decodeURIComponent(match[1]) : "";
   }
@@ -28,20 +29,40 @@
     }
   }
 
-  /** Store the groups in this browser and, when allowed, on the account. */
-  function save() {
+  /**
+   * @param {string} key - localStorage key.
+   * @param {?string} value - stored, or removed when null.
+   */
+  function store(key, value) {
     try {
-      window.localStorage.setItem(state.key, JSON.stringify(state.groups));
+      if (value === null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key, value);
     } catch (error) {
-      /* storage full or disabled: the account copy below still saves */
+      /* storage full or disabled: the account copy still saves */
     }
+  }
+
+  /**
+   * Store the groups in this browser and, when allowed, on the account.
+   * `<key>:unsynced` marks an account save that failed, so the next load
+   * sends this browser's groups rather than taking the stale account copy.
+   */
+  function save() {
+    store(state.key, JSON.stringify(state.groups));
     if (!state.sync) return Promise.resolve();
     return fetch(state.groupsUrl, {
       method: "POST",
       credentials: "same-origin",
       headers: { "Content-Type": "application/json", "X-CSRFToken": csrf() },
       body: JSON.stringify({ groups: state.groups }),
-    }).catch(function () {});
+    })
+      .then(function (response) {
+        if (!response.ok) throw response.status;
+        store(state.key + ":unsynced", null);
+      })
+      .catch(function () {
+        store(state.key + ":unsynced", "1");
+      });
   }
 
   /**
@@ -54,6 +75,21 @@
       seen[item.c] = true;
     });
     return Object.keys(seen).length;
+  }
+
+  /**
+   * @param {Object} group - {name, items}.
+   * @returns {string} "Name (2)", or "Name (2 + all of Al Goanna)" with whole collections.
+   */
+  function label(group) {
+    var ids = group.items.filter(function (item) {
+      return !item.all;
+    }).length;
+    var parts = ids || group.items.length === ids ? [String(ids)] : [];
+    group.items.forEach(function (item) {
+      if (item.all) parts.push("all of " + item.c);
+    });
+    return group.name + " (" + parts.join(" + ") + ")";
   }
 
   /** @returns {number} items across every group of the page. */
@@ -84,10 +120,20 @@
       return each.c === item.c && (item.all ? each.all : each.id === item.id);
     });
     if (exists) return "";
+    var whole = group.items.some(function (each) {
+      return each.c === item.c && each.all;
+    });
+    if (whole) return "This NFT is already in " + group.name + " with all of " + item.c + ".";
     if (itemCount() >= LIMITS.items) return "A page can hold " + LIMITS.items + " grouped NFTs.";
     var copy = { name: group.name, items: group.items.concat([item]) };
     if (collections(copy) > LIMITS.collections) {
       return "A group can draw from " + LIMITS.collections + " collections.";
+    }
+    if (item.all) {
+      // the whole collection covers its single NFTs
+      group.items = group.items.filter(function (each) {
+        return each.c !== item.c;
+      });
     }
     group.items.push(item);
     return "";
@@ -109,6 +155,20 @@
       if (group.name === name) {
         group.items = group.items.filter(function (item) {
           return item.id !== id;
+        });
+      }
+    });
+  }
+
+  /**
+   * @param {string} name - the group.
+   * @param {string} collection - the collection whose "all of" entry goes.
+   */
+  function removeCollection(name, collection) {
+    state.groups.forEach(function (group) {
+      if (group.name === name) {
+        group.items = group.items.filter(function (item) {
+          return !(item.all && item.c === collection);
         });
       }
     });
@@ -178,11 +238,22 @@
         body.innerHTML = html;
         // the same NFTs are in their collections: no second element with their id
         body.querySelectorAll(".fitem[id]").forEach(function (item) {
+          var id = Number(item.id);
+          var single = group.items.some(function (each) {
+            return each.id === id;
+          });
+          var holder = item.closest("[data-nftgroups-collection]");
           var button = document.createElement("button");
           button.type = "button";
           button.className = "btn btn-xs btn-ghost";
-          button.textContent = "Remove from group";
-          button.setAttribute("data-nftgroups-remove", item.id);
+          if (single || !holder) {
+            button.textContent = "Remove from group";
+            button.setAttribute("data-nftgroups-remove", item.id);
+          } else {
+            // here through "all of" its collection: only that entry can go
+            button.textContent = "Remove all of " + holder.getAttribute("data-nftgroups-collection") + " from group";
+            button.setAttribute("data-nftgroups-remove-all", holder.getAttribute("data-nftgroups-collection"));
+          }
           item.setAttribute("data-nft-id", item.id);
           item.id = "g-" + item.id;
           item.appendChild(button);
@@ -220,7 +291,7 @@
       details.setAttribute("data-nftgroups-group", group.name);
       var summary = document.createElement("summary");
       summary.className = "cursor-pointer text-sm font-semibold";
-      summary.textContent = group.name + " (" + group.items.length + ")";
+      summary.textContent = label(group);
       var drop = document.createElement("button");
       drop.type = "button";
       drop.className = "btn btn-xs btn-ghost";
@@ -263,11 +334,15 @@
     if (!target.getAttribute) return;
     var drop = target.getAttribute("data-nftgroups-delete");
     var remove = target.getAttribute("data-nftgroups-remove");
+    var removeAll = target.getAttribute("data-nftgroups-remove-all");
+    var group = target.closest("[data-nftgroups-group]");
     if (drop !== null) {
       if (!window.confirm("Delete the group " + drop + "? Its NFTs stay where they are.")) return;
       removeGroup(drop);
-    } else if (remove !== null) {
-      removeItem(target.closest("[data-nftgroups-group]").getAttribute("data-nftgroups-group"), Number(remove));
+    } else if (remove !== null && group) {
+      removeItem(group.getAttribute("data-nftgroups-group"), Number(remove));
+    } else if (removeAll !== null && group) {
+      removeCollection(group.getAttribute("data-nftgroups-group"), removeAll);
     } else {
       return;
     }
@@ -292,7 +367,7 @@
     if (group) loadItems(details.lastChild, group);
   }
 
-  /** @param {Event} event - htmx filled an element: decorate a collection it filled. */
+  /** @param {Event} event - htmx 4's `htmx:after:swap`: decorate a collection it filled. */
   function onSwap(event) {
     var details = event.target && event.target.closest && event.target.closest("details[data-collection-name]");
     if (details && details.open) decorate(details);
@@ -310,13 +385,18 @@
       })
       .then(function (answer) {
         state.sync = Boolean(answer.sync);
-        if (answer.groups && answer.groups.length) {
+        state.csrf = answer.csrf || "";
+        var unsynced = false;
+        try {
+          unsynced = window.localStorage.getItem(state.key + ":unsynced") === "1";
+        } catch (error) {
+          /* storage disabled: nothing was marked */
+        }
+        if (state.sync && unsynced) {
+          save();
+        } else if (answer.groups && answer.groups.length) {
           state.groups = answer.groups;
-          try {
-            window.localStorage.setItem(state.key, JSON.stringify(state.groups));
-          } catch (error) {
-            /* nothing to do: the account holds them */
-          }
+          store(state.key, JSON.stringify(state.groups));
         } else if (state.sync && state.groups.length) {
           save();
         }
@@ -339,18 +419,21 @@
       itemsUrl: root.getAttribute("data-items-url"),
       signedIn: root.getAttribute("data-signed-in") === "1",
       sync: false,
+      csrf: "",
       groups: [],
     };
     state.groups = loadLocal();
     document.addEventListener("change", onChange);
     document.addEventListener("click", onClick);
     document.addEventListener("toggle", onToggle, true);
-    document.addEventListener("htmx:afterSwap", onSwap);
+    document.addEventListener("htmx:after:swap", onSwap);
     render();
     refreshChoosers();
     if (state.signedIn) syncFromAccount();
   }
 
+  // A second run of this file (the partial swapped in again) takes over from the first.
+  if (window.NftGroups) window.NftGroups.reset();
   init();
 
   // The jest suite reads window.NftGroups.
@@ -361,6 +444,8 @@
     addItem: addItem,
     removeGroup: removeGroup,
     removeItem: removeItem,
+    removeCollection: removeCollection,
+    label: label,
     render: render,
     decorate: decorate,
     loadItems: loadItems,
@@ -379,7 +464,8 @@
         document.removeEventListener("change", onChange);
         document.removeEventListener("click", onClick);
         document.removeEventListener("toggle", onToggle, true);
-        document.removeEventListener("htmx:afterSwap", onSwap);
+        document.removeEventListener("htmx:after:swap", onSwap);
+        state.root.removeAttribute("data-nftgroups-bound");
       }
       state = null;
     },

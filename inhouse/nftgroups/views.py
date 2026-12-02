@@ -7,6 +7,7 @@ import json
 import logging
 
 from django.http import Http404, HttpResponse, JsonResponse
+from django.middleware.csrf import get_token
 from django.template.loader import render_to_string
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
@@ -59,7 +60,9 @@ class NftGroupsView(WidgetAccessMixin, View):
         return self.manifest_test_func(len(addresses.split(" ")))
 
     def get(self, request, *args, **kwargs):
-        """Return ``{groups, sync}``; `groups` is empty when nothing is saved.
+        """Return ``{groups, sync, csrf}``; `groups` is empty when nothing is saved.
+
+        `csrf` because the address page is cached and may set no CSRF cookie.
 
         :return: :class:`django.http.JsonResponse`
         """
@@ -68,6 +71,7 @@ class NftGroupsView(WidgetAccessMixin, View):
             {
                 "groups": saved.groups if saved else [],
                 "sync": _may_sync(request.user),
+                "csrf": get_token(request),
             }
         )
 
@@ -134,7 +138,7 @@ class NftGroupItemsView(View):
                 failed = True
                 continue
             rows += [
-                row
+                (name, row)
                 for row in collection.get("nfts") or []
                 if "all" in ids or (row.get("nft") or {}).get("id") in ids
             ]

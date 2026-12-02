@@ -122,7 +122,9 @@ class TestNftGroupsView:
         request = RequestFactory().get("/")
         request.user = _reader()
         body = json.loads(self._view(request).get(request).content)
-        assert body == {"groups": [], "sync": False}
+        assert body["groups"] == [] and body["sync"] is False
+        # the address page is cached: the token comes with the answer
+        assert len(body["csrf"]) == 64
 
     def test_nftgroups_view_post_saves_for_intro(self):
         user = _reader("Intro")
@@ -207,6 +209,7 @@ class TestNftGroupItemsView:
         assert fetched.call_count == 3
         assert fetched.call_args_list[0].args == (PAGE, "Al Goanna", PAGE)
         assert "[11]" in content and "[12]" not in content and "[21]" in content
+        assert '<div class="contents" data-nftgroups-collection="Other">[21]</div>' in content
         assert "Some of this group's collections could not be loaded." in content
 
     def test_items_view_empty_and_failed(self, allowed, mocker):
