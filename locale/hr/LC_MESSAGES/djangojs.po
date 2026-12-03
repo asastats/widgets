@@ -142,9 +142,15 @@ msgid ""
 "Nothing to sweep. %(count)s holding could not be valued and was left alone."
 msgid_plural ""
 "Nothing to sweep. %(count)s holdings could not be valued and were left alone."
-msgstr[0] "Nema ničega za čišćenje. %(count)s stanje nije bilo moguće procijeniti pa je ostavljeno."
-msgstr[1] "Nema ničega za čišćenje. %(count)s stanja nije bilo moguće procijeniti pa su ostavljena."
-msgstr[2] "Nema ničega za čišćenje. %(count)s stanja nije bilo moguće procijeniti pa su ostavljena."
+msgstr[0] ""
+"Nema ničega za čišćenje. %(count)s stanje nije bilo moguće procijeniti pa je "
+"ostavljeno."
+msgstr[1] ""
+"Nema ničega za čišćenje. %(count)s stanja nije bilo moguće procijeniti pa su "
+"ostavljena."
+msgstr[2] ""
+"Nema ničega za čišćenje. %(count)s stanja nije bilo moguće procijeniti pa su "
+"ostavljena."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1497
 msgid "Nothing to sweep."
@@ -179,13 +185,16 @@ msgid ""
 "Your holdings could not be checked against this address's portfolio, so only "
 "empty holdings are offered - nothing that still holds a balance will be "
 "touched. %(reason)s"
-msgstr "Tvoja stanja nije bilo moguće usporediti s portfeljem ove adrese, pa se nude samo prazna stanja - ništa što još ima saldo neće biti dirnuto. %(reason)s"
+msgstr ""
+"Tvoja stanja nije bilo moguće usporediti s portfeljem ove adrese, pa se nude "
+"samo prazna stanja - ništa što još ima saldo neće biti dirnuto. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1809
 msgid ""
 "Conversions are unavailable right now, so only close-outs are offered. "
 "%(reason)s"
-msgstr "Pretvorbe trenutno nisu dostupne, pa se nude samo zatvaranja. %(reason)s"
+msgstr ""
+"Pretvorbe trenutno nisu dostupne, pa se nude samo zatvaranja. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1817
 msgid "App opt-ins cannot be left right now. %(reason)s"
@@ -242,7 +251,9 @@ msgstr "Osvježavaj ovu stranicu u stvarnom vremenu"
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:528
 msgid ""
 "Reload this page about once a minute, waiting for a pause if you are reading"
-msgstr "Ponovno učitavaj ovu stranicu otprilike jednom u minuti, uz čekanje stanke dok čitaš"
+msgstr ""
+"Ponovno učitavaj ovu stranicu otprilike jednom u minuti, uz čekanje stanke "
+"dok čitaš"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:611
 msgid "%(time)s left"
@@ -310,7 +321,9 @@ msgstr "Ukloni iz grupe"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:286
 msgid "This group could not be loaded. Close and open it again to retry."
-msgstr "Ovu grupu nije bilo moguće učitati. Zatvori je i ponovno otvori za novi pokušaj."
+msgstr ""
+"Ovu grupu nije bilo moguće učitati. Zatvori je i ponovno otvori za novi "
+"pokušaj."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
 msgid "My groups"
@@ -342,7 +355,8 @@ msgstr "Traži se najbolja ruta"
 
 #: inhouse/swapcore/static/swap/swap.js:894
 msgid "No route available for this swap. Try a different amount or asset."
-msgstr "Za ovu zamjenu nema dostupne rute. Pokušaj s drugim iznosom ili tokenom."
+msgstr ""
+"Za ovu zamjenu nema dostupne rute. Pokušaj s drugim iznosom ili tokenom."
 
 #: inhouse/swapcore/static/swap/swap.js:898
 msgid "No route available"
@@ -538,7 +552,8 @@ msgstr "Uz %(value)s% zamjena se može izvršiti daleko ispod ponuđene cijene."
 #: inhouse/swapcore/static/swap/swap.js:2037
 msgid ""
 "Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr "Ispod 0.1% većina zamjena ne uspije prije potvrde, a naknadu svejedno plaćaš."
+msgstr ""
+"Ispod 0.1% većina zamjena ne uspije prije potvrde, a naknadu svejedno plaćaš."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

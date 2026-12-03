@@ -63,9 +63,15 @@ msgid ""
 msgid_plural ""
 "Portfolio alerts cover %(allowed)s pages on your plan, and you are watching "
 "that many."
-msgstr[0] "Upozorenja za portfelj na tvom planu pokrivaju %(allowed)s stranicu, a toliko ih već pratiš."
-msgstr[1] "Upozorenja za portfelj na tvom planu pokrivaju %(allowed)s stranice, a toliko ih već pratiš."
-msgstr[2] "Upozorenja za portfelj na tvom planu pokrivaju %(allowed)s stranica, a toliko ih već pratiš."
+msgstr[0] ""
+"Upozorenja za portfelj na tvom planu pokrivaju %(allowed)s stranicu, a "
+"toliko ih već pratiš."
+msgstr[1] ""
+"Upozorenja za portfelj na tvom planu pokrivaju %(allowed)s stranice, a "
+"toliko ih već pratiš."
+msgstr[2] ""
+"Upozorenja za portfelj na tvom planu pokrivaju %(allowed)s stranica, a "
+"toliko ih već pratiš."
 
 #: inhouse/alerts/forms.py:219
 msgid "Remove one to watch another."
@@ -83,7 +89,9 @@ msgstr "Upozorenja su dostupna od razine Asastatser."
 msgid ""
 "That alert watches a portfolio, which is available from the Asastatser tier. "
 "Asset price alerts are included with your plan."
-msgstr "To upozorenje prati portfelj, što je dostupno od razine Asastatser. Upozorenja o cijeni tokena uključena su u tvoj plan."
+msgstr ""
+"To upozorenje prati portfelj, što je dostupno od razine Asastatser. "
+"Upozorenja o cijeni tokena uključena su u tvoj plan."
 
 #: inhouse/alerts/forms.py:289
 #, python-format
@@ -150,7 +158,9 @@ msgstr "Prati"
 msgid ""
 "Portfolio alerts &mdash; your total, a holding, what a holding is worth "
 "&mdash; come with Asastatser."
-msgstr "Upozorenja za portfelj &mdash; ukupni iznos, stanje tokena, vrijednost stanja &mdash; dolaze uz Asastatser."
+msgstr ""
+"Upozorenja za portfelj &mdash; ukupni iznos, stanje tokena, vrijednost "
+"stanja &mdash; dolaze uz Asastatser."
 
 #: inhouse/alerts/templates/alerts/_panel.html:94
 #, python-format
@@ -158,7 +168,10 @@ msgid ""
 "Portfolio alerts &mdash; your total, a holding, what a holding is worth "
 "&mdash; come with <a href=\"%(subscriptions_url)s\" "
 "class=\"link\">Asastatser</a>."
-msgstr "Upozorenja za portfelj &mdash; ukupni iznos, stanje tokena, vrijednost stanja &mdash; dolaze uz <a href=\"%(subscriptions_url)s\" class=\"link\">Asastatser</a>."
+msgstr ""
+"Upozorenja za portfelj &mdash; ukupni iznos, stanje tokena, vrijednost "
+"stanja &mdash; dolaze uz <a href=\"%(subscriptions_url)s\" "
+"class=\"link\">Asastatser</a>."
 
 #: inhouse/alerts/templates/alerts/_panel.html:119
 #: inhouse/pnl/templates/pnl/_table.html:71
@@ -252,7 +265,8 @@ msgstr "ograničenje tvog trenutnog plana."
 msgid ""
 "<a href=\"%(subscriptions_url)s\" class=\"link\">a larger plan</a> keeps "
 "more."
-msgstr "<a href=\"%(subscriptions_url)s\" class=\"link\">veći plan</a> čuva više."
+msgstr ""
+"<a href=\"%(subscriptions_url)s\" class=\"link\">veći plan</a> čuva više."
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:300
@@ -304,7 +318,9 @@ msgstr "Zatvori"
 msgid ""
 "Alerts are available from the <span class=\"text-primary\">Asastatser</span> "
 "tier."
-msgstr "Upozorenja su dostupna od razine <span class=\"text-primary\">Asastatser</span>."
+msgstr ""
+"Upozorenja su dostupna od razine <span class=\"text-primary\">Asastatser</"
+"span>."
 
 #: inhouse/alerts/templates/alerts/modal.html:30
 msgid "See the plans"
@@ -319,7 +335,9 @@ msgstr "Na iPhoneu i iPadu upozorenja stižu samo s početnog zaslona."
 msgid ""
 "Tap Share, then <em>Add to Home Screen</em>, and open %(WEBSITE_NAME)s from "
 "there. Rules you save now will be waiting."
-msgstr "Dodirni Dijeli, zatim <em>Dodaj na početni zaslon</em> i otvori %(WEBSITE_NAME)s odande. Pravila koja sada spremiš čekat će te."
+msgstr ""
+"Dodirni Dijeli, zatim <em>Dodaj na početni zaslon</em> i otvori "
+"%(WEBSITE_NAME)s odande. Pravila koja sada spremiš čekat će te."
 
 #: inhouse/alerts/templates/alerts/modal.html:55
 msgid "This iOS is too old for web alerts."
@@ -329,7 +347,9 @@ msgstr "Ova verzija iOS-a prestara je za web upozorenja."
 msgid ""
 "They need iOS 16.4 or later. Rules you save now will be kept, and will start "
 "arriving once the device is updated."
-msgstr "Potreban je iOS 16.4 ili noviji. Pravila koja sada spremiš bit će sačuvana i počet će stizati kad se uređaj ažurira."
+msgstr ""
+"Potreban je iOS 16.4 ili noviji. Pravila koja sada spremiš bit će sačuvana i "
+"počet će stizati kad se uređaj ažurira."
 
 #: inhouse/alerts/templates/alerts/modal.html:60
 msgid "This browser cannot receive web alerts."
@@ -340,7 +360,9 @@ msgstr "Ovaj preglednik ne može primati web upozorenja."
 msgid ""
 "Rules you save now are kept on your account, so they will be here when you "
 "open %(WEBSITE_NAME)s in a browser that can."
-msgstr "Pravila koja sada spremiš čuvaju se na tvom računu, pa će biti tu kad otvoriš %(WEBSITE_NAME)s u pregledniku koji to može."
+msgstr ""
+"Pravila koja sada spremiš čuvaju se na tvom računu, pa će biti tu kad "
+"otvoriš %(WEBSITE_NAME)s u pregledniku koji to može."
 
 #: inhouse/alerts/templates/alerts/modal.html:103
 msgid "No device is set to receive these."
@@ -354,9 +376,15 @@ msgid ""
 msgid_plural ""
 "%(counter)s alerts saved, and nothing to send them to. They are held until a "
 "device is on, so nothing is lost - but nothing arrives either."
-msgstr[0] "%(counter)s upozorenje je spremljeno, ali ga nema kamo poslati. Čeka dok se ne uključi neki uređaj, pa se ništa ne gubi - ali ništa ni ne stiže."
-msgstr[1] "%(counter)s upozorenja su spremljena, ali ih nema kamo poslati. Čekaju dok se ne uključi neki uređaj, pa se ništa ne gubi - ali ništa ni ne stiže."
-msgstr[2] "%(counter)s upozorenja je spremljeno, ali ih nema kamo poslati. Čekaju dok se ne uključi neki uređaj, pa se ništa ne gubi - ali ništa ni ne stiže."
+msgstr[0] ""
+"%(counter)s upozorenje je spremljeno, ali ga nema kamo poslati. Čeka dok se "
+"ne uključi neki uređaj, pa se ništa ne gubi - ali ništa ni ne stiže."
+msgstr[1] ""
+"%(counter)s upozorenja su spremljena, ali ih nema kamo poslati. Čekaju dok "
+"se ne uključi neki uređaj, pa se ništa ne gubi - ali ništa ni ne stiže."
+msgstr[2] ""
+"%(counter)s upozorenja je spremljeno, ali ih nema kamo poslati. Čekaju dok "
+"se ne uključi neki uređaj, pa se ništa ne gubi - ali ništa ni ne stiže."
 
 #: inhouse/alerts/templates/alerts/modal.html:109
 msgid "No browser is set to receive these."
@@ -370,9 +398,15 @@ msgid ""
 msgid_plural ""
 "%(counter)s alerts saved, and nothing to send them to. They are held until a "
 "browser is on, so nothing is lost - but nothing arrives either."
-msgstr[0] "%(counter)s upozorenje je spremljeno, ali ga nema kamo poslati. Čeka dok se ne uključi neki preglednik, pa se ništa ne gubi - ali ništa ni ne stiže."
-msgstr[1] "%(counter)s upozorenja su spremljena, ali ih nema kamo poslati. Čekaju dok se ne uključi neki preglednik, pa se ništa ne gubi - ali ništa ni ne stiže."
-msgstr[2] "%(counter)s upozorenja je spremljeno, ali ih nema kamo poslati. Čekaju dok se ne uključi neki preglednik, pa se ništa ne gubi - ali ništa ni ne stiže."
+msgstr[0] ""
+"%(counter)s upozorenje je spremljeno, ali ga nema kamo poslati. Čeka dok se "
+"ne uključi neki preglednik, pa se ništa ne gubi - ali ništa ni ne stiže."
+msgstr[1] ""
+"%(counter)s upozorenja su spremljena, ali ih nema kamo poslati. Čekaju dok "
+"se ne uključi neki preglednik, pa se ništa ne gubi - ali ništa ni ne stiže."
+msgstr[2] ""
+"%(counter)s upozorenja je spremljeno, ali ih nema kamo poslati. Čekaju dok "
+"se ne uključi neki preglednik, pa se ništa ne gubi - ali ništa ni ne stiže."
 
 #: inhouse/alerts/templates/alerts/modal.html:119
 msgid "Notify this device"
@@ -420,7 +454,9 @@ msgstr "Pravila su spremljena i bit će isporučena kad se to podesi."
 msgid ""
 "Alerts are not switched on for this site yet: rules are saved, but nothing "
 "is sent."
-msgstr "Upozorenja još nisu uključena za ovu stranicu: pravila se spremaju, ali ništa se ne šalje."
+msgstr ""
+"Upozorenja još nisu uključena za ovu stranicu: pravila se spremaju, ali "
+"ništa se ne šalje."
 
 #: inhouse/asastats/templates/asastats/index.html:2
 #: inhouse/folks/templates/folks/index.html:2
@@ -444,7 +480,9 @@ msgstr "Zamjena"
 #: inhouse/haystack/templates/haystack/index.html:33
 #: inhouse/hogswap/templates/hogswap/index.html:33
 msgid "Connect the wallet that owns an address on this page to swap from it."
-msgstr "Poveži novčanik kojem pripada adresa na ovoj stranici da bi s nje obavio zamjenu."
+msgstr ""
+"Poveži novčanik kojem pripada adresa na ovoj stranici da bi s nje obavio "
+"zamjenu."
 
 #: inhouse/asastats/views.py:162
 msgid "the router is unavailable"
@@ -492,14 +530,19 @@ msgstr "Čitaju se tvoja stanja…"
 msgid ""
 "Closing a holding returns the 0.1 ALGO it locks; leaving an app returns what "
 "its opt-in locks."
-msgstr "Zatvaranje stanja vraća 0.1 ALGO koji ono zaključava; napuštanje aplikacije vraća ono što zaključava njezin opt-in."
+msgstr ""
+"Zatvaranje stanja vraća 0.1 ALGO koji ono zaključava; napuštanje aplikacije "
+"vraća ono što zaključava njezin opt-in."
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:21
 msgid ""
 "Closing an empty asset holding returns the 0.1&nbsp;ALGO it locks. Most of "
 "what a sweep recovers is that minimum balance rather than the tokens "
 "themselves."
-msgstr "Zatvaranje praznog stanja tokena vraća 0.1&nbsp;ALGO koji ono zaključava. Većina onoga što čišćenje vrati upravo je taj minimalni saldo, a ne sami tokeni."
+msgstr ""
+"Zatvaranje praznog stanja tokena vraća 0.1&nbsp;ALGO koji ono zaključava. "
+"Većina onoga što čišćenje vrati upravo je taj minimalni saldo, a ne sami "
+"tokeni."
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:36
 msgid "Sweep this address"
@@ -507,7 +550,8 @@ msgstr "Počisti ovu adresu"
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:46
 msgid "Connect the wallet that owns an address on this page to sweep it."
-msgstr "Poveži novčanik kojem pripada adresa na ovoj stranici da bi je počistio."
+msgstr ""
+"Poveži novčanik kojem pripada adresa na ovoj stranici da bi je počistio."
 
 #: inhouse/dustsweep/views.py:148
 msgid "the sweep is unavailable"
@@ -661,7 +705,9 @@ msgstr "Vrati grafikon"
 #: inhouse/historic/templates/historic/index.html:55
 msgid ""
 "Zoom: pinch, or Ctrl + scroll. Move: drag with one finger, or Ctrl + drag."
-msgstr "Zumiranje: stisni prstima ili Ctrl + kotačić. Pomicanje: povuci jednim prstom ili Ctrl + povlačenje."
+msgstr ""
+"Zumiranje: stisni prstima ili Ctrl + kotačić. Pomicanje: povuci jednim "
+"prstom ili Ctrl + povlačenje."
 
 #: inhouse/historic/templates/historic/index.html:82
 msgid "Candlestick chart"
@@ -671,19 +717,25 @@ msgstr "Grafikon sa svijećama"
 msgid ""
 "Click a candle with the left mouse button (tap on mobile) to retrieve data "
 "for timestamp related to <strong>low</strong> value."
-msgstr "Klikni na svijeću lijevom tipkom miša (dodir na mobitelu) za dohvat podataka za trenutak <strong>najniže</strong> vrijednosti."
+msgstr ""
+"Klikni na svijeću lijevom tipkom miša (dodir na mobitelu) za dohvat podataka "
+"za trenutak <strong>najniže</strong> vrijednosti."
 
 #: inhouse/historic/templates/historic/index.html:84
 msgid ""
 "Click a candle with the middle mouse button (long-press on mobile) to "
 "retrieve data for timestamp related to <strong>high</strong> value."
-msgstr "Klikni na svijeću srednjom tipkom miša (dugi dodir na mobitelu) za dohvat podataka za trenutak <strong>najviše</strong> vrijednosti."
+msgstr ""
+"Klikni na svijeću srednjom tipkom miša (dugi dodir na mobitelu) za dohvat "
+"podataka za trenutak <strong>najviše</strong> vrijednosti."
 
 #: inhouse/historic/templates/historic/index.html:85
 msgid ""
 "Hold CTRL while clicking to retrieve data for timestamp related to "
 "<strong>open</strong>, respectively <strong>close</strong> value."
-msgstr "Drži CTRL dok klikaš za dohvat podataka za trenutak <strong>početne</strong>, odnosno <strong>završne</strong> vrijednosti."
+msgstr ""
+"Drži CTRL dok klikaš za dohvat podataka za trenutak <strong>početne</"
+"strong>, odnosno <strong>završne</strong> vrijednosti."
 
 #: inhouse/historic/templates/historic/index.html:89
 msgid "This is a BETA software"
@@ -697,7 +749,9 @@ msgstr "Izmjene i ispravci grešaka objavljuju se svakodnevno."
 msgid ""
 "After you get confirmation that bugs which have affected your data have been "
 "fixed, click below to start from scratch."
-msgstr "Kad dobiješ potvrdu da su ispravljene greške koje su utjecale na tvoje podatke, klikni ispod da kreneš ispočetka."
+msgstr ""
+"Kad dobiješ potvrdu da su ispravljene greške koje su utjecale na tvoje "
+"podatke, klikni ispod da kreneš ispočetka."
 
 #: inhouse/historic/templates/historic/index.html:97
 msgid "Reset"
@@ -721,18 +775,24 @@ msgstr "%(address)s ukupno"
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
 "tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr "Najveći broj adresa za koje tvoja <a href='/subscriptions/' target='_blank' rel='noopener'>razina pretplate</a> dopušta procjenu povijesnih podataka: %s."
+msgstr ""
+"Najveći broj adresa za koje tvoja <a href='/subscriptions/' target='_blank' "
+"rel='noopener'>razina pretplate</a> dopušta procjenu povijesnih podataka: %s."
 
 #: inhouse/historic/views.py:26
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
 "address(es)."
-msgstr "Najveći broj adresa za koje tvoja razina pretplate dopušta procjenu povijesnih podataka: %s."
+msgstr ""
+"Najveći broj adresa za koje tvoja razina pretplate dopušta procjenu "
+"povijesnih podataka: %s."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
-msgstr "Ovu grupu nije bilo moguće učitati. Zatvori je i ponovno otvori za novi pokušaj."
+msgstr ""
+"Ovu grupu nije bilo moguće učitati. Zatvori je i ponovno otvori za novi "
+"pokušaj."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group holds no NFTs on this page."
@@ -832,7 +892,9 @@ msgstr "Prodano izvan poznate povijesti"
 msgid ""
 "Their cost is unknown, so these sales are left out of realized; the amount "
 "is what they fetched."
-msgstr "Njihov trošak nije poznat, pa su ove prodaje izostavljene iz ostvarenog; iznos je ono što su donijele."
+msgstr ""
+"Njihov trošak nije poznat, pa su ove prodaje izostavljene iz ostvarenog; "
+"iznos je ono što su donijele."
 
 #: inhouse/pnl/display.py:373
 #, python-format
@@ -969,7 +1031,9 @@ msgstr "platio si %(amount)s %(currency)s"
 msgid ""
 "What you paid for this deposit in total, instead of its market value on "
 "arrival"
-msgstr "Koliko si ukupno platio za ovo polaganje, umjesto tržišne vrijednosti u trenutku dolaska"
+msgstr ""
+"Koliko si ukupno platio za ovo polaganje, umjesto tržišne vrijednosti u "
+"trenutku dolaska"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Set cost"
@@ -1014,7 +1078,9 @@ msgstr "Najveći pad: %(amount)s, od %(start)s do %(end)s."
 msgid ""
 "Holdings without a price at a point count for nothing there, so the line can "
 "dip where prices are missing."
-msgstr "Stanja bez cijene u nekom trenutku tamo ne vrijede ništa, pa linija može pasti gdje cijene nedostaju."
+msgstr ""
+"Stanja bez cijene u nekom trenutku tamo ne vrijede ništa, pa linija može "
+"pasti gdje cijene nedostaju."
 
 #: inhouse/pnl/templates/pnl/_chart_wait.html:2
 msgid "The profit and loss chart could not be loaded just now."
@@ -1028,7 +1094,9 @@ msgstr "Crta se dobit i gubitak kroz vrijeme…"
 msgid ""
 "Working out profit and loss for every asset. This runs in the background and "
 "can take a minute or two for large bundles."
-msgstr "Izračunava se dobit i gubitak za svaki token. To se odvija u pozadini i za velike skupine može potrajati minutu-dvije."
+msgstr ""
+"Izračunava se dobit i gubitak za svaki token. To se odvija u pozadini i za "
+"velike skupine može potrajati minutu-dvije."
 
 #: inhouse/pnl/templates/pnl/_override_form.html:3
 #: inhouse/pnl/templates/pnl/index.html:16
@@ -1044,7 +1112,9 @@ msgstr "Spremi"
 msgid ""
 "Pricing every transaction at the time it happened. This runs in the "
 "background and can take a few minutes the first time."
-msgstr "Svakoj transakciji određuje se cijena u trenutku kad se dogodila. To se odvija u pozadini i prvi put može potrajati nekoliko minuta."
+msgstr ""
+"Svakoj transakciji određuje se cijena u trenutku kad se dogodila. To se "
+"odvija u pozadini i prvi put može potrajati nekoliko minuta."
 
 #: inhouse/pnl/templates/pnl/_pricing.html:4
 #, python-format
@@ -1064,9 +1134,15 @@ msgid ""
 msgid_plural ""
 "Your tier allows profit and loss for %(counter)s addresses across all "
 "bundles, and %(used)s are in use. Remove a bundle to make room:"
-msgstr[0] "Tvoja razina dopušta dobit i gubitak za %(counter)s adresu u svim skupinama, a u upotrebi ih je %(used)s. Ukloni skupinu da napraviš mjesta:"
-msgstr[1] "Tvoja razina dopušta dobit i gubitak za %(counter)s adrese u svim skupinama, a u upotrebi ih je %(used)s. Ukloni skupinu da napraviš mjesta:"
-msgstr[2] "Tvoja razina dopušta dobit i gubitak za %(counter)s adresa u svim skupinama, a u upotrebi ih je %(used)s. Ukloni skupinu da napraviš mjesta:"
+msgstr[0] ""
+"Tvoja razina dopušta dobit i gubitak za %(counter)s adresu u svim skupinama, "
+"a u upotrebi ih je %(used)s. Ukloni skupinu da napraviš mjesta:"
+msgstr[1] ""
+"Tvoja razina dopušta dobit i gubitak za %(counter)s adrese u svim skupinama, "
+"a u upotrebi ih je %(used)s. Ukloni skupinu da napraviš mjesta:"
+msgstr[2] ""
+"Tvoja razina dopušta dobit i gubitak za %(counter)s adresa u svim skupinama, "
+"a u upotrebi ih je %(used)s. Ukloni skupinu da napraviš mjesta:"
 
 #: inhouse/pnl/templates/pnl/_process.html:13
 #: inhouse/pnl/templates/pnl/_wallets.html:9
@@ -1076,17 +1152,21 @@ msgstr "Ukloni"
 #: inhouse/pnl/templates/pnl/_process.html:18
 msgid ""
 "Profit and loss needs every transaction of these addresses processed once."
-msgstr "Za dobit i gubitak svaka transakcija ovih adresa mora se jednom obraditi."
+msgstr ""
+"Za dobit i gubitak svaka transakcija ovih adresa mora se jednom obraditi."
 
 #: inhouse/pnl/templates/pnl/_process.html:18
 msgid "Profit and loss needs every transaction of this address processed once."
-msgstr "Za dobit i gubitak svaka transakcija ove adrese mora se jednom obraditi."
+msgstr ""
+"Za dobit i gubitak svaka transakcija ove adrese mora se jednom obraditi."
 
 #: inhouse/pnl/templates/pnl/_progress.html:3
 msgid ""
 "Processing every transaction. The first run for an address can take from "
 "minutes to hours; you can leave this page and come back."
-msgstr "Obrađuje se svaka transakcija. Prva obrada adrese može trajati od nekoliko minuta do nekoliko sati; možeš napustiti ovu stranicu i vratiti se."
+msgstr ""
+"Obrađuje se svaka transakcija. Prva obrada adrese može trajati od nekoliko "
+"minuta do nekoliko sati; možeš napustiti ovu stranicu i vratiti se."
 
 #: inhouse/pnl/templates/pnl/_progress.html:6
 msgid "Bundle"
@@ -1117,13 +1197,18 @@ msgstr "Provjerava se PDF izvješće…"
 msgid ""
 "Preparing the PDF report with every asset in full. A large bundle can take a "
 "few minutes; you can leave this page and prepare it again later."
-msgstr "Priprema se PDF izvješće sa svim tokenima u cijelosti. Za veliku skupinu to može potrajati nekoliko minuta; možeš napustiti ovu stranicu i ponovno ga pripremiti kasnije."
+msgstr ""
+"Priprema se PDF izvješće sa svim tokenima u cijelosti. Za veliku skupinu to "
+"može potrajati nekoliko minuta; možeš napustiti ovu stranicu i ponovno ga "
+"pripremiti kasnije."
 
 #: inhouse/pnl/templates/pnl/_report.html:10
 msgid ""
 "Preparing the PDF report. A large bundle can take a few minutes; you can "
 "leave this page and prepare it again later."
-msgstr "Priprema se PDF izvješće. Za veliku skupinu to može potrajati nekoliko minuta; možeš napustiti ovu stranicu i ponovno ga pripremiti kasnije."
+msgstr ""
+"Priprema se PDF izvješće. Za veliku skupinu to može potrajati nekoliko "
+"minuta; možeš napustiti ovu stranicu i ponovno ga pripremiti kasnije."
 
 #: inhouse/pnl/templates/pnl/_report.html:13
 msgid "Prepare PDF report"
@@ -1135,7 +1220,8 @@ msgstr "Svi tokeni u cijelosti, uključujući rasprodane i one bez cijene"
 
 #: inhouse/pnl/templates/pnl/_report.html:16
 msgid "The report could not be prepared just now; try again in a moment."
-msgstr "Izvješće se trenutno nije moglo pripremiti; pokušaj ponovno za trenutak."
+msgstr ""
+"Izvješće se trenutno nije moglo pripremiti; pokušaj ponovno za trenutak."
 
 #: inhouse/pnl/templates/pnl/_report.html:16
 msgid ""
@@ -1154,7 +1240,8 @@ msgstr "Priprema PDF-a"
 msgid ""
 "Sold beyond the known history, or an acquisition, income or cost without a "
 "price"
-msgstr "Prodano izvan poznate povijesti ili stjecanje, prihod ili trošak bez cijene"
+msgstr ""
+"Prodano izvan poznate povijesti ili stjecanje, prihod ili trošak bez cijene"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "incomplete"
@@ -1167,7 +1254,9 @@ msgstr "nema tržišta"
 #: inhouse/pnl/templates/pnl/_row.html:2
 #, python-format
 msgid "Selling the whole holding would fetch less than 80%% of its spot value"
-msgstr "Prodaja cijelog stanja donijela bi manje od 80 %% njegove promptne vrijednosti"
+msgstr ""
+"Prodaja cijelog stanja donijela bi manje od 80 %% njegove promptne "
+"vrijednosti"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "illiquid"
@@ -1176,7 +1265,9 @@ msgstr "nelikvidno"
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid ""
 "NFT valued at its ASA Stats appraisal, capped by your lowest active listing"
-msgstr "NFT procijenjen prema procjeni ASA Stats, ograničenoj tvojom najnižom aktivnom ponudom"
+msgstr ""
+"NFT procijenjen prema procjeni ASA Stats, ograničenoj tvojom najnižom "
+"aktivnom ponudom"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "appraised"
@@ -1185,7 +1276,9 @@ msgstr "procijenjeno"
 #: inhouse/pnl/templates/pnl/_row.html:2
 #, python-format
 msgid "Valued at the value you set: %(amount)s %(currency)s per unit"
-msgstr "Procijenjeno po vrijednosti koju si postavio: %(amount)s %(currency)s po jedinici"
+msgstr ""
+"Procijenjeno po vrijednosti koju si postavio: %(amount)s %(currency)s po "
+"jedinici"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "set by you"
@@ -1212,13 +1305,18 @@ msgstr "Neostvareno"
 msgid ""
 "Rewards paid by the farms and staking this asset was in, in %(paid_in)s: "
 "open those assets for the reward events. Already counted as their income."
-msgstr "Nagrade koje su isplatile farme i staking u kojima je bio ovaj token, u %(paid_in)s: otvori te tokene za događaje nagrada. Već su uračunate kao njihov prihod."
+msgstr ""
+"Nagrade koje su isplatile farme i staking u kojima je bio ovaj token, u "
+"%(paid_in)s: otvori te tokene za događaje nagrada. Već su uračunate kao "
+"njihov prihod."
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 msgid ""
 "Rewards paid by the farms and staking this asset was in. Already counted as "
 "their income."
-msgstr "Nagrade koje su isplatile farme i staking u kojima je bio ovaj token. Već su uračunate kao njihov prihod."
+msgstr ""
+"Nagrade koje su isplatile farme i staking u kojima je bio ovaj token. Već su "
+"uračunate kao njihov prihod."
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
@@ -1245,7 +1343,8 @@ msgstr "naspram držanja"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 msgid "Fees earned since adding liquidity, and the rest: price divergence"
-msgstr "Naknade zarađene od dodavanja likvidnosti, a ostatak: razilaženje cijena"
+msgstr ""
+"Naknade zarađene od dodavanja likvidnosti, a ostatak: razilaženje cijena"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 #, python-format
@@ -1263,7 +1362,9 @@ msgstr "Upozorenje"
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid ""
 "Your own value for one whole unit, used while the asset has no market price"
-msgstr "Tvoja vlastita vrijednost za jednu cijelu jedinicu, koristi se dok token nema tržišnu cijenu"
+msgstr ""
+"Tvoja vlastita vrijednost za jednu cijelu jedinicu, koristi se dok token "
+"nema tržišnu cijenu"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Set value"
@@ -1350,14 +1451,18 @@ msgstr "Spremljeno."
 msgid ""
 "The figures below are from transactions processed <time "
 "datetime=\"%(processed_iso)s\" data-local-time>%(processed_at)s</time>."
-msgstr "Iznosi ispod potječu iz transakcija obrađenih <time datetime=\"%(processed_iso)s\" data-local-time>%(processed_at)s</time>."
+msgstr ""
+"Iznosi ispod potječu iz transakcija obrađenih <time "
+"datetime=\"%(processed_iso)s\" data-local-time>%(processed_at)s</time>."
 
 #: inhouse/pnl/templates/pnl/_table.html:3
 #, python-format
 msgid ""
 "Transactions processed <time datetime=\"%(processed_iso)s\" data-local-"
 "time>%(processed_at)s</time>."
-msgstr "Transakcije obrađene <time datetime=\"%(processed_iso)s\" data-local-time>%(processed_at)s</time>."
+msgstr ""
+"Transakcije obrađene <time datetime=\"%(processed_iso)s\" data-local-"
+"time>%(processed_at)s</time>."
 
 #: inhouse/pnl/templates/pnl/_table.html:4
 msgid ""
@@ -1385,7 +1490,9 @@ msgstr "Ukupna dobit i gubitak"
 msgid ""
 "Profit and loss against the cost of everything acquired, each swap counting "
 "again"
-msgstr "Dobit i gubitak u odnosu na trošak svega stečenog, pri čemu se svaka zamjena ponovno računa"
+msgstr ""
+"Dobit i gubitak u odnosu na trošak svega stečenog, pri čemu se svaka zamjena "
+"ponovno računa"
 
 #: inhouse/pnl/templates/pnl/_table.html:21
 #, python-format
@@ -1396,7 +1503,9 @@ msgstr "%(return)s svih kupnji"
 msgid ""
 "Profit and loss against what was brought in from outside this bundle, at its "
 "value on arrival, minus what was sent out"
-msgstr "Dobit i gubitak u odnosu na ono što je uneseno izvan ove skupine, po vrijednosti u trenutku dolaska, umanjeno za ono što je poslano van"
+msgstr ""
+"Dobit i gubitak u odnosu na ono što je uneseno izvan ove skupine, po "
+"vrijednosti u trenutku dolaska, umanjeno za ono što je poslano van"
 
 #: inhouse/pnl/templates/pnl/_table.html:22
 #, python-format
@@ -1442,13 +1551,20 @@ msgid ""
 msgid_plural ""
 "%(counter)s holdings without a current price (cost %(cost)s), left out of "
 "value and unrealized."
-msgstr[0] "%(counter)s stanje bez trenutne cijene (trošak %(cost)s), izostavljeno iz vrijednosti i neostvarenog."
-msgstr[1] "%(counter)s stanja bez trenutne cijene (trošak %(cost)s), izostavljena iz vrijednosti i neostvarenog."
-msgstr[2] "%(counter)s stanja bez trenutne cijene (trošak %(cost)s), izostavljeno iz vrijednosti i neostvarenog."
+msgstr[0] ""
+"%(counter)s stanje bez trenutne cijene (trošak %(cost)s), izostavljeno iz "
+"vrijednosti i neostvarenog."
+msgstr[1] ""
+"%(counter)s stanja bez trenutne cijene (trošak %(cost)s), izostavljena iz "
+"vrijednosti i neostvarenog."
+msgstr[2] ""
+"%(counter)s stanja bez trenutne cijene (trošak %(cost)s), izostavljeno iz "
+"vrijednosti i neostvarenog."
 
 #: inhouse/pnl/templates/pnl/_table.html:41
 msgid "Rows marked <span class=\"pnl-badge\">incomplete</span> are affected."
-msgstr "Zahvaćeni su retci označeni s <span class=\"pnl-badge\">nepotpuno</span>."
+msgstr ""
+"Zahvaćeni su retci označeni s <span class=\"pnl-badge\">nepotpuno</span>."
 
 #: inhouse/pnl/templates/pnl/_table.html:45
 msgid "Show the affected assets"
@@ -1477,9 +1593,15 @@ msgid ""
 msgid_plural ""
 "%(counter)s of your own figures are not used: the asset now has a market "
 "price or is no longer held, or the deposit is no longer found."
-msgstr[0] "%(counter)s tvoj vlastiti iznos se ne koristi: token sada ima tržišnu cijenu ili se više ne drži, ili polaganje više nije pronađeno."
-msgstr[1] "%(counter)s tvoja vlastita iznosa se ne koriste: token sada ima tržišnu cijenu ili se više ne drži, ili polaganje više nije pronađeno."
-msgstr[2] "%(counter)s tvojih vlastitih iznosa se ne koristi: token sada ima tržišnu cijenu ili se više ne drži, ili polaganje više nije pronađeno."
+msgstr[0] ""
+"%(counter)s tvoj vlastiti iznos se ne koristi: token sada ima tržišnu cijenu "
+"ili se više ne drži, ili polaganje više nije pronađeno."
+msgstr[1] ""
+"%(counter)s tvoja vlastita iznosa se ne koriste: token sada ima tržišnu "
+"cijenu ili se više ne drži, ili polaganje više nije pronađeno."
+msgstr[2] ""
+"%(counter)s tvojih vlastitih iznosa se ne koristi: token sada ima tržišnu "
+"cijenu ili se više ne drži, ili polaganje više nije pronađeno."
 
 #: inhouse/pnl/templates/pnl/_table.html:68
 #, python-format
@@ -1489,9 +1611,15 @@ msgid ""
 msgid_plural ""
 "What changed when the history was processed again: %(counter)s assets, "
 "realized %(realized)s, cost basis %(cost)s"
-msgstr[0] "Što se promijenilo ponovnom obradom povijesti: %(counter)s token, ostvareno %(realized)s, troškovna osnovica %(cost)s"
-msgstr[1] "Što se promijenilo ponovnom obradom povijesti: %(counter)s tokena, ostvareno %(realized)s, troškovna osnovica %(cost)s"
-msgstr[2] "Što se promijenilo ponovnom obradom povijesti: %(counter)s tokena, ostvareno %(realized)s, troškovna osnovica %(cost)s"
+msgstr[0] ""
+"Što se promijenilo ponovnom obradom povijesti: %(counter)s token, ostvareno "
+"%(realized)s, troškovna osnovica %(cost)s"
+msgstr[1] ""
+"Što se promijenilo ponovnom obradom povijesti: %(counter)s tokena, ostvareno "
+"%(realized)s, troškovna osnovica %(cost)s"
+msgstr[2] ""
+"Što se promijenilo ponovnom obradom povijesti: %(counter)s tokena, ostvareno "
+"%(realized)s, troškovna osnovica %(cost)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:69
 #, python-format
@@ -1499,13 +1627,19 @@ msgid ""
 "Transactions from before <time datetime=\"%(since_iso)s\" data-local-"
 "time>%(since)s</time>, classified or priced differently this time. Market "
 "moves and new transactions are not counted here."
-msgstr "Transakcije od prije <time datetime=\"%(since_iso)s\" data-local-time>%(since)s</time>, koje su ovaj put drukčije razvrstane ili im je drukčije određena cijena. Tržišna kretanja i nove transakcije ovdje se ne računaju."
+msgstr ""
+"Transakcije od prije <time datetime=\"%(since_iso)s\" data-local-"
+"time>%(since)s</time>, koje su ovaj put drukčije razvrstane ili im je "
+"drukčije određena cijena. Tržišna kretanja i nove transakcije ovdje se ne "
+"računaju."
 
 #: inhouse/pnl/templates/pnl/_table.html:89
 msgid ""
 "Holdings valued at what selling each would fetch from its pools now (MVE); "
 "ALGO and LP tokens at spot."
-msgstr "Stanja procijenjena prema onome što bi prodaja svakog sada donijela iz njegovih bazena (MVE); ALGO i LP tokeni po promptnoj cijeni."
+msgstr ""
+"Stanja procijenjena prema onome što bi prodaja svakog sada donijela iz "
+"njegovih bazena (MVE); ALGO i LP tokeni po promptnoj cijeni."
 
 #: inhouse/pnl/templates/pnl/_table.html:92
 #, python-format
@@ -1517,15 +1651,26 @@ msgid_plural ""
 "%(counter)s holdings marked <span class=\"pnl-badge pnl-badge-"
 "illiquid\">illiquid</span> would fetch less than 80%% of their spot value if "
 "sold."
-msgstr[0] "%(counter)s stanje označeno s <span class=\"pnl-badge pnl-badge-illiquid\">nelikvidno</span> pri prodaji bi donijelo manje od 80 %% svoje promptne vrijednosti."
-msgstr[1] "%(counter)s stanja označena s <span class=\"pnl-badge pnl-badge-illiquid\">nelikvidno</span> pri prodaji bi donijela manje od 80 %% svoje promptne vrijednosti."
-msgstr[2] "%(counter)s stanja označenih s <span class=\"pnl-badge pnl-badge-illiquid\">nelikvidno</span> pri prodaji bi donijelo manje od 80 %% svoje promptne vrijednosti."
+msgstr[0] ""
+"%(counter)s stanje označeno s <span class=\"pnl-badge pnl-badge-"
+"illiquid\">nelikvidno</span> pri prodaji bi donijelo manje od 80 %% svoje "
+"promptne vrijednosti."
+msgstr[1] ""
+"%(counter)s stanja označena s <span class=\"pnl-badge pnl-badge-"
+"illiquid\">nelikvidno</span> pri prodaji bi donijela manje od 80 %% svoje "
+"promptne vrijednosti."
+msgstr[2] ""
+"%(counter)s stanja označenih s <span class=\"pnl-badge pnl-badge-"
+"illiquid\">nelikvidno</span> pri prodaji bi donijelo manje od 80 %% svoje "
+"promptne vrijednosti."
 
 #: inhouse/pnl/templates/pnl/_table.html:95
 msgid ""
 "NFTs are not valued, as chosen in Settings: they count as held without a "
 "current price."
-msgstr "NFT-ovi se ne procjenjuju, kako je odabrano u postavkama: računaju se kao držani bez trenutne cijene."
+msgstr ""
+"NFT-ovi se ne procjenjuju, kako je odabrano u postavkama: računaju se kao "
+"držani bez trenutne cijene."
 
 #: inhouse/pnl/templates/pnl/_table.html:98
 #, python-format
@@ -1533,7 +1678,11 @@ msgid ""
 "%(value)s of the value is NFTs marked <span class=\"pnl-badge pnl-badge-"
 "muted\">appraised</span>, at their ASA Stats appraisal capped by your lowest "
 "active listing. The chart has no NFT values over time and leaves them out."
-msgstr "%(value)s vrijednosti otpada na NFT-ove označene s <span class=\"pnl-badge pnl-badge-muted\">procijenjeno</span>, po procjeni ASA Stats ograničenoj tvojom najnižom aktivnom ponudom. Grafikon nema vrijednosti NFT-ova kroz vrijeme i izostavlja ih."
+msgstr ""
+"%(value)s vrijednosti otpada na NFT-ove označene s <span class=\"pnl-badge "
+"pnl-badge-muted\">procijenjeno</span>, po procjeni ASA Stats ograničenoj "
+"tvojom najnižom aktivnom ponudom. Grafikon nema vrijednosti NFT-ova kroz "
+"vrijeme i izostavlja ih."
 
 #: inhouse/pnl/templates/pnl/_table.html:101
 #, python-format
@@ -1543,9 +1692,15 @@ msgid ""
 msgid_plural ""
 "%(counter)s assets never had a market price, usually unsolicited tokens; "
 "they are listed last and count for nothing."
-msgstr[0] "%(counter)s token nikad nije imao tržišnu cijenu, obično je riječ o neželjenim tokenima; naveden je na kraju i ne vrijedi ništa."
-msgstr[1] "%(counter)s tokena nikad nisu imala tržišnu cijenu, obično je riječ o neželjenim tokenima; navedena su na kraju i ne vrijede ništa."
-msgstr[2] "%(counter)s tokena nikad nije imalo tržišnu cijenu, obično je riječ o neželjenim tokenima; navedeni su na kraju i ne vrijede ništa."
+msgstr[0] ""
+"%(counter)s token nikad nije imao tržišnu cijenu, obično je riječ o "
+"neželjenim tokenima; naveden je na kraju i ne vrijedi ništa."
+msgstr[1] ""
+"%(counter)s tokena nikad nisu imala tržišnu cijenu, obično je riječ o "
+"neželjenim tokenima; navedena su na kraju i ne vrijede ništa."
+msgstr[2] ""
+"%(counter)s tokena nikad nije imalo tržišnu cijenu, obično je riječ o "
+"neželjenim tokenima; navedeni su na kraju i ne vrijede ništa."
 
 #: inhouse/pnl/templates/pnl/_table.html:103
 msgid "How these figures are made"
@@ -1628,19 +1783,25 @@ msgstr "Tokeni koje sakriješ i dalje se računaju u ukupne iznose."
 msgid ""
 "First in, first out: a sale uses the cost of the oldest units still held; "
 "Avg cost is that of the units held now."
-msgstr "Prvo unutra, prvo van: prodaja koristi trošak najstarijih jedinica koje se još drže; Prosj. trošak je onaj jedinica koje se drže sada."
+msgstr ""
+"Prvo unutra, prvo van: prodaja koristi trošak najstarijih jedinica koje se "
+"još drže; Prosj. trošak je onaj jedinica koje se drže sada."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "Last in, first out: a sale uses the cost of the newest units still held; Avg "
 "cost is that of the units held now."
-msgstr "Zadnje unutra, prvo van: prodaja koristi trošak najnovijih jedinica koje se još drže; Prosj. trošak je onaj jedinica koje se drže sada."
+msgstr ""
+"Zadnje unutra, prvo van: prodaja koristi trošak najnovijih jedinica koje se "
+"još drže; Prosj. trošak je onaj jedinica koje se drže sada."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "Highest cost out first: a sale uses the units held that cost the most per "
 "unit; Avg cost is that of the units held now."
-msgstr "Najskuplje prvo van: prodaja koristi držane jedinice koje su po jedinici najviše koštale; Prosj. trošak je onaj jedinica koje se drže sada."
+msgstr ""
+"Najskuplje prvo van: prodaja koristi držane jedinice koje su po jedinici "
+"najviše koštale; Prosj. trošak je onaj jedinica koje se drže sada."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid "Average cost per asset."
@@ -1650,7 +1811,9 @@ msgstr "Prosječni trošak po tokenu."
 msgid ""
 "Transfers between this bundle's addresses are not sales; sending to other "
 "addresses removes holdings at cost. Not tax advice."
-msgstr "Prijenosi između adresa ove skupine nisu prodaje; slanje na druge adrese uklanja stanja po trošku. Nije porezni savjet."
+msgstr ""
+"Prijenosi između adresa ove skupine nisu prodaje; slanje na druge adrese "
+"uklanja stanja po trošku. Nije porezni savjet."
 
 #: inhouse/pnl/templates/pnl/_unavailable.html:2
 msgid "Profit and loss could not be loaded just now."
@@ -1664,25 +1827,33 @@ msgstr "Pokušaj ponovno"
 msgid ""
 "Update requested: waiting for its turn to process new transactions. The "
 "figures below stay until it is done."
-msgstr "Ažuriranje zatraženo: čeka se red za obradu novih transakcija. Iznosi ispod ostaju dok se ne završi."
+msgstr ""
+"Ažuriranje zatraženo: čeka se red za obradu novih transakcija. Iznosi ispod "
+"ostaju dok se ne završi."
 
 #: inhouse/pnl/templates/pnl/_updating.html:4
 msgid ""
 "Updating: processing new transactions. The figures below stay until it is "
 "done."
-msgstr "Ažuriranje: obrađuju se nove transakcije. Iznosi ispod ostaju dok se ne završi."
+msgstr ""
+"Ažuriranje: obrađuju se nove transakcije. Iznosi ispod ostaju dok se ne "
+"završi."
 
 #: inhouse/pnl/templates/pnl/_updating.html:5
 #, python-format
 msgid ""
 "Updating: pricing new transactions (%(done)s of %(total)s assets). The "
 "figures below stay until it is done."
-msgstr "Ažuriranje: određuju se cijene novih transakcija (%(done)s od %(total)s tokena). Iznosi ispod ostaju dok se ne završi."
+msgstr ""
+"Ažuriranje: određuju se cijene novih transakcija (%(done)s od %(total)s "
+"tokena). Iznosi ispod ostaju dok se ne završi."
 
 #: inhouse/pnl/templates/pnl/_updating.html:5
 msgid ""
 "Updating: pricing new transactions. The figures below stay until it is done."
-msgstr "Ažuriranje: određuju se cijene novih transakcija. Iznosi ispod ostaju dok se ne završi."
+msgstr ""
+"Ažuriranje: određuju se cijene novih transakcija. Iznosi ispod ostaju dok se "
+"ne završi."
 
 #: inhouse/pnl/templates/pnl/_updating.html:6
 msgid "Updating: working out the new figures."
@@ -1694,7 +1865,8 @@ msgstr "Ažuriranje u tijeku; napredak se trenutno ne može pročitati."
 
 #: inhouse/pnl/templates/pnl/_updating.html:8
 msgid "The update has not started yet. Reload the page later to check again."
-msgstr "Ažuriranje još nije počelo. Ponovno učitaj stranicu kasnije da provjeriš."
+msgstr ""
+"Ažuriranje još nije počelo. Ponovno učitaj stranicu kasnije da provjeriš."
 
 #: inhouse/pnl/templates/pnl/_updating.html:9
 msgid "New figures are ready."
@@ -1708,7 +1880,9 @@ msgstr "Prikaži ih"
 msgid ""
 "Working out what selling each holding would fetch from its pools now. This "
 "runs in the background and can take a few minutes."
-msgstr "Izračunava se što bi prodaja svakog stanja sada donijela iz njegovih bazena. To se odvija u pozadini i može potrajati nekoliko minuta."
+msgstr ""
+"Izračunava se što bi prodaja svakog stanja sada donijela iz njegovih bazena. "
+"To se odvija u pozadini i može potrajati nekoliko minuta."
 
 #: inhouse/pnl/templates/pnl/_wallets.html:3
 msgid "Your other wallets"
@@ -1718,7 +1892,9 @@ msgstr "Tvoji drugi novčanici"
 msgid ""
 "Units you send to one of these wallets and later bring back keep the cost "
 "they left with, instead of taking their market value on return."
-msgstr "Jedinice koje pošalješ na neki od ovih novčanika i kasnije vratiš zadržavaju trošak s kojim su otišle, umjesto da preuzmu tržišnu vrijednost pri povratku."
+msgstr ""
+"Jedinice koje pošalješ na neki od ovih novčanika i kasnije vratiš zadržavaju "
+"trošak s kojim su otišle, umjesto da preuzmu tržišnu vrijednost pri povratku."
 
 #: inhouse/pnl/templates/pnl/_wallets.html:14
 msgid "Address"
@@ -1775,7 +1951,9 @@ msgstr "Kreni ispočetka"
 msgid ""
 "After a fix that affected your data, start from scratch to process every "
 "transaction again."
-msgstr "Nakon ispravka koji je utjecao na tvoje podatke kreni ispočetka da se svaka transakcija ponovno obradi."
+msgstr ""
+"Nakon ispravka koji je utjecao na tvoje podatke kreni ispočetka da se svaka "
+"transakcija ponovno obradi."
 
 #: inhouse/pnl/templates/pnl/index.html:47
 msgid "Delete this bundle's processed data and start from scratch?"
@@ -1790,12 +1968,16 @@ msgstr "Učitavanje…"
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
 "tier</a> allows profit and loss for up to %s address(es)."
-msgstr "Najveći broj adresa za koje tvoja <a href='/subscriptions/' target='_blank' rel='noopener'>razina pretplate</a> dopušta dobit i gubitak: %s."
+msgstr ""
+"Najveći broj adresa za koje tvoja <a href='/subscriptions/' target='_blank' "
+"rel='noopener'>razina pretplate</a> dopušta dobit i gubitak: %s."
 
 #: inhouse/pnl/views.py:59
 #, python-format
 msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr "Najveći broj adresa za koje tvoja razina pretplate dopušta dobit i gubitak: %s."
+msgstr ""
+"Najveći broj adresa za koje tvoja razina pretplate dopušta dobit i gubitak: "
+"%s."
 
 #: inhouse/pnl/views.py:62
 msgid "All time"
@@ -1813,7 +1995,9 @@ msgstr "30 dana"
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
-msgstr "Bez pretplate dobit i gubitak dostupni su za jednu adresu koju si povezao sa svojim računom."
+msgstr ""
+"Bez pretplate dobit i gubitak dostupni su za jednu adresu koju si povezao sa "
+"svojim računom."
 
 #: inhouse/pnl/views.py:81
 msgid "That PDF report is no longer available; prepare it again below."
@@ -1823,7 +2007,8 @@ msgstr "To PDF izvješće više nije dostupno; ponovno ga pripremi ispod."
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
-msgstr "Dobit i gubitak još se izračunavaju; preuzmi CSV kad se pojavi tablica."
+msgstr ""
+"Dobit i gubitak još se izračunavaju; preuzmi CSV kad se pojavi tablica."
 
 #: inhouse/pnl/views.py:86
 msgid "The events are still being prepared; download them again in a minute."
@@ -1895,13 +2080,17 @@ msgstr "Odaberi token"
 msgid ""
 "You don't hold this asset yet. Opting in locks 0.1 ALGO of your balance and "
 "needs one extra approval, in the same signing step."
-msgstr "Još ne držiš ovaj token. Opt-in zaključava 0.1 ALGO tvog salda i traži još jedno odobrenje, u istom koraku potpisivanja."
+msgstr ""
+"Još ne držiš ovaj token. Opt-in zaključava 0.1 ALGO tvog salda i traži još "
+"jedno odobrenje, u istom koraku potpisivanja."
 
 #: inhouse/swapcore/templates/swap/_panel.html:155
 msgid ""
 "Quotes are free to look at. Connect the wallet holding this address when "
 "you're ready to sign."
-msgstr "Ponude možeš pregledavati besplatno. Kad budeš spreman potpisati, poveži novčanik koji drži ovu adresu."
+msgstr ""
+"Ponude možeš pregledavati besplatno. Kad budeš spreman potpisati, poveži "
+"novčanik koji drži ovu adresu."
 
 #: inhouse/swapcore/templates/swap/_panel.html:160
 msgctxt "button"
