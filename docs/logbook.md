@@ -3302,3 +3302,16 @@ twice: as a single entry and through "all of" its collection. Removing the singl
   "Remove all of X" button from the first correction is gone, and "Delete group" covers the rest.
 - After a removal the same group is reopened (and reloads), so the block's redraw no longer closes it. A closed group
   shrinks the page, and that read as a jump to the original collection.
+
+## Repository-wide - module constants just below the imports (2026-12-03)
+
+User policy: module-level constants and variables go just below the imports, never between functions or classes
+(e45ef21, liverefresh and pnl). The frontend logbook's entry of the same date has the tools and the exceptions.
+
+## inhouse/historic/tests/javascript/index.html - regenerated for the new footer (2026-12-03)
+
+The frontend's `base.html` footer gained the Explore and Developers columns (`sm:grid-cols-4` became
+`sm:grid-cols-3`), and the frontend's own Jest fixture was regenerated with it, but this copy wasn't. The frontend
+guard `core/tests/test_jest_fixture.py` failed on the class difference until it was regenerated with
+`REGENERATE_JEST_FIXTURE=1`. The diff is the footer plus the CSRF token, which changes on every render. The widget's
+`npx jest` wasn't run in the workspace (no node_modules); CI runs it.

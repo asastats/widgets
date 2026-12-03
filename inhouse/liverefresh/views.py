@@ -97,6 +97,9 @@ LOG_EVENT_KINDS = frozenset(
 
 _MISSING = object()
 
+#: What a `tab` parameter may be; anything else is treated as no tab at all.
+_TAB_PATTERN = re.compile(r"[A-Za-z0-9]{1,16}")
+
 
 class LiveState:
     """A reader's live-refresh state in the cache, read like a session.
@@ -128,8 +131,6 @@ class LiveState:
         value = self.get(key, default)
         cache.delete(self.prefix + key)
         return value
-#: What a `tab` parameter may be; anything else is treated as no tab at all.
-_TAB_PATTERN = re.compile(r"[A-Za-z0-9]{1,16}")
 
 
 def _pid(position):

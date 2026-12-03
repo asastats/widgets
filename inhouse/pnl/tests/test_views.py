@@ -49,6 +49,8 @@ PROFESSIONAL = SUBSCRIPTION_TIER_PERMISSIONS["Professional"]
 BUNDLE = "B" * 40
 ADDRESSES = "ADDRA ADDRB"
 
+WALLET = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
+
 
 def _user(permission=0, user=None):
     if user is None:
@@ -1882,9 +1884,6 @@ class TestPnlViewsOverrides:
         assert b"4 USD per unit" in content
         assert b">Your value</summary>" in content
         assert b"3 of your own figures are not used" in content
-
-
-WALLET = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
 
 
 @pytest.mark.django_db

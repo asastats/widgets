@@ -42,6 +42,11 @@ EVENT_LABELS = {
     "own_in": "From your other wallet",
 }
 
+#: Price alert presets as (label, multiple of the average cost).
+ALERT_PRESETS = (("Break-even", 1), ("+25%", 1.25), ("+50%", 1.5), ("-20%", 0.8))
+#: The chart's SVG viewBox: width, height and inner padding.
+CHART_WIDTH, CHART_HEIGHT, CHART_PAD = 600, 180, 6
+
 
 def money(value, currency):
     """Return `value` in micro-units as text in `currency`, or a dash.
@@ -169,10 +174,6 @@ def asset_label(row):
         return row.get("pool") or f"LP {row['asset']}"
 
     return row.get("unit") or row.get("name") or f"#{row['asset']}"
-
-
-#: Price alert presets as (label, multiple of the average cost).
-ALERT_PRESETS = (("Break-even", 1), ("+25%", 1.25), ("+50%", 1.5), ("-20%", 0.8))
 
 
 def alert_presets(row):
@@ -529,10 +530,6 @@ def event_row(event, decimals, currency, explorer=None):
         else "",
         "description": event.get("description") or "",
     }
-
-
-#: The chart's SVG viewBox: width, height and inner padding.
-CHART_WIDTH, CHART_HEIGHT, CHART_PAD = 600, 180, 6
 
 
 def _extreme(row, currency):

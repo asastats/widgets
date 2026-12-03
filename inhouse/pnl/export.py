@@ -33,6 +33,22 @@ HEADER = (
     "Notes",
 )
 
+EVENTS_HEADER = (
+    "Date (UTC)",
+    "Transaction ID",
+    "Asset ID",
+    "Asset",
+    "Event",
+    "Description",
+    "Quantity",
+    "Value",
+    "Unit price",
+    "Cost",
+    "Realized",
+    "Currency",
+    "Fiat per USD",
+)
+
 
 def _text(value):
     """Return `value` safe from being read as a spreadsheet formula.
@@ -197,23 +213,6 @@ def table_csv(data, separator=","):
     writer.writerows(_asset_line(row) for row in data["assets"])
     writer.writerow(_total_line(data["totals"]))
     return output.getvalue()
-
-
-EVENTS_HEADER = (
-    "Date (UTC)",
-    "Transaction ID",
-    "Asset ID",
-    "Asset",
-    "Event",
-    "Description",
-    "Quantity",
-    "Value",
-    "Unit price",
-    "Cost",
-    "Realized",
-    "Currency",
-    "Fiat per USD",
-)
 
 
 def _event_line(event, asset, currency):
