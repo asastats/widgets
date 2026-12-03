@@ -6,13 +6,13 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 19:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: hr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -21,528 +21,529 @@ msgstr ""
 
 #: inhouse/alerts/static/alerts/alerts.js:218
 msgid "This device is on"
-msgstr ""
+msgstr "Ovaj uređaj je uključen"
 
 #: inhouse/alerts/static/alerts/alerts.js:218
 msgid "This browser is on"
-msgstr ""
+msgstr "Ovaj preglednik je uključen"
 
 #: inhouse/alerts/static/alerts/alerts.js:230
 #: inhouse/alerts/static/alerts/alerts.js:235
 msgid "The alerts worker did not start."
-msgstr ""
+msgstr "Pozadinski proces za upozorenja nije se pokrenuo."
 
 #: inhouse/alerts/static/alerts/alerts.js:261
 #: inhouse/alerts/static/alerts/alerts.js:303
 msgid "Could not enable notifications."
-msgstr ""
+msgstr "Nije bilo moguće uključiti obavijesti."
 
 #: inhouse/alerts/static/alerts/alerts.js:267
 msgid "Not available in this browser."
-msgstr ""
+msgstr "Nije dostupno u ovom pregledniku."
 
 #: inhouse/alerts/static/alerts/alerts.js:274
 msgid "Notifications are blocked in this browser's settings."
-msgstr ""
+msgstr "Obavijesti su blokirane u postavkama ovog preglednika."
 
 #: inhouse/alerts/static/alerts/alerts.js:298
 msgid "The server refused the subscription."
-msgstr ""
+msgstr "Poslužitelj je odbio pretplatu."
 
 #: inhouse/alerts/static/alerts/alerts.js:300
 msgid "This browser is on."
-msgstr ""
+msgstr "Ovaj preglednik je uključen."
 
 #: inhouse/alerts/static/alerts/alerts.js:541
 msgid "Now %(figure)s"
-msgstr ""
+msgstr "Sada %(figure)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:929
 msgctxt "sweep badge"
 msgid "Close"
-msgstr ""
+msgstr "Zatvaranje"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:936
 msgctxt "sweep badge"
 msgid "Forfeit"
-msgstr ""
+msgstr "Predaja"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:943
 msgctxt "sweep badge"
 msgid "Convert"
-msgstr ""
+msgstr "Pretvorba"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:950
 msgctxt "sweep badge"
 msgid "Unpriced"
-msgstr ""
+msgstr "Bez cijene"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:969
 msgctxt "sweep badge"
 msgid "Keep"
-msgstr ""
+msgstr "Zadržava se"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:975
 msgctxt "sweep badge"
 msgid "In use"
-msgstr ""
+msgstr "U upotrebi"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1042
 msgid "to an unnamed address"
-msgstr ""
+msgstr "na neimenovanu adresu"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1045
 msgid "to %(address)s"
-msgstr ""
+msgstr "na %(address)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1051
 msgid "stays in this account"
-msgstr ""
+msgstr "ostaje na ovom računu"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1114
 msgctxt "sweep badge"
 msgid "Close out"
-msgstr ""
+msgstr "Napuštanje"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1120
 msgctxt "sweep badge"
 msgid "Clear state"
-msgstr ""
+msgstr "Brisanje stanja"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
 msgid "Deleted app"
-msgstr ""
+msgstr "Izbrisana aplikacija"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
 msgid "Unknown app"
-msgstr ""
+msgstr "Nepoznata aplikacija"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1453
 msgid "You recover"
-msgstr ""
+msgstr "Vraćaš"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1454
 msgid "Network fees"
-msgstr ""
+msgstr "Mrežne naknade"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1455
 msgid "Signatures"
-msgstr ""
+msgstr "Potpisi"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1456
 msgid "Holdings"
-msgstr ""
+msgstr "Stanja"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1458
 msgid "Apps"
-msgstr ""
+msgstr "Aplikacije"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1490
 msgid ""
 "Nothing to sweep. %(count)s holding could not be valued and was left alone."
 msgid_plural ""
 "Nothing to sweep. %(count)s holdings could not be valued and were left alone."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Nema ničega za čišćenje. %(count)s stanje nije bilo moguće procijeniti pa je ostavljeno."
+msgstr[1] "Nema ničega za čišćenje. %(count)s stanja nije bilo moguće procijeniti pa su ostavljena."
+msgstr[2] "Nema ničega za čišćenje. %(count)s stanja nije bilo moguće procijeniti pa su ostavljena."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1497
 msgid "Nothing to sweep."
-msgstr ""
+msgstr "Nema ničega za čišćenje."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1502
 msgid "%(count)s signature to recover about %(algo)s ALGO"
 msgid_plural "%(count)s signatures to recover about %(algo)s ALGO"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%(count)s potpis za povrat oko %(algo)s ALGO"
+msgstr[1] "%(count)s potpisa za povrat oko %(algo)s ALGO"
+msgstr[2] "%(count)s potpisa za povrat oko %(algo)s ALGO"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1518
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1745
 msgid "Nothing to sweep"
-msgstr ""
+msgstr "Nema ničega za čišćenje"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1522
 msgid "Sign the next group"
-msgstr ""
+msgstr "Potpiši sljedeću grupu"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1540
 msgid "Signature %(current)s of %(total)s"
-msgstr ""
+msgstr "Potpis %(current)s od %(total)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1735
 msgid "Reading your holdings…"
-msgstr ""
+msgstr "Čitaju se tvoja stanja…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1799
 msgid ""
 "Your holdings could not be checked against this address's portfolio, so only "
 "empty holdings are offered - nothing that still holds a balance will be "
 "touched. %(reason)s"
-msgstr ""
+msgstr "Tvoja stanja nije bilo moguće usporediti s portfeljem ove adrese, pa se nude samo prazna stanja - ništa što još ima saldo neće biti dirnuto. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1809
 msgid ""
 "Conversions are unavailable right now, so only close-outs are offered. "
 "%(reason)s"
-msgstr ""
+msgstr "Pretvorbe trenutno nisu dostupne, pa se nude samo zatvaranja. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1817
 msgid "App opt-ins cannot be left right now. %(reason)s"
-msgstr ""
+msgstr "Opt-ine aplikacija trenutno nije moguće napustiti. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1830
 msgid "Kept, because the app refused to be left: %(apps)s."
-msgstr ""
+msgstr "Zadržano jer je aplikacija odbila napuštanje: %(apps)s."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
 msgid "This address holds no assets."
-msgstr ""
+msgstr "Ova adresa ne drži nijedan token."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr ""
+msgstr "Ovdje ništa nije prašina."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"
-msgstr ""
+msgstr "Opt-ini aplikacija"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2018
 msgid "Connect your wallet to sign this group."
-msgstr ""
+msgstr "Poveži novčanik da bi potpisao ovu grupu."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2025
 msgid "Check your wallet…"
-msgstr ""
+msgstr "Provjeri svoj novčanik…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2035
 msgid "Signed. Submitted as %(txid)s."
-msgstr ""
+msgstr "Potpisano. Poslano kao %(txid)s."
 
 #: inhouse/historic/static/historic/historic.js:218
 msgid "Loading portfolio for %(when)s"
-msgstr ""
+msgstr "Učitava se portfelj za %(when)s"
 
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
-msgstr ""
+msgstr "Učitava se portfelj…"
 
 #: inhouse/historic/static/historic/historic.js:882
 msgid "Are you sure you want to delete all the existing data?"
-msgstr ""
+msgstr "Sigurno želiš izbrisati sve postojeće podatke?"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:412
 msgid "%(count)s new"
-msgstr ""
+msgstr "Novo: %(count)s"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:527
 msgid "Refresh this page in real time"
-msgstr ""
+msgstr "Osvježavaj ovu stranicu u stvarnom vremenu"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:528
 msgid ""
 "Reload this page about once a minute, waiting for a pause if you are reading"
-msgstr ""
+msgstr "Ponovno učitavaj ovu stranicu otprilike jednom u minuti, uz čekanje stanke dok čitaš"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:611
 msgid "%(time)s left"
-msgstr ""
+msgstr "Preostalo: %(time)s"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:623
 msgid "under a minute"
-msgstr ""
+msgstr "manje od minute"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:627
 msgid "%(minutes)s min"
-msgstr ""
+msgstr "%(minutes)s min"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:632
 msgid "%(hours)sh %(minutes)sm"
-msgstr ""
+msgstr "%(hours)s h %(minutes)s min"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:633
 msgid "%(hours)sh"
-msgstr ""
+msgstr "%(hours)s h"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:90
 msgid "all of %(collection)s"
-msgstr ""
+msgstr "cijela kolekcija %(collection)s"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:110
 msgid "A group needs a name."
-msgstr ""
+msgstr "Grupa treba ime."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:115
 msgid "You can keep %(count)s groups on a page."
-msgstr ""
+msgstr "Najveći broj grupa na stranici: %(count)s."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:128
 msgid "This NFT is already in %(group)s with all of %(collection)s."
-msgstr ""
+msgstr "Ovaj NFT već je u grupi %(group)s s cijelom kolekcijom %(collection)s."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:134
 msgid "A page can hold %(count)s grouped NFTs."
-msgstr ""
+msgstr "Najveći broj grupiranih NFT-ova na stranici: %(count)s."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:138
 msgid "A group can draw from %(count)s collections."
-msgstr ""
+msgstr "Najveći broj kolekcija u grupi: %(count)s."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:221
 msgid "New group…"
-msgstr ""
+msgstr "Nova grupa…"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:235
 msgid "Add the whole collection to a group"
-msgstr ""
+msgstr "Dodaj cijelu kolekciju u grupu"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:242
 msgid "Add to a group"
-msgstr ""
+msgstr "Dodaj u grupu"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:260
 msgid "Loading…"
-msgstr ""
+msgstr "Učitavanje…"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:278
 msgid "Remove from group"
-msgstr ""
+msgstr "Ukloni iz grupe"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:286
 msgid "This group could not be loaded. Close and open it again to retry."
-msgstr ""
+msgstr "Ovu grupu nije bilo moguće učitati. Zatvori je i ponovno otvori za novi pokušaj."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
 msgid "My groups"
-msgstr ""
+msgstr "Moje grupe"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
 msgid "My groups (kept in this browser)"
-msgstr ""
+msgstr "Moje grupe (spremljene u ovom pregledniku)"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:321
 msgid "Delete group"
-msgstr ""
+msgstr "Izbriši grupu"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:338
 msgid "Name of the new group:"
-msgstr ""
+msgstr "Ime nove grupe:"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:363
 msgid "Delete the group %(group)s? Its NFTs stay where they are."
-msgstr ""
+msgstr "Izbrisati grupu %(group)s? Njezini NFT-ovi ostaju gdje jesu."
 
 #: inhouse/swapcore/static/swap/swap.js:887
 msgid "Fetching best route…"
-msgstr ""
+msgstr "Dohvaća se najbolja ruta…"
 
 #: inhouse/swapcore/static/swap/swap.js:888
 msgid "Finding the best route"
-msgstr ""
+msgstr "Traži se najbolja ruta"
 
 #: inhouse/swapcore/static/swap/swap.js:894
 msgid "No route available for this swap. Try a different amount or asset."
-msgstr ""
+msgstr "Za ovu zamjenu nema dostupne rute. Pokušaj s drugim iznosom ili tokenom."
 
 #: inhouse/swapcore/static/swap/swap.js:898
 msgid "No route available"
-msgstr ""
+msgstr "Nema dostupne rute"
 
 #: inhouse/swapcore/static/swap/swap.js:915
 msgid "Could not fetch a quote: %(reason)s"
-msgstr ""
+msgstr "Nije bilo moguće dohvatiti ponudu: %(reason)s"
 
 #: inhouse/swapcore/static/swap/swap.js:919
 msgid "Quote unavailable"
-msgstr ""
+msgstr "Ponuda nije dostupna"
 
 #: inhouse/swapcore/static/swap/swap.js:929
 msgid "Not enough %(unit)s"
-msgstr ""
+msgstr "Nedovoljno %(unit)s"
 
 #: inhouse/swapcore/static/swap/swap.js:930
 msgid "Not enough to cover this"
-msgstr ""
+msgstr "Nedovoljno za pokriće"
 
 #: inhouse/swapcore/static/swap/swap.js:940
 msgid "Connect the wallet for this address to swap."
-msgstr ""
+msgstr "Poveži novčanik ove adrese da bi obavio zamjenu."
 
 #: inhouse/swapcore/static/swap/swap.js:950
 msgid "Re-checking balance…"
-msgstr ""
+msgstr "Ponovno se provjerava saldo…"
 
 #: inhouse/swapcore/static/swap/swap.js:951
 msgid "Re-checking balance"
-msgstr ""
+msgstr "Ponovna provjera salda"
 
 #: inhouse/swapcore/static/swap/swap.js:960
 msgid "Insufficient balance — it may have changed."
-msgstr ""
+msgstr "Nedovoljan saldo — možda se promijenio."
 
 #: inhouse/swapcore/static/swap/swap.js:967
 #: inhouse/swapcore/static/swap/swap.js:1018
 #: inhouse/swapcore/static/swap/swap.js:1031
 msgid "Awaiting signature…"
-msgstr ""
+msgstr "Čeka se potpis…"
 
 #: inhouse/swapcore/static/swap/swap.js:968
 #: inhouse/swapcore/static/swap/swap.js:1015
 #: inhouse/swapcore/static/swap/swap.js:1019
 #: inhouse/swapcore/static/swap/swap.js:1033
 msgid "Check your wallet"
-msgstr ""
+msgstr "Provjeri svoj novčanik"
 
 #: inhouse/swapcore/static/swap/swap.js:984
 msgid "Building transaction…"
-msgstr ""
+msgstr "Izrađuje se transakcija…"
 
 #: inhouse/swapcore/static/swap/swap.js:985
 msgid "Building transaction"
-msgstr ""
+msgstr "Izrada transakcije"
 
 #: inhouse/swapcore/static/swap/swap.js:1014
 msgid "Opting in — this is the first of two signatures…"
-msgstr ""
+msgstr "Opt-in — ovo je prvi od dva potpisa…"
 
 #: inhouse/swapcore/static/swap/swap.js:1030
 msgid "Awaiting signature (may include opt-in)…"
-msgstr ""
+msgstr "Čeka se potpis (može uključivati opt-in)…"
 
 #: inhouse/swapcore/static/swap/swap.js:1046
 msgid "Swap failed or cancelled: %(reason)s"
-msgstr ""
+msgstr "Zamjena nije uspjela ili je otkazana: %(reason)s"
 
 #: inhouse/swapcore/static/swap/swap.js:1049
 msgid "Try again"
-msgstr ""
+msgstr "Pokušaj ponovno"
 
 #: inhouse/swapcore/static/swap/swap.js:1055
 msgid "Swap submitted"
-msgstr ""
+msgstr "Zamjena poslana"
 
 #: inhouse/swapcore/static/swap/swap.js:1194
 msgid "Quote ready"
-msgstr ""
+msgstr "Ponuda spremna"
 
 #: inhouse/swapcore/static/swap/swap.js:1217
 msgid "Maximum sent"
-msgstr ""
+msgstr "Najviše poslano"
 
 #: inhouse/swapcore/static/swap/swap.js:1219
 msgid "Minimum received"
-msgstr ""
+msgstr "Najmanje primljeno"
 
 #: inhouse/swapcore/static/swap/swap.js:1226
 msgid "Price impact"
-msgstr ""
+msgstr "Utjecaj na cijenu"
 
 #: inhouse/swapcore/static/swap/swap.js:1230
 msgid "Network fee"
-msgstr ""
+msgstr "Mrežna naknada"
 
 #: inhouse/swapcore/static/swap/swap.js:1232
 msgid "Route"
-msgstr ""
+msgstr "Ruta"
 
 #: inhouse/swapcore/static/swap/swap.js:1247
 msgid "Best route across %(count)s venue"
 msgid_plural "Best route across %(count)s venues"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Najbolja ruta preko %(count)s platforme"
+msgstr[1] "Najbolja ruta preko %(count)s platforme"
+msgstr[2] "Najbolja ruta preko %(count)s platformi"
 
 #: inhouse/swapcore/static/swap/swap.js:1275
 msgid "Need up to %(need)s but you have %(have)s."
-msgstr ""
+msgstr "Potrebno je do %(need)s, a imaš %(have)s."
 
 #: inhouse/swapcore/static/swap/swap.js:1276
 msgid "You only have %(have)s (tried to sell %(need)s)."
-msgstr ""
+msgstr "Imaš samo %(have)s (pokušao si prodati %(need)s)."
 
 #: inhouse/swapcore/static/swap/swap.js:1343
 msgid "Select a token"
-msgstr ""
+msgstr "Odaberi token"
 
 #: inhouse/swapcore/static/swap/swap.js:1344
 msgid "Enter an amount"
-msgstr ""
+msgstr "Unesi iznos"
 
 #: inhouse/swapcore/static/swap/swap.js:1345
 msgid "Opt in and swap"
-msgstr ""
+msgstr "Opt-in i zamjena"
 
 #: inhouse/swapcore/static/swap/swap.js:1345
 #: inhouse/swapcore/static/swap/swap.js:2229
 msgctxt "button"
 msgid "Swap"
-msgstr ""
+msgstr "Zamijeni"
 
 #: inhouse/swapcore/static/swap/swap.js:1432
 msgid "Swap is not available for this address."
-msgstr ""
+msgstr "Zamjena nije dostupna za ovu adresu."
 
 #: inhouse/swapcore/static/swap/swap.js:1623
 msgid "asset"
-msgstr ""
+msgstr "token"
 
 #: inhouse/swapcore/static/swap/swap.js:1630
 msgid "Buying %(unit)s (#%(id)s) — type to change"
-msgstr ""
+msgstr "Kupuješ %(unit)s (#%(id)s) — upiši za promjenu"
 
 #: inhouse/swapcore/static/swap/swap.js:1661
 #: inhouse/swapcore/static/swap/swap.js:2015
 msgid "Search name, unit or asset ID"
-msgstr ""
+msgstr "Traži po nazivu, jedinici ili ID-u tokena"
 
 #: inhouse/swapcore/static/swap/swap.js:1690
 msgid "Swap submitted: "
-msgstr ""
+msgstr "Zamjena poslana: "
 
 #: inhouse/swapcore/static/swap/swap.js:1804
 msgid "Connect wallet to swap"
-msgstr ""
+msgstr "Poveži novčanik za zamjenu"
 
 #: inhouse/swapcore/static/swap/swap.js:1823
 msgid "Select"
-msgstr ""
+msgstr "Odaberi"
 
 #: inhouse/swapcore/static/swap/swap.js:1824
 msgid "Select token"
-msgstr ""
+msgstr "Odaberi token"
 
 #: inhouse/swapcore/static/swap/swap.js:1858
 msgid "Swap the two assets"
-msgstr ""
+msgstr "Zamijeni mjesta tokenima"
 
 #: inhouse/swapcore/static/swap/swap.js:1859
 msgid "You can only swap into this direction from an asset you hold"
-msgstr ""
+msgstr "U ovom smjeru možeš zamijeniti samo iz tokena koji držiš"
 
 #: inhouse/swapcore/static/swap/swap.js:1929
 msgid "You hold nothing else to spend on this swap."
-msgstr ""
+msgstr "Nemaš ništa drugo što bi potrošio na ovu zamjenu."
 
 #: inhouse/swapcore/static/swap/swap.js:1946
 msgid "Select a token to pay with"
-msgstr ""
+msgstr "Odaberi token kojim plaćaš"
 
 #: inhouse/swapcore/static/swap/swap.js:1946
 msgid "Select a token to receive"
-msgstr ""
+msgstr "Odaberi token koji primaš"
 
 #: inhouse/swapcore/static/swap/swap.js:2031
 msgid "At %(value)s% a swap can fill far below the price you were quoted."
-msgstr ""
+msgstr "Uz %(value)s% zamjena se može izvršiti daleko ispod ponuđene cijene."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
 msgid ""
 "Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
+msgstr "Ispod 0.1% većina zamjena ne uspije prije potvrde, a naknadu svejedno plaćaš."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"
-msgstr ""
+msgstr "Sakrij"
 
 #: inhouse/swapcore/static/swap/swap.js:2370
 msgid "You hold no other assets to spend on a buy."
-msgstr ""
+msgstr "Nemaš drugih tokena koje bi potrošio na kupnju."
