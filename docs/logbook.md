@@ -3315,3 +3315,17 @@ The frontend's `base.html` footer gained the Explore and Developers columns (`sm
 guard `core/tests/test_jest_fixture.py` failed on the class difference until it was regenerated with
 `REGENERATE_JEST_FIXTURE=1`. The diff is the footer plus the CSRF token, which changes on every render. The widget's
 `npx jest` wasn't run in the workspace (no node_modules); CI runs it.
+
+## Repository-wide - widget pages are always English, for now (2026-12-03)
+
+The frontend gained its i18n machinery (frontend logbook, `website/languages`): `LocaleMiddleware` now picks the
+language from the reader's profile, cookie or browser. Every path under `/widgets/` is held to English by the
+frontend's `languages.services.ENGLISH_ONLY_PREFIXES`, because Django localizes numbers in template output: under
+German a `{{ value }}` in a data attribute renders `1,5`, and these templates have had no audit for that yet. The
+widgets are also embedded on other sites, whose readers never chose a language. Plan step 4 (marking these
+templates, `|unlocalize` on every machine-read number, a `locale/` of their own) lifts the rule.
+
+## inhouse/historic/tests/javascript/index.html - fixture regenerated for the language switch (2026-12-03)
+
+The frontend's `base.html` footer gained the language switch and loads `/jsi18n/` before `site.js`; the fixture was
+regenerated with `REGENERATE_JEST_FIXTURE=1` from the frontend. Jest wasn't run in the workspace; CI runs it.

@@ -218,7 +218,7 @@
             have been fixed, click below to start from scratch.
           </p>
           <form id="id-reset" method="get" action="/widgets/historic/540A5D8CEC896E073F9170AF0A962503E69147CF/reset">
-            <input type="hidden" name="csrfmiddlewaretoken" value="z90C2ff5WtVFBxszo7j7lp2jyVK7ny77SpcZSbHImAwa0hVLP7WnSRMo8KkK8Y6i">
+            <input type="hidden" name="csrfmiddlewaretoken" value="wBhhdKVcvxzTcKRvTFwktN6ujuNmQYIxBYnAkIIvOC1oZLvdlay5T7XHJLV6vUwv">
             <button class="danger" type="submit" name="reset">Reset</button>
           </form>
         </section>
@@ -357,6 +357,37 @@
       </div>
     </nav>
 
+    <div class="mt-8">
+<form method="post" action="/language/" id="id-language-switch">
+  <input type="hidden" name="next" value="/widgets/historic/540A5D8CEC896E073F9170AF0A962503E69147CF">
+  <ul class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm" aria-label="Language">
+    
+    <li><button type="submit" name="language" value="de" id="id-language-de" lang="de" title="German"
+      class="link link-hover">Deutsch</button></li>
+    
+    <li><button type="submit" name="language" value="en" id="id-language-en" lang="en" title="English"
+      class="link font-semibold" aria-current="true">English</button></li>
+    
+    <li><button type="submit" name="language" value="es" id="id-language-es" lang="es" title="Spanish"
+      class="link link-hover">Español</button></li>
+    
+    <li><button type="submit" name="language" value="fr" id="id-language-fr" lang="fr" title="French"
+      class="link link-hover">Français</button></li>
+    
+    <li><button type="submit" name="language" value="hr" id="id-language-hr" lang="hr" title="Croatian"
+      class="link link-hover">Hrvatski</button></li>
+    
+    <li><button type="submit" name="language" value="uk" id="id-language-uk" lang="uk" title="Ukrainian"
+      class="link link-hover">Українська</button></li>
+    
+    <li><button type="submit" name="language" value="zh-hans" id="id-language-zh-hans" lang="zh-hans" title="Simplified Chinese"
+      class="link link-hover">简体中文</button></li>
+    
+  </ul>
+</form>
+</div>
+    
+
     
     
   </div>
@@ -378,7 +409,7 @@
       
       <div id="modal-tab-login" class="modal-tab-panel is-active">
         <form class="login" id="modal_login_form" method="POST" action="/accounts/login/">
-          <input type="hidden" name="csrfmiddlewaretoken" value="z90C2ff5WtVFBxszo7j7lp2jyVK7ny77SpcZSbHImAwa0hVLP7WnSRMo8KkK8Y6i">
+          <input type="hidden" name="csrfmiddlewaretoken" value="wBhhdKVcvxzTcKRvTFwktN6ujuNmQYIxBYnAkIIvOC1oZLvdlay5T7XHJLV6vUwv">
           <input type="hidden" name="next" value="" id="id_modal_login_next" />
           <label class="block">
             <span class="mb-1 block text-sm">Login:</span>
@@ -424,7 +455,7 @@
 
 
 <div id="wallet-connect" data-api-base="/api/v2/wallet/login">
-  <input type="hidden" name="csrfmiddlewaretoken" value="z90C2ff5WtVFBxszo7j7lp2jyVK7ny77SpcZSbHImAwa0hVLP7WnSRMo8KkK8Y6i">
+  <input type="hidden" name="csrfmiddlewaretoken" value="wBhhdKVcvxzTcKRvTFwktN6ujuNmQYIxBYnAkIIvOC1oZLvdlay5T7XHJLV6vUwv">
 
   <h5 class="text-lg font-semibold">Sign in with your wallet</h5>
   <p class="mt-2 text-sm text-base-content/80">Connect a wallet you have already linked to your
@@ -614,7 +645,7 @@
      data-api-base="/api/v2/wallet/login"
      data-wc-project-id="111111111111111111111"
      class="">
-  <input type="hidden" name="csrfmiddlewaretoken" value="z90C2ff5WtVFBxszo7j7lp2jyVK7ny77SpcZSbHImAwa0hVLP7WnSRMo8KkK8Y6i">
+  <input type="hidden" name="csrfmiddlewaretoken" value="wBhhdKVcvxzTcKRvTFwktN6ujuNmQYIxBYnAkIIvOC1oZLvdlay5T7XHJLV6vUwv">
 
   <h5>Other chains (EVM)</h5>
   <p>Connect an Ethereum-compatible wallet and prove control by signing a
@@ -649,6 +680,8 @@
 
 <script src="/static/js/jquery-2.2.4.min.js"></script>
 <script src="/static/js/htmx.min.js"></script>
+
+<script src="/jsi18n/?l=en"></script>
 <script src="/static/js/site.js"></script>
 <script src="/static/js/fiat.js"></script>
 <script src="/static/js/theme.js"></script>
