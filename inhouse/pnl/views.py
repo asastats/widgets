@@ -14,6 +14,7 @@ from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext, gettext_lazy as _
 from django.views.generic import TemplateView, View
 
 from api.client import BackendError, engine_request
@@ -49,21 +50,21 @@ from .manifest import MANIFEST
 from .models import PnlBundle, PnlHiddenAsset, PnlOverride, PnlSettings
 from .tiers import features_for
 
-ADDRESSES_LIMIT_ERROR = (
+ADDRESSES_LIMIT_ERROR = _(
     "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription tier"
     "</a> allows profit and loss for up to %s address(es)."
 )
 #: The app's variant: no link towards buying (core.appclient.purchase_hidden).
-ADDRESSES_LIMIT_ERROR_APP = (
+ADDRESSES_LIMIT_ERROR_APP = _(
     "Your subscription tier allows profit and loss for up to %s address(es)."
 )
 PERIOD_LABELS = {
-    "all": "All time",
-    "ytd": "This year",
-    "30d": "30 days",
-    "7d": "7 days",
+    "all": _("All time"),
+    "ytd": _("This year"),
+    "30d": _("30 days"),
+    "7d": _("7 days"),
 }
-LINKED_ONLY_ERROR = (
+LINKED_ONLY_ERROR = _(
     "Without a subscription, profit and loss is available for one address you "
     "have linked to your account."
 )
@@ -77,11 +78,11 @@ UPDATE_QUEUED_LIMIT = 1800
 #: Session key: per bundle, the report the reader last asked for, so the
 #: Download tab shows its state on return instead of the form.
 REPORT_SESSION_KEY = "pnl_reports"
-REPORT_EXPIRED_MESSAGE = "That PDF report is no longer available; prepare it again below."
-EXPORT_WAIT_MESSAGE = (
+REPORT_EXPIRED_MESSAGE = _("That PDF report is no longer available; prepare it again below.")
+EXPORT_WAIT_MESSAGE = _(
     "Profit and loss is still being worked out; download the CSV once the table shows."
 )
-EVENTS_WAIT_MESSAGE = (
+EVENTS_WAIT_MESSAGE = _(
     "The events are still being prepared; download them again in a minute."
 )
 #: Most overrides of each kind a reader may keep per bundle; the engine's limit.
@@ -988,7 +989,7 @@ class PnlOverrideView(PnlAccessMixin, View):
             if not form.is_valid() or (not existing and count >= OVERRIDES_LIMIT):
                 errors = [
                     message for messages in form.errors.values() for message in messages
-                ] or [f"At most {OVERRIDES_LIMIT} per bundle."]
+                ] or [gettext("At most %(limit)s per bundle.") % {"limit": OVERRIDES_LIMIT}]
                 return render(request, "pnl/_override_error.html", {"errors": errors})
 
             PnlOverride.objects.update_or_create(
@@ -1035,14 +1036,14 @@ class PnlWalletsView(PnlAccessMixin, View):
         if request.POST.get("remove") == "1":
             PnlOverride.objects.filter(**lookup).delete()
         elif not is_valid_address(address):
-            error = "That is not an Algorand address."
+            error = gettext("That is not an Algorand address.")
         elif address in self.addresses.split():
-            error = "That address is already in this bundle."
+            error = gettext("That address is already in this bundle.")
         elif (
             not PnlOverride.objects.filter(**lookup).exists()
             and self.saved_overrides("own").count() >= OVERRIDES_LIMIT
         ):
-            error = f"At most {OVERRIDES_LIMIT} per bundle."
+            error = gettext("At most %(limit)s per bundle.") % {"limit": OVERRIDES_LIMIT}
         else:
             PnlOverride.objects.get_or_create(
                 **lookup, defaults={"amount": 0, "currency": ""}

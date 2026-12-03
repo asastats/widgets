@@ -1,5 +1,5 @@
-{% extends 'base.html' %}{% load static %}{% load core_extras %}
-{% block title %}Swap (HOGSWAP Router) - {{ WEBSITE_NAME }}{% endblock %}
+{% extends 'base.html' %}{% load static %}{% load core_extras %}{% load i18n %}
+{% block title %}{% blocktranslate with router="HOGSWAP Router" %}Swap ({{ router }}){% endblocktranslate %} - {{ WEBSITE_NAME }}{% endblock %}
 {% block content %}
 {# Page context + non-secret router config handed to the shared controller via #}
 {# data-*. The #id-swap-swap id is the controller's router-agnostic shell hook. #}
@@ -12,7 +12,7 @@
      data-explorer-base="{% explorer_base %}"
      data-explorer-tx-path="{% explorer_tx_path %}">
 
-  <h1 class="swap-page-title">Swap</h1>
+  <h1 class="swap-page-title">{% translate "Swap" context "title" %}</h1>
 
   {% if linked_addresses %}
   {# Native <details> per address: no framework component to initialise, and #}
@@ -30,7 +30,7 @@
   </ul>
   {% else %}
   <blockquote id="id-swap-locked">
-    Connect the wallet that owns an address on this page to swap from it.
+    {% blocktranslate trimmed %}Connect the wallet that owns an address on this page to swap from it.{% endblocktranslate %}
   </blockquote>
   {% endif %}
 </div>
@@ -39,6 +39,9 @@
 {# group, so the controller's own signAndSend path applies and only the       #}
 {# bridge's plain `signer` is needed - no router-specific signer as Haystack  #}
 {# requires.                                                                  #}
+{% endblock %}
+
+{% block otherfooter %}
 <script src="{% static 'hogswap/hogswap-sdk.bundle.js' %}"></script>
 <script src="{% static 'swap/swap.js' %}"></script>
 {% endblock %}

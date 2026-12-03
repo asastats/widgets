@@ -1,1 +1,1 @@
-{% load core_extras %}<li class="pnl-muted">Removed {{ bundle|short_address }}.</li>
+{% load i18n %}{% load core_extras %}<li class="pnl-muted">{% blocktranslate with bundle=bundle|short_address %}Removed {{ bundle }}.{% endblocktranslate %}</li>

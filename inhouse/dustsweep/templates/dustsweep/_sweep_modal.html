@@ -1,4 +1,4 @@
-{# Dust Sweep modal. Opened by a .id-dustsweep-open button carrying           #}
+{% load i18n %}{# Dust Sweep modal. Opened by a .id-dustsweep-open button carrying           #}
 {# data-address; dustsweep.js plans against that address and renders the      #}
 {# result into .id-dustsweep-panel.                                           #}
 {#                                                                            #}
@@ -16,13 +16,13 @@
   <div class="dustsweep-shell">
 
     <div class="dustsweep-head">
-      <h2 class="dustsweep-title">Dust Sweep</h2>
+      <h2 class="dustsweep-title">{% translate "Dust Sweep" %}</h2>
       <span class="dustsweep-tag id-dustsweep-address-tag"></span>
       <span class="dustsweep-head-spacer"></span>
 
       <button type="button" class="dustsweep-iconbtn id-dustsweep-threshold-toggle"
               aria-expanded="false" aria-controls="dustsweep-threshold-pop"
-              title="What counts as dust">
+              title="{% translate "What counts as dust" %}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
              stroke-linecap="round" aria-hidden="true">
           <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/>
@@ -32,14 +32,14 @@
       </button>
 
       <button type="button" class="dustsweep-iconbtn dustsweep-iconbtn-plain id-dustsweep-close"
-              aria-label="Close dust sweep">
+              aria-label="{% translate "Close dust sweep" %}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
              stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
     <div class="dustsweep-threshold" id="dustsweep-threshold-pop" hidden>
-      <span class="dustsweep-micro">Sweep holdings worth up to</span>
+      <span class="dustsweep-micro">{% translate "Sweep holdings worth up to" %}</span>
       <div class="dustsweep-threshold-row">
         <button type="button" class="dustsweep-chip id-dustsweep-threshold-preset"
                 data-threshold="0.1">0.1</button>
@@ -48,7 +48,7 @@
         <button type="button" class="dustsweep-chip id-dustsweep-threshold-preset"
                 data-threshold="5">5</button>
         <input type="text" class="dustsweep-threshold-custom dustsweep-num id-dustsweep-threshold-custom"
-               inputmode="decimal" placeholder="ALGO" aria-label="Custom dust threshold in ALGO">
+               inputmode="decimal" placeholder="ALGO" aria-label="{% translate "Custom dust threshold in ALGO" %}">
       </div>
     </div>
 
@@ -56,11 +56,11 @@
 {# much of my account does this touch.                                    #}
     <dl class="dustsweep-summary id-dustsweep-summary"></dl>
 
-    <div class="dustsweep-modes" role="tablist" aria-label="Which holdings to show">
+    <div class="dustsweep-modes" role="tablist" aria-label="{% translate "Which holdings to show" %}">
       <button type="button" role="tab" data-dustsweep-filter="sweeping"
-              aria-selected="true">To sweep</button>
+              aria-selected="true">{% translate "To sweep" %}</button>
       <button type="button" role="tab" data-dustsweep-filter="all"
-              aria-selected="false">Everything</button>
+              aria-selected="false">{% translate "Everything" %}</button>
     </div>
 
     <div class="id-dustsweep-panel dustsweep-panel"></div>
@@ -69,14 +69,14 @@
 
     <div class="dustsweep-cta-wrap">
       <button type="button" class="dustsweep-cta id-dustsweep-cta" disabled>
-        Reading your holdings…
+        {% translate "Reading your holdings…" %}
       </button>
       <p class="dustsweep-why id-dustsweep-why"></p>
     </div>
 
     <div class="dustsweep-foot">
       <span class="dustsweep-num id-dustsweep-progress"></span>
-      <span class="dustsweep-foot-note">Closing a holding returns the 0.1 ALGO it locks; leaving an app returns what its opt-in locks.</span>
+      <span class="dustsweep-foot-note">{% translate "Closing a holding returns the 0.1 ALGO it locks; leaving an app returns what its opt-in locks." %}</span>
     </div>
   </div>
 </dialog>

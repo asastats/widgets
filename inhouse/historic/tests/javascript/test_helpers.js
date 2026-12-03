@@ -67,3 +67,12 @@ global.fiatStub = (code = "USD", rate = 1, symbol = code === "USD" ? "$" : "") =
 
 // The host page loads its fiat.js before the widget; a reader who chose nothing is USD.
 global.Fiat = global.fiatStub();
+
+// Stand-ins for Django's /jsi18n/ catalogue.
+global.gettext = (msgid) => msgid;
+global.ngettext = (singular, plural, count) => (count == 1 ? singular : plural);
+global.pgettext = (context, msgid) => msgid;
+global.interpolate = (fmt, obj, named) =>
+  named
+    ? fmt.replace(/%\(\w+\)s/g, (match) => String(obj[match.slice(2, -2)]))
+    : fmt.replace(/%s/g, () => String(obj.shift()));

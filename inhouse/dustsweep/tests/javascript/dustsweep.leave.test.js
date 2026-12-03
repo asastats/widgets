@@ -123,6 +123,7 @@ describe("app lines and choices", () => {
     expect(sweep.isLeavable(CLOSE_7)).toBe(true);
     expect(sweep.isLeavable(KEPT_9)).toBe(false);
     expect(sweep.isLeavable(null)).toBe(false);
+    expect(sweep.appBadge(CLOSE_7)).toEqual({ label: "Close out", tone: "close" });
     expect(sweep.appBadge(CLEAR_8)).toEqual({ label: "Clear state", tone: "close" });
     expect(sweep.appBadge(KEPT_9)).toEqual(sweep.INERT.keep);
   });

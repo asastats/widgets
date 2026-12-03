@@ -1,4 +1,4 @@
-{% load l10n %}
+{% load l10n %}{% load i18n %}
 {% comment %} The rule list and the form, swapped in place by htmx.
 
    Its own partial rather than part of the modal, because every mutation
@@ -68,7 +68,7 @@
     {% csrf_token %}
 
     <label class="alerts-field">
-      <span>Watch</span>
+      <span>{% translate "Watch" %}</span>
       <select name="subject" class="alerts-subject">
         {% for value, label in subjects %}
         <option value="{{ value }}"
@@ -86,8 +86,9 @@
     {% endcomment %}
     {% if not portfolio_alerts_available %}
     <p class="alerts-tiernote">
-      Portfolio alerts &mdash; your total, a holding, what a holding is worth
-      &mdash; come with {% if PURCHASE_HIDDEN %}Asastatser{% else %}<a href="{% url 'subscriptions' %}" class="link">Asastatser</a>{% endif %}.
+      {% if PURCHASE_HIDDEN %}{% blocktranslate trimmed %}Portfolio alerts &mdash; your total, a holding, what a holding is worth
+      &mdash; come with Asastatser.{% endblocktranslate %}{% else %}{% url 'subscriptions' as subscriptions_url %}{% blocktranslate trimmed %}Portfolio alerts &mdash; your total, a holding, what a holding is worth
+      &mdash; come with <a href="{{ subscriptions_url }}" class="link">Asastatser</a>.{% endblocktranslate %}{% endif %}
     </p>
     {% endif %}
 
@@ -110,7 +111,7 @@
        may keep an alert may search.
     {% endcomment %}
     <div class="alerts-field alerts-asset-field" hidden>
-      <span class="alerts-field-label">Asset</span>
+      <span class="alerts-field-label">{% translate "Asset" %}</span>
       <input type="hidden" name="asset_id" class="alerts-asset-id"
              value="{{ form.asset_id.value|default_if_none:'' }}">
       {# **The unit the picker showed, inside the field and beside the id.** #}
@@ -127,7 +128,7 @@
         {# `default_if_none` and a string test, never `{% if value %}`: **ALGO's #}
         {# asset id is 0**, which is falsy, so a truth test labels an ALGO rule #}
         {# "Choose asset" and loses the unit `chooseAsset` would have shown.    #}
-        <span class="alerts-assetbtn-text">{% with chosen=form.asset_id.value|default_if_none:'' %}{% if chosen != '' %}{{ form.asset_unit.value|default_if_none:'' }} #{{ chosen }}{% else %}Choose asset{% endif %}{% endwith %}</span>
+        <span class="alerts-assetbtn-text">{% with chosen=form.asset_id.value|default_if_none:'' %}{% if chosen != '' %}{{ form.asset_unit.value|default_if_none:'' }} #{{ chosen }}{% else %}{% translate "Choose asset" %}{% endif %}{% endwith %}</span>
       </button>
 
       {% comment %} The picker, a sheet over the whole modal rather than a nested
@@ -141,13 +142,13 @@
       {% endcomment %}
       <div class="alerts-picker" hidden>
         <div class="alerts-picker-head">
-          <h3 class="alerts-picker-title">Select an asset</h3>
+          <h3 class="alerts-picker-title">{% translate "Select an asset" %}</h3>
           <button type="button" class="alerts-picker-close id-alerts-picker-close"
-                  aria-label="Back to the rule">&times;</button>
+                  aria-label="{% translate "Back to the rule" %}">&times;</button>
         </div>
         <label class="alerts-search">
           <input type="search" class="alerts-asset-search"
-                 placeholder="Search name, unit or asset ID"
+                 placeholder="{% translate "Search name, unit or asset ID" %}"
                  hx-get="{% url 'swap_assets' %}"
                  hx-trigger="keyup changed delay:300ms"
                  hx-target="next .alerts-asset-results"
@@ -159,18 +160,18 @@
 
     {# `alerts.js` fills the list from the page's NFT rows (`data-collection-id`). #}
     <div class="alerts-field alerts-collection-field" hidden>
-      <span>Collection</span>
+      <span>{% translate "Collection" %}</span>
       <select name="collection_id" class="alerts-collection">
-        <option value="">Choose a collection</option>
+        <option value="">{% translate "Choose a collection" %}</option>
         {% if form.collection_id.value %}<option value="{{ form.collection_id.value }}" selected>{{ form.collection_name.value|default:form.collection_id.value }}</option>{% endif %}
       </select>
       <input type="hidden" name="collection_name" class="alerts-collection-name"
              value="{{ form.collection_name.value|default_if_none:'' }}">
-      <small class="alerts-collection-note">The collections on this page.</small>
+      <small class="alerts-collection-note">{% translate "The collections on this page." %}</small>
     </div>
 
     <label class="alerts-field alerts-direction-field">
-      <span>When it</span>
+      <span>{% translate "When it" %}</span>
       <select name="direction" class="alerts-direction">
         {% for value, label in directions %}
         <option value="{{ value }}"
@@ -190,12 +191,12 @@
        The toggle is hidden for a percentage, which is not a currency.
     {% endcomment %}
     <label class="alerts-field alerts-threshold-field">
-      <span>Threshold</span>
+      <span>{% translate "Threshold" %}</span>
       <span class="alerts-threshold-row">
         <input type="text" name="threshold" class="alerts-threshold"
                inputmode="decimal" required
-               value="{{ form.threshold.value|default_if_none:'' }}">
-        <span class="alerts-units" role="group" aria-label="Threshold unit">
+               value="{{ form.threshold.value|default_if_none:''|unlocalize }}">
+        <span class="alerts-units" role="group" aria-label="{% translate "Threshold unit" %}">
           {% for value, label in units %}
           <button type="button" class="alerts-unit id-alerts-unit"
                   data-unit="{{ value }}"
@@ -209,8 +210,8 @@
          at. Absent when the page has never been re-priced. `alerts.js` fills it
          per subject and keeps it in the chosen unit. {% endcomment %}
       <small class="alerts-now"
-             data-current-total="{{ current_total|default_if_none:'' }}"
-             data-algo-per-usd="{{ algo_per_usd|default_if_none:'' }}"
+             data-current-total="{{ current_total|default_if_none:''|unlocalize }}"
+             data-algo-per-usd="{{ algo_per_usd|default_if_none:''|unlocalize }}"
              data-usd-rate="{{ fiat.rate|default:1|unlocalize }}"
              data-usd-symbol="{{ fiat.symbol|default:'$' }}"></small>
     </label>
@@ -219,7 +220,7 @@
        depends on how often the thing is sampled, and a reader typing one has no
        way to know whether it means anything for their asset. {% endcomment %}
     <label class="alerts-field alerts-window-field" hidden>
-      <span>Over</span>
+      <span>{% translate "Over" %}</span>
       <select name="window_seconds">
         {% for value, label in windows %}
         <option value="{{ value }}"
@@ -232,13 +233,13 @@
          measured against a total from that long ago or it is not reported at
          all - which is the whole reason for the wait. {% endcomment %}
       <small class="alerts-window-note">
-        A new alert starts reporting once it has this much history.
+        {% translate "A new alert starts reporting once it has this much history." %}
       </small>
     </label>
 
     {# data-app-haptic: app.js taps on click (wallet/src/app/haptics.ts). #}
     <button type="submit" class="alerts-save" data-app-haptic>
-      {% if editing %}Save changes{% else %}Add alert{% endif %}
+      {% if editing %}{% translate "Save changes" %}{% else %}{% translate "Add alert" %}{% endif %}
     </button>
     {% if editing %}
     {# Reloads the panel as it was, which is the only way back out of editing #}
@@ -246,16 +247,16 @@
     <button type="button" class="alerts-cancel"
             hx-get="{% url 'alerts' address %}"
             hx-target="#id-alerts-modal-slot"
-            hx-swap="innerHTML">Cancel</button>
+            hx-swap="innerHTML">{% translate "Cancel" %}</button>
     {% endif %}
   </form>
   {% else %}
   <p class="alerts-full">
-    That is all {{ rules_allowed }} of your alerts.
+    {% blocktranslate trimmed %}That is all {{ rules_allowed }} of your alerts.{% endblocktranslate %}
     {% if more_rules_available and not PURCHASE_HIDDEN %}
-    <a href="{% url 'subscriptions' %}" class="link">Upgrade for more</a>.
+    <a href="{% url 'subscriptions' %}" class="link">{% translate "Upgrade for more" %}</a>.
     {% else %}
-    Remove one to make room for another.
+    {% translate "Remove one to make room for another." %}
     {% endif %}
   </p>
   {% endif %}
@@ -265,7 +266,7 @@
   {% comment %} The remainder, not the total: the view does the arithmetic so
      this does not, and so there is only one place to get it wrong. {% endcomment %}
   <p class="alerts-left{% if rules_capped %} alerts-left-capped{% endif %}">
-    {{ rules_left }} of {{ rules_allowed }} left{% if rules_capped %}{% comment %}
+    {% blocktranslate trimmed %}{{ rules_left }} of {{ rules_allowed }} left{% endblocktranslate %}{% if rules_capped %}{% comment %}
        **Why the number is explained here and not only where the form was.**
        A reader at the limit sees the form disappear, and the sentence that
        says why sits where the form used to be - which is below the fold on a
@@ -276,11 +277,15 @@
        `tiers.more_rules_available`.
     {% endcomment %}&nbsp;&mdash;
     {% if more_rules_available and PURCHASE_HIDDEN %}
-    the limit of your current plan.
+    {# Translators: follows "3 of 5 left —". #}
+    {% translate "the limit of your current plan." %}
     {% elif more_rules_available %}
-    <a href="{% url 'subscriptions' %}" class="link">a larger plan</a> keeps more.
+    {% url 'subscriptions' as subscriptions_url %}
+    {# Translators: follows "3 of 5 left —". #}
+    {% blocktranslate trimmed %}<a href="{{ subscriptions_url }}" class="link">a larger plan</a> keeps more.{% endblocktranslate %}
     {% else %}
-    the most any plan keeps.
+    {# Translators: follows "3 of 5 left —". #}
+    {% translate "the most any plan keeps." %}
     {% endif %}{% endif %}
   </p>
 
@@ -290,8 +295,8 @@
      quantity. See `tiers.ALERT_PAGES_PER_TIER`. {% endcomment %}
   {% if portfolio_alerts_available %}
   <p class="alerts-pages">
-    {{ pages_kept }} of {{ pages_allowed }}
-    portfolio {% if pages_allowed == 1 %}page{% else %}pages{% endif %}.
+    {% blocktranslate trimmed count counter=pages_allowed with kept=pages_kept %}{{ kept }} of {{ counter }}
+    portfolio page.{% plural %}{{ kept }} of {{ counter }} portfolio pages.{% endblocktranslate %}
   </p>
   {% endif %}
 
@@ -305,15 +310,15 @@
               hx-get="{% url 'alerts_rule_edit' address rule.pk %}"
               hx-target="#id-alerts-panel"
               hx-swap="outerHTML"
-              aria-label="Change this alert">Edit</button>
+              aria-label="{% translate "Change this alert" %}">{% translate "Edit" %}</button>
       <button type="button" class="alerts-remove"
               hx-post="{% url 'alerts_rule_delete' address rule.pk %}"
               hx-target="#id-alerts-panel"
               hx-swap="outerHTML"
-              aria-label="Remove this alert">&times;</button>
+              aria-label="{% translate "Remove this alert" %}">&times;</button>
     </li>
     {% empty %}
-    <li class="alerts-empty">No alerts yet.</li>
+    <li class="alerts-empty">{% translate "No alerts yet." %}</li>
     {% endfor %}
   </ul>
 </div>

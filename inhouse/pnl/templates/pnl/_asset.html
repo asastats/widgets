@@ -1,23 +1,23 @@
-<section class="pnl-asset">
+{% load i18n %}<section class="pnl-asset">
   <h3>{{ asset_label }}</h3>
-  <a class="pnl-link" href="#id-pnl-body">Back to the table</a>
+  <a class="pnl-link" href="#id-pnl-body">{% translate "Back to the table" %}</a>
   <table class="pnl-table">
     <thead>
-      <tr><th>Date</th><th>Event</th><th>Quantity</th><th>Value</th><th>Cost</th><th>Realized</th><th>Transaction</th></tr>
+      <tr><th>{% translate "Date" %}</th><th>{% translate "Event" %}</th><th>{% translate "Quantity" %}</th><th>{% translate "Value" %}</th><th>{% translate "Cost" %}</th><th>{% translate "Realized" %}</th><th>{% translate "Transaction" %}</th></tr>
     </thead>
     <tbody>
       {% for event in events %}
         <tr>
-          <td data-label="Date" class="pnl-text">{{ event.date }}</td>
-          <td data-label="Event" class="pnl-text">{{ event.kind }}{% if event.unpriced %} <span class="pnl-badge">no price</span>{% endif %}{% if event.description %}<span class="pnl-event-note">{{ event.description }}</span>{% endif %}</td>
-          <td data-label="Quantity">{{ event.quantity }}</td>
-          <td data-label="Value">{{ event.value }}</td>
-          <td data-label="Cost">{{ event.cost }}{% if event.override %}<span class="pnl-cell-note" title="Set by you on {{ event.override.updated_at|date:'j M Y' }}">you paid {{ event.override.amount_text }} {{ event.override.currency|upper }}</span>{% endif %}{% if features.overrides and event.deposit %}{% include "pnl/_override_form.html" with kind="basis" event=event.id override=event.override title="What you paid for this deposit in total, instead of its market value on arrival" set_label="Set cost" change_label="Change cost" amount_label="Paid in total" remove_label="Remove your cost" %}{% endif %}</td>
-          <td data-label="Realized" class="{{ event.realized_tone }}">{{ event.realized }}</td>
-          <td data-label="Transaction" class="pnl-text">{% if event.link %}<a class="pnl-txid" href="{{ event.link }}" target="_blank" rel="noopener" title="{{ event.id }}">{{ event.id|truncatechars:12 }}</a>{% else %}<span class="pnl-txid" title="{{ event.id }}">{{ event.id|truncatechars:12 }}</span>{% endif %}</td>
+          <td data-label="{% translate "Date" %}" class="pnl-text">{{ event.date }}</td>
+          <td data-label="{% translate "Event" %}" class="pnl-text">{{ event.kind }}{% if event.unpriced %} <span class="pnl-badge">{% translate "no price" %}</span>{% endif %}{% if event.description %}<span class="pnl-event-note">{{ event.description }}</span>{% endif %}</td>
+          <td data-label="{% translate "Quantity" %}">{{ event.quantity }}</td>
+          <td data-label="{% translate "Value" %}">{{ event.value }}</td>
+          <td data-label="{% translate "Cost" %}">{{ event.cost }}{% if event.override %}<span class="pnl-cell-note" title="{% blocktranslate with date=event.override.updated_at|date:'j M Y' %}Set by you on {{ date }}{% endblocktranslate %}">{% blocktranslate with amount=event.override.amount_text currency=event.override.currency|upper %}you paid {{ amount }} {{ currency }}{% endblocktranslate %}</span>{% endif %}{% if features.overrides and event.deposit %}{% include "pnl/_override_form.html" with kind="basis" event=event.id override=event.override title=_("What you paid for this deposit in total, instead of its market value on arrival") set_label=_("Set cost") change_label=_("Change cost") amount_label=_("Paid in total") remove_label=_("Remove your cost") %}{% endif %}</td>
+          <td data-label="{% translate "Realized" %}" class="{{ event.realized_tone }}">{{ event.realized }}</td>
+          <td data-label="{% translate "Transaction" %}" class="pnl-text">{% if event.link %}<a class="pnl-txid" href="{{ event.link }}" target="_blank" rel="noopener" title="{{ event.id }}">{{ event.id|truncatechars:12 }}</a>{% else %}<span class="pnl-txid" title="{{ event.id }}">{{ event.id|truncatechars:12 }}</span>{% endif %}</td>
         </tr>
       {% empty %}
-        <tr><td colspan="7">No events.</td></tr>
+        <tr><td colspan="7">{% translate "No events." %}</td></tr>
       {% endfor %}
     </tbody>
   </table>

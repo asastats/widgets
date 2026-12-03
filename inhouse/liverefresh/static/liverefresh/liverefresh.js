@@ -409,7 +409,7 @@
     if (!badge) {
       return;
     }
-    badge.textContent = unread + " new";
+    badge.textContent = interpolate(gettext("%(count)s new"), { count: unread }, true);
     badge.hidden = unread === 0;
   }
 
@@ -524,8 +524,8 @@
   function refreshTitle() {
     var live = !!(marker && marker.parentNode && marker.dataset.pollUrl);
     var text = live
-      ? "Refresh this page in real time"
-      : "Reload this page about once a minute, waiting for a pause if you are reading";
+      ? gettext("Refresh this page in real time")
+      : gettext("Reload this page about once a minute, waiting for a pause if you are reading");
     var control = document.getElementById("tb-refresh") || document.querySelector(".refresh label");
     if (control) control.setAttribute("title", text);
   }
@@ -608,7 +608,7 @@
     if (control && badge.parentNode !== control.parentNode) {
       control.parentNode.insertBefore(badge, control.nextSibling);
     }
-    badge.textContent = humanize(seconds) + " left";
+    badge.textContent = interpolate(gettext("%(time)s left"), { time: humanize(seconds) }, true);
     badge.hidden = !armed();
   }
 
@@ -620,15 +620,17 @@
    */
   function humanize(seconds) {
     if (seconds < 60) {
-      return "under a minute";
+      return gettext("under a minute");
     }
     var minutes = Math.floor(seconds / 60);
     if (minutes < 60) {
-      return minutes + " min";
+      return interpolate(gettext("%(minutes)s min"), { minutes: minutes }, true);
     }
     var hours = Math.floor(minutes / 60);
     var rest = minutes % 60;
-    return rest ? hours + "h " + rest + "m" : hours + "h";
+    return rest
+      ? interpolate(gettext("%(hours)sh %(minutes)sm"), { hours: hours, minutes: rest }, true)
+      : interpolate(gettext("%(hours)sh"), { hours: hours }, true);
   }
 
   /**

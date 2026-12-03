@@ -22,6 +22,7 @@ import json
 from django.conf import settings
 from django.http import JsonResponse
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext
 from django.views.decorators.cache import never_cache
 from django.views.generic.base import TemplateView, View
 
@@ -144,7 +145,7 @@ class DustSweepPlanView(WidgetAccessMixin, View):
             ).json()
         except BackendError as error:
             return JsonResponse(
-                {"error": error.detail or "the sweep is unavailable"},
+                {"error": error.detail or gettext("the sweep is unavailable")},
                 status=error.status_code or 502,
             )
 

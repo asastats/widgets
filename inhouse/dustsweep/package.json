@@ -25,6 +25,9 @@
       "lcov",
       "text"
     ],
+    "setupFiles": [
+      "<rootDir>/tests/javascript/test_helpers.js"
+    ],
     "testEnvironment": "jsdom"
   },
   "devDependencies": {

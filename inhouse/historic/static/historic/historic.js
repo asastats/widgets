@@ -215,8 +215,8 @@ function messageReceived(event) {
  */
 function showAssetsLoading(whenText) {
   var message = whenText
-    ? "Loading portfolio for " + whenText
-    : "Loading portfolio\u2026";
+    ? interpolate(gettext("Loading portfolio for %(when)s"), { when: whenText }, true)
+    : gettext("Loading portfolio\u2026");
   $("#id-assets")
     .attr("aria-busy", "true")
     .html(
@@ -879,7 +879,7 @@ function isItemInArray(item, array) {
 function openModalConfirmReset(event) {
   event.preventDefault();
   $("#id_pconfirm").text(
-    "Are you sure you want to delete all the existing data?",
+    gettext("Are you sure you want to delete all the existing data?"),
   );
   // snippets/modal_confirm.html is a native <dialog> now, so there is no
   // M.Modal instance to fetch. The guard is for jsdom, which implements

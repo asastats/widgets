@@ -1,0 +1,545 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 19:57+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: inhouse/alerts/static/alerts/alerts.js:218
+msgid "This device is on"
+msgstr ""
+
+#: inhouse/alerts/static/alerts/alerts.js:218
+msgid "This browser is on"
+msgstr ""
+
+#: inhouse/alerts/static/alerts/alerts.js:230
+#: inhouse/alerts/static/alerts/alerts.js:235
+msgid "The alerts worker did not start."
+msgstr ""
+
+#: inhouse/alerts/static/alerts/alerts.js:261
+#: inhouse/alerts/static/alerts/alerts.js:303
+msgid "Could not enable notifications."
+msgstr ""
+
+#: inhouse/alerts/static/alerts/alerts.js:267
+msgid "Not available in this browser."
+msgstr ""
+
+#: inhouse/alerts/static/alerts/alerts.js:274
+msgid "Notifications are blocked in this browser's settings."
+msgstr ""
+
+#: inhouse/alerts/static/alerts/alerts.js:298
+msgid "The server refused the subscription."
+msgstr ""
+
+#: inhouse/alerts/static/alerts/alerts.js:300
+msgid "This browser is on."
+msgstr ""
+
+#: inhouse/alerts/static/alerts/alerts.js:541
+msgid "Now %(figure)s"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:929
+msgctxt "sweep badge"
+msgid "Close"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:936
+msgctxt "sweep badge"
+msgid "Forfeit"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:943
+msgctxt "sweep badge"
+msgid "Convert"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:950
+msgctxt "sweep badge"
+msgid "Unpriced"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:969
+msgctxt "sweep badge"
+msgid "Keep"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:975
+msgctxt "sweep badge"
+msgid "In use"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1042
+msgid "to an unnamed address"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1045
+msgid "to %(address)s"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1051
+msgid "stays in this account"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1114
+msgctxt "sweep badge"
+msgid "Close out"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1120
+msgctxt "sweep badge"
+msgid "Clear state"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
+msgid "Deleted app"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
+msgid "Unknown app"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1453
+msgid "You recover"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1454
+msgid "Network fees"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1455
+msgid "Signatures"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1456
+msgid "Holdings"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1458
+msgid "Apps"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1490
+msgid ""
+"Nothing to sweep. %(count)s holding could not be valued and was left alone."
+msgid_plural ""
+"Nothing to sweep. %(count)s holdings could not be valued and were left alone."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1497
+msgid "Nothing to sweep."
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1502
+msgid "%(count)s signature to recover about %(algo)s ALGO"
+msgid_plural "%(count)s signatures to recover about %(algo)s ALGO"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1518
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1745
+msgid "Nothing to sweep"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1522
+msgid "Sign the next group"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1540
+msgid "Signature %(current)s of %(total)s"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1735
+msgid "Reading your holdings…"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1799
+msgid ""
+"Your holdings could not be checked against this address's portfolio, so only "
+"empty holdings are offered - nothing that still holds a balance will be "
+"touched. %(reason)s"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1809
+msgid ""
+"Conversions are unavailable right now, so only close-outs are offered. "
+"%(reason)s"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1817
+msgid "App opt-ins cannot be left right now. %(reason)s"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1830
+msgid "Kept, because the app refused to be left: %(apps)s."
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
+msgid "This address holds no assets."
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
+msgid "Nothing here is dust."
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
+msgid "App opt-ins"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:2018
+msgid "Connect your wallet to sign this group."
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:2025
+msgid "Check your wallet…"
+msgstr ""
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:2035
+msgid "Signed. Submitted as %(txid)s."
+msgstr ""
+
+#: inhouse/historic/static/historic/historic.js:218
+msgid "Loading portfolio for %(when)s"
+msgstr ""
+
+#: inhouse/historic/static/historic/historic.js:219
+msgid "Loading portfolio…"
+msgstr ""
+
+#: inhouse/historic/static/historic/historic.js:882
+msgid "Are you sure you want to delete all the existing data?"
+msgstr ""
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:412
+msgid "%(count)s new"
+msgstr ""
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:527
+msgid "Refresh this page in real time"
+msgstr ""
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:528
+msgid ""
+"Reload this page about once a minute, waiting for a pause if you are reading"
+msgstr ""
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:611
+msgid "%(time)s left"
+msgstr ""
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:623
+msgid "under a minute"
+msgstr ""
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:627
+msgid "%(minutes)s min"
+msgstr ""
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:632
+msgid "%(hours)sh %(minutes)sm"
+msgstr ""
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:633
+msgid "%(hours)sh"
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:90
+msgid "all of %(collection)s"
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:110
+msgid "A group needs a name."
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:115
+msgid "You can keep %(count)s groups on a page."
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:128
+msgid "This NFT is already in %(group)s with all of %(collection)s."
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:134
+msgid "A page can hold %(count)s grouped NFTs."
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:138
+msgid "A group can draw from %(count)s collections."
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:221
+msgid "New group…"
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:235
+msgid "Add the whole collection to a group"
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:242
+msgid "Add to a group"
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:260
+msgid "Loading…"
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:278
+msgid "Remove from group"
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:286
+msgid "This group could not be loaded. Close and open it again to retry."
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
+msgid "My groups"
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
+msgid "My groups (kept in this browser)"
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:321
+msgid "Delete group"
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:338
+msgid "Name of the new group:"
+msgstr ""
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:363
+msgid "Delete the group %(group)s? Its NFTs stay where they are."
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:887
+msgid "Fetching best route…"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:888
+msgid "Finding the best route"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:894
+msgid "No route available for this swap. Try a different amount or asset."
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:898
+msgid "No route available"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:915
+msgid "Could not fetch a quote: %(reason)s"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:919
+msgid "Quote unavailable"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:929
+msgid "Not enough %(unit)s"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:930
+msgid "Not enough to cover this"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:940
+msgid "Connect the wallet for this address to swap."
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:950
+msgid "Re-checking balance…"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:951
+msgid "Re-checking balance"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:960
+msgid "Insufficient balance — it may have changed."
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:967
+#: inhouse/swapcore/static/swap/swap.js:1018
+#: inhouse/swapcore/static/swap/swap.js:1031
+msgid "Awaiting signature…"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:968
+#: inhouse/swapcore/static/swap/swap.js:1015
+#: inhouse/swapcore/static/swap/swap.js:1019
+#: inhouse/swapcore/static/swap/swap.js:1033
+msgid "Check your wallet"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:984
+msgid "Building transaction…"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:985
+msgid "Building transaction"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1014
+msgid "Opting in — this is the first of two signatures…"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1030
+msgid "Awaiting signature (may include opt-in)…"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1046
+msgid "Swap failed or cancelled: %(reason)s"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1049
+msgid "Try again"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1055
+msgid "Swap submitted"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1194
+msgid "Quote ready"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1217
+msgid "Maximum sent"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1219
+msgid "Minimum received"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1226
+msgid "Price impact"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1230
+msgid "Network fee"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1232
+msgid "Route"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1247
+msgid "Best route across %(count)s venue"
+msgid_plural "Best route across %(count)s venues"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inhouse/swapcore/static/swap/swap.js:1275
+msgid "Need up to %(need)s but you have %(have)s."
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1276
+msgid "You only have %(have)s (tried to sell %(need)s)."
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1343
+msgid "Select a token"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1344
+msgid "Enter an amount"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1345
+msgid "Opt in and swap"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1345
+#: inhouse/swapcore/static/swap/swap.js:2229
+msgctxt "button"
+msgid "Swap"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1432
+msgid "Swap is not available for this address."
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1623
+msgid "asset"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1630
+msgid "Buying %(unit)s (#%(id)s) — type to change"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1661
+#: inhouse/swapcore/static/swap/swap.js:2015
+msgid "Search name, unit or asset ID"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1690
+msgid "Swap submitted: "
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1804
+msgid "Connect wallet to swap"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1823
+msgid "Select"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1824
+msgid "Select token"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1858
+msgid "Swap the two assets"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1859
+msgid "You can only swap into this direction from an asset you hold"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1929
+msgid "You hold nothing else to spend on this swap."
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1946
+msgid "Select a token to pay with"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:1946
+msgid "Select a token to receive"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:2031
+msgid "At %(value)s% a swap can fill far below the price you were quoted."
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:2037
+msgid ""
+"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:2230
+msgid "Hide"
+msgstr ""
+
+#: inhouse/swapcore/static/swap/swap.js:2370
+msgid "You hold no other assets to spend on a buy."
+msgstr ""

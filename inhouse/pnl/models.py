@@ -2,6 +2,7 @@
 
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class PnlBundle(models.Model):
@@ -61,17 +62,17 @@ class PnlSettings(models.Model):
 
     SEPARATORS = {"comma": ",", "semicolon": ";", "tab": "\t"}
     SEPARATOR_CHOICES = [
-        ("comma", "Comma (,)"),
-        ("semicolon", "Semicolon (;)"),
-        ("tab", "Tab"),
+        ("comma", _("Comma (,)")),
+        ("semicolon", _("Semicolon (;)")),
+        ("tab", _("Tab")),
     ]
     COST_METHOD_CHOICES = [
-        ("average", "Average cost"),
-        ("fifo", "FIFO (first in, first out)"),
-        ("lifo", "LIFO (last in, first out)"),
-        ("hifo", "HIFO (highest cost out first)"),
+        ("average", _("Average cost")),
+        ("fifo", _("FIFO (first in, first out)")),
+        ("lifo", _("LIFO (last in, first out)")),
+        ("hifo", _("HIFO (highest cost out first)")),
     ]
-    PAGE_FORMAT_CHOICES = [("a4", "A4"), ("letter", "US Letter")]
+    PAGE_FORMAT_CHOICES = [("a4", "A4"), ("letter", _("US Letter"))]
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="pnl_settings"
@@ -169,7 +170,7 @@ class PnlOverride(models.Model):
     :type PnlOverride.updated_at: :class:`datetime.datetime`
     """
 
-    KIND_CHOICES = [("basis", "Deposit cost"), ("value", "Value"), ("own", "Wallet")]
+    KIND_CHOICES = [("basis", _("Deposit cost")), ("value", _("Value")), ("own", _("Wallet"))]
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="pnl_overrides"

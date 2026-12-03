@@ -215,7 +215,7 @@
       warning.parentNode.removeChild(warning);
     }
     var button = root.querySelector(".alerts-enable-btn");
-    if (button) button.textContent = inApp() ? "This device is on" : "This browser is on";
+    if (button) button.textContent = inApp() ? gettext("This device is on") : gettext("This browser is on");
   }
 
   /**
@@ -227,12 +227,12 @@
   function activated(registration) {
     if (registration.active) return Promise.resolve(registration);
     var worker = registration.installing || registration.waiting;
-    if (!worker) return Promise.reject(new Error("The alerts worker did not start."));
+    if (!worker) return Promise.reject(new Error(gettext("The alerts worker did not start.")));
     return new Promise(function (resolve, reject) {
       worker.addEventListener("statechange", function () {
         if (worker.state === "activated") resolve(registration);
         if (worker.state === "redundant") {
-          reject(new Error("The alerts worker did not start."));
+          reject(new Error(gettext("The alerts worker did not start.")));
         }
       });
     });
@@ -258,20 +258,20 @@
           return say(result.message);
         })
         .catch(function (error) {
-          return say(error.message || "Could not enable notifications.");
+          return say(error.message || gettext("Could not enable notifications."));
         });
     }
 
     if (supportState() !== "ok") {
       // The notice above the button already explains which case this is.
-      return Promise.resolve(say("Not available in this browser."));
+      return Promise.resolve(say(gettext("Not available in this browser.")));
     }
 
     return Notification.requestPermission()
       .then(function (permission) {
         if (permission !== "granted") {
           // Not an error, not retried: refusal is an answer.
-          throw new Error("Notifications are blocked in this browser's settings.");
+          throw new Error(gettext("Notifications are blocked in this browser's settings."));
         }
         return navigator.serviceWorker.register(root.dataset.workerUrl);
       })
@@ -295,12 +295,12 @@
         });
       })
       .then(function (response) {
-        if (!response.ok) throw new Error("The server refused the subscription.");
+        if (!response.ok) throw new Error(gettext("The server refused the subscription."));
         markEnabled(root);
-        return say("This browser is on.");
+        return say(gettext("This browser is on."));
       })
       .catch(function (error) {
-        return say(error.message || "Could not enable notifications.");
+        return say(error.message || gettext("Could not enable notifications."));
       });
   }
 
@@ -538,9 +538,10 @@
       var symbol = note.getAttribute("data-usd-symbol");
       // a panel rendered before the attribute existed is in USD
       if (symbol === null && figure.unit === "usd") symbol = "$";
-      if (figure.unit === "algo") text = "Now " + trim(figure.value) + " ALGO";
-      else if (symbol) text = "Now " + symbol + trim(figure.value);
-      else text = "Now " + trim(figure.value) + " " + figure.unit.toUpperCase();
+      var now = gettext("Now %(figure)s");
+      if (figure.unit === "algo") text = interpolate(now, { figure: trim(figure.value) + " ALGO" }, true);
+      else if (symbol) text = interpolate(now, { figure: symbol + trim(figure.value) }, true);
+      else text = interpolate(now, { figure: trim(figure.value) + " " + figure.unit.toUpperCase() }, true);
     }
     note.textContent = text;
     suggest(root);

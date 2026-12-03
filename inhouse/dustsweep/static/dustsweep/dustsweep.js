@@ -922,10 +922,34 @@ var ALGO_ASSET = 0;
  * rather than a disabled one.
  */
 var DISPOSITIONS = {
-  close: { label: "Close", included: true, tone: "close" },
-  forfeit: { label: "Forfeit", included: true, tone: "forfeit" },
-  convert: { label: "Convert", included: true, tone: "convert" },
-  unpriced: { label: "Unpriced", included: false, tone: "unpriced" },
+  close: {
+    included: true,
+    tone: "close",
+    get label() {
+      return pgettext("sweep badge", "Close");
+    },
+  },
+  forfeit: {
+    included: true,
+    tone: "forfeit",
+    get label() {
+      return pgettext("sweep badge", "Forfeit");
+    },
+  },
+  convert: {
+    included: true,
+    tone: "convert",
+    get label() {
+      return pgettext("sweep badge", "Convert");
+    },
+  },
+  unpriced: {
+    included: false,
+    tone: "unpriced",
+    get label() {
+      return pgettext("sweep badge", "Unpriced");
+    },
+  },
 };
 
 /**
@@ -939,8 +963,18 @@ var DISPOSITIONS = {
  * that quietly does nothing is worse than no checkbox.
  */
 var INERT = {
-  keep: { label: "Keep", tone: "keep" },
-  committed: { label: "In use", tone: "committed" },
+  keep: {
+    tone: "keep",
+    get label() {
+      return pgettext("sweep badge", "Keep");
+    },
+  },
+  committed: {
+    tone: "committed",
+    get label() {
+      return pgettext("sweep badge", "In use");
+    },
+  },
 };
 
 /** Return whether a sweep can do anything at all with this holding. */
@@ -1005,13 +1039,16 @@ function destinationLabel(holding) {
 
   if (holding.disposition === "forfeit") {
     var creator = holding.creator;
-    if (!creator) return { text: "to an unnamed address", title: "" };
+    if (!creator) return { text: gettext("to an unnamed address"), title: "" };
 
-    return { text: "to " + shortAddress(creator), title: creator };
+    return {
+      text: interpolate(gettext("to %(address)s"), { address: shortAddress(creator) }, true),
+      title: creator,
+    };
   }
 
   if (holding.disposition === "close") {
-    return { text: "stays in this account", title: "" };
+    return { text: gettext("stays in this account"), title: "" };
   }
 
   return { text: "", title: "" };
@@ -1071,8 +1108,18 @@ function choicePayload(holdings, choices) {
 
 /** Badges of an app opt-in the sweep can leave, by the plan's `action`. */
 var APP_ACTIONS = {
-  close: { label: "Close out", tone: "close" },
-  clear: { label: "Clear state", tone: "close" },
+  close: {
+    tone: "close",
+    get label() {
+      return pgettext("sweep badge", "Close out");
+    },
+  },
+  clear: {
+    tone: "close",
+    get label() {
+      return pgettext("sweep badge", "Clear state");
+    },
+  },
 };
 
 /** Return whether the sweep can leave this app opt-in. */
@@ -1091,7 +1138,7 @@ function appBadge(app) {
  */
 function appLabels(app) {
   var name = app && app.name;
-  if (!name) name = app && app.deleted ? "Deleted app" : "Unknown app";
+  if (!name) name = app && app.deleted ? gettext("Deleted app") : gettext("Unknown app");
   return { name: name, id: "#" + (app && app.id != null ? app.id : "?") };
 }
 
@@ -1403,12 +1450,12 @@ function summaryFigures(plan) {
   var swept =
     (summary.close || 0) + (summary.forfeit || 0) + (summary.convert || 0);
   var figures = [
-    { label: "You recover", value: algo(summary.recoverable) + " ALGO" },
-    { label: "Network fees", value: algo(summary.fees) + " ALGO" },
-    { label: "Signatures", value: String(summary.prompts || 0) },
-    { label: "Holdings", value: String(swept) },
+    { label: gettext("You recover"), value: algo(summary.recoverable) + " ALGO" },
+    { label: gettext("Network fees"), value: algo(summary.fees) + " ALGO" },
+    { label: gettext("Signatures"), value: String(summary.prompts || 0) },
+    { label: gettext("Holdings"), value: String(swept) },
   ];
-  if (summary.apps) figures.push({ label: "Apps", value: String(summary.apps) });
+  if (summary.apps) figures.push({ label: gettext("Apps"), value: String(summary.apps) });
   return figures;
 }
 
@@ -1438,17 +1485,26 @@ function summarise(plan) {
   var summary = combined(plan);
   if (!plan || !plan.next) {
     return summary.unpriced
-      ? "Nothing to sweep. " + summary.unpriced +
-          " holdings could not be valued and were left alone."
-      : "Nothing to sweep.";
+      ? interpolate(
+          ngettext(
+            "Nothing to sweep. %(count)s holding could not be valued and was left alone.",
+            "Nothing to sweep. %(count)s holdings could not be valued and were left alone.",
+            summary.unpriced
+          ),
+          { count: summary.unpriced },
+          true
+        )
+      : gettext("Nothing to sweep.");
   }
 
-  return (
-    summary.prompts +
-    (summary.prompts === 1 ? " signature" : " signatures") +
-    " to recover about " +
-    algo(summary.recoverable) +
-    " ALGO"
+  return interpolate(
+    ngettext(
+      "%(count)s signature to recover about %(algo)s ALGO",
+      "%(count)s signatures to recover about %(algo)s ALGO",
+      summary.prompts
+    ),
+    { count: summary.prompts, algo: algo(summary.recoverable) },
+    true
   );
 }
 
@@ -1459,11 +1515,11 @@ function summarise(plan) {
  * @returns {string}
  */
 function ctaLabel(plan) {
-  if (!plan || !plan.next) return "Nothing to sweep";
+  if (!plan || !plan.next) return gettext("Nothing to sweep");
 
   return plan.next.label
     ? plan.next.label.charAt(0).toUpperCase() + plan.next.label.slice(1)
-    : "Sign the next group";
+    : gettext("Sign the next group");
 }
 
 /**
@@ -1480,7 +1536,11 @@ function progressLabel(plan, signed) {
   var remaining = combined(plan).prompts;
   if (!remaining && !signed) return "";
 
-  return "Signature " + (signed + 1) + " of " + (signed + remaining);
+  return interpolate(
+    gettext("Signature %(current)s of %(total)s"),
+    { current: signed + 1, total: signed + remaining },
+    true
+  );
 }
 
 /* ------------------------------------------------------------------ *
@@ -1672,7 +1732,7 @@ function setThreshold(modal, current, value) {
 async function reload(modal, planUrl, current) {
   var cta = modal.querySelector(".id-dustsweep-cta");
   cta.disabled = true;
-  cta.textContent = "Reading your holdings…";
+  cta.textContent = gettext("Reading your holdings…");
   setNotice(modal, "");
   try {
     current.plan = await fetchPlan(planUrl, current.address, {
@@ -1682,7 +1742,7 @@ async function reload(modal, planUrl, current) {
     });
     render(modal, current);
   } catch (error) {
-    cta.textContent = "Nothing to sweep";
+    cta.textContent = gettext("Nothing to sweep");
     setNotice(modal, error.message, true);
   }
 }
@@ -1734,23 +1794,30 @@ function degradedNotice(plan) {
   if (!plan) return "";
 
   if (plan.evaluation_unavailable) {
-    return (
-      "Your holdings could not be checked against this address's portfolio, " +
-      "so only empty holdings are offered - nothing that still holds a " +
-      "balance will be touched. " +
-      plan.evaluation_unavailable
+    return interpolate(
+      gettext(
+        "Your holdings could not be checked against this address's portfolio, so only empty holdings are " +
+          "offered - nothing that still holds a balance will be touched. %(reason)s"
+      ),
+      { reason: plan.evaluation_unavailable },
+      true
     );
   }
 
   if (plan.conversions_unavailable) {
-    return (
-      "Conversions are unavailable right now, so only close-outs are offered. " +
-      plan.conversions_unavailable
+    return interpolate(
+      gettext("Conversions are unavailable right now, so only close-outs are offered. %(reason)s"),
+      { reason: plan.conversions_unavailable },
+      true
     );
   }
 
   if (plan.apps_unavailable) {
-    return "App opt-ins cannot be left right now. " + plan.apps_unavailable;
+    return interpolate(
+      gettext("App opt-ins cannot be left right now. %(reason)s"),
+      { reason: plan.apps_unavailable },
+      true
+    );
   }
 
   var refused = (Array.isArray(plan.refused_apps) ? plan.refused_apps : []).filter(
@@ -1759,14 +1826,16 @@ function degradedNotice(plan) {
     }
   );
   if (refused.length) {
-    return (
-      "Kept, because the app refused to be left: " +
-      refused
-        .map(function (one) {
-          return "#" + one.app;
-        })
-        .join(", ") +
-      "."
+    return interpolate(
+      gettext("Kept, because the app refused to be left: %(apps)s."),
+      {
+        apps: refused
+          .map(function (one) {
+            return "#" + one.app;
+          })
+          .join(", "),
+      },
+      true
     );
   }
 
@@ -1788,8 +1857,8 @@ function renderLines(modal, current) {
     empty.className = "dustsweep-empty";
     empty.textContent =
       current.filter === "all"
-        ? "This address holds no assets."
-        : "Nothing here is dust.";
+        ? gettext("This address holds no assets.")
+        : gettext("Nothing here is dust.");
     panel.appendChild(empty);
     return;
   }
@@ -1807,7 +1876,7 @@ function renderLines(modal, current) {
   if (apps.length) {
     var heading = document.createElement("p");
     heading.className = "dustsweep-micro";
-    heading.textContent = "App opt-ins";
+    heading.textContent = gettext("App opt-ins");
     var appsList = document.createElement("ul");
     appsList.className = "dustsweep-lines";
     apps.forEach(function (app) {
@@ -1946,14 +2015,14 @@ async function sign(modal, planUrl, current) {
   // and see what it would do *before* deciding to connect - so this is where
   // the bridge's absence is reported rather than at load.
   if (!window.asastatsSwap) {
-    setNotice(modal, "Connect your wallet to sign this group.", true);
+    setNotice(modal, gettext("Connect your wallet to sign this group."), true);
     return;
   }
 
   var cta = modal.querySelector(".id-dustsweep-cta");
   current.busy = true;
   cta.disabled = true;
-  cta.textContent = "Check your wallet…";
+  cta.textContent = gettext("Check your wallet…");
   setNotice(modal, "");
   try {
     var txid = await signAction(
@@ -1963,7 +2032,7 @@ async function sign(modal, planUrl, current) {
       current.routerApp
     );
     current.signed += 1;
-    setNotice(modal, "Signed. Submitted as " + txid + ".");
+    setNotice(modal, interpolate(gettext("Signed. Submitted as %(txid)s."), { txid: txid }, true));
     current.busy = false;
     await reload(modal, planUrl, current);
   } catch (error) {

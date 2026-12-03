@@ -1,4 +1,4 @@
-{% comment %} The alerts modal, fetched when the control is pressed.
+{% load i18n %}{% comment %} The alerts modal, fetched when the control is pressed.
 
    Anatomy follows the Dust Sweep modal, which follows the swap modal: a native
    <dialog>, a fixed head and foot around a scrolling panel. That is the design
@@ -16,18 +16,18 @@
 <dialog id="alerts-modal" class="alerts-modal">
   <div class="alerts-shell">
     <div class="alerts-head">
-      <h2 class="alerts-title">Alerts</h2>
+      <h2 class="alerts-title">{% translate "Alerts" %}</h2>
       <span class="alerts-head-spacer"></span>
       <button type="button" class="alerts-close id-alerts-close"
-              aria-label="Close">&times;</button>
+              aria-label="{% translate "Close" %}">&times;</button>
     </div>
 
     {% if alerts_entitled %}
       {% include "alerts/_panel.html" %}
     {% else %}
     <div class="alerts-panel">
-      <p>Alerts are available from the <span class="text-primary">Asastatser</span> tier.</p>
-      {% if not PURCHASE_HIDDEN %}<p><a href="{% url 'subscriptions' %}" class="link">See the plans</a></p>{% endif %}
+      <p>{% blocktranslate trimmed %}Alerts are available from the <span class="text-primary">Asastatser</span> tier.{% endblocktranslate %}</p>
+      {% if not PURCHASE_HIDDEN %}<p><a href="{% url 'subscriptions' %}" class="link">{% translate "See the plans" %}</a></p>{% endif %}
     </div>
     {% endif %}
 
@@ -46,19 +46,19 @@
     {% endcomment %}
     <div class="alerts-support">
       <p data-support="ios-install" class="alerts-warning" hidden>
-        <strong>On iPhone and iPad, alerts only arrive from the Home Screen.</strong>
-        Tap Share, then <em>Add to Home Screen</em>, and open {{ WEBSITE_NAME }}
-        from there. Rules you save now will be waiting.
+        <strong>{% translate "On iPhone and iPad, alerts only arrive from the Home Screen." %}</strong>
+        {% blocktranslate trimmed %}Tap Share, then <em>Add to Home Screen</em>, and open {{ WEBSITE_NAME }}
+        from there. Rules you save now will be waiting.{% endblocktranslate %}
       </p>
       <p data-support="ios-old" class="alerts-warning" hidden>
-        <strong>This iOS is too old for web alerts.</strong>
-        They need iOS 16.4 or later. Rules you save now will be kept, and will
-        start arriving once the device is updated.
+        <strong>{% translate "This iOS is too old for web alerts." %}</strong>
+        {% blocktranslate trimmed %}They need iOS 16.4 or later. Rules you save now will be kept, and will
+        start arriving once the device is updated.{% endblocktranslate %}
       </p>
       <p data-support="unsupported" class="alerts-warning" hidden>
-        <strong>This browser cannot receive web alerts.</strong>
-        Rules you save now are kept on your account, so they will be here when
-        you open {{ WEBSITE_NAME }} in a browser that can.
+        <strong>{% translate "This browser cannot receive web alerts." %}</strong>
+        {% blocktranslate trimmed %}Rules you save now are kept on your account, so they will be here when
+        you open {{ WEBSITE_NAME }} in a browser that can.{% endblocktranslate %}
       </p>
     </div>
 
@@ -96,25 +96,36 @@
       {% endcomment %}
       {% if rules_kept and not subscribed_browsers and not subscribed_phones %}
       <p class="alerts-warning">
-        <strong>No {% if APP_CLIENT %}device{% else %}browser{% endif %} is set to receive these.</strong>
-        {{ rules_kept }} alert{{ rules_kept|pluralize }} saved, and nothing to
-        send {{ rules_kept|pluralize:"it,them" }} to. They are held until a
-        {% if APP_CLIENT %}device{% else %}browser{% endif %} is on, so nothing is lost - but nothing arrives either.
+        {% if APP_CLIENT %}
+        <strong>{% translate "No device is set to receive these." %}</strong>
+        {% blocktranslate trimmed count counter=rules_kept %}{{ counter }} alert saved, and nothing to send it to. It is
+        held until a device is on, so nothing is lost - but nothing arrives either.{% plural %}{{ counter }} alerts
+        saved, and nothing to send them to. They are held until a device is on, so nothing is lost - but nothing
+        arrives either.{% endblocktranslate %}
+        {% else %}
+        <strong>{% translate "No browser is set to receive these." %}</strong>
+        {% blocktranslate trimmed count counter=rules_kept %}{{ counter }} alert saved, and nothing to send it to. It is
+        held until a browser is on, so nothing is lost - but nothing arrives either.{% plural %}{{ counter }} alerts
+        saved, and nothing to send them to. They are held until a browser is on, so nothing is lost - but nothing
+        arrives either.{% endblocktranslate %}
+        {% endif %}
       </p>
       {% endif %}
       {# Never "on" from here: the server cannot tell which browser is asking. #}
       {# `checkBrowser` in alerts.js relabels it when this one is subscribed.  #}
-      <button type="button" class="alerts-enable-btn id-alerts-enable">{% if APP_CLIENT %}Notify this device{% else %}Notify this browser{% endif %}</button>
+      <button type="button" class="alerts-enable-btn id-alerts-enable">{% if APP_CLIENT %}{% translate "Notify this device" %}{% else %}{% translate "Notify this browser" %}{% endif %}</button>
       <span class="alerts-enable-state" role="status"></span>
       {% if subscribed_browsers or subscribed_phones %}
       <p class="alerts-enable-count">
-        Alerts go to {% if subscribed_browsers %}{{ subscribed_browsers }} browser{{ subscribed_browsers|pluralize }}{% if subscribed_phones %} and {% endif %}{% endif %}{% if subscribed_phones %}{{ subscribed_phones }} phone{{ subscribed_phones|pluralize }}{% endif %} on your account.
+        {% if subscribed_browsers %}{% blocktranslate count counter=subscribed_browsers asvar browsers_text %}{{ counter }} browser{% plural %}{{ counter }} browsers{% endblocktranslate %}{% endif %}
+        {% if subscribed_phones %}{% blocktranslate count counter=subscribed_phones asvar phones_text %}{{ counter }} phone{% plural %}{{ counter }} phones{% endblocktranslate %}{% endif %}
+        {% if subscribed_browsers and subscribed_phones %}{% blocktranslate with browsers=browsers_text phones=phones_text %}Alerts go to {{ browsers }} and {{ phones }} on your account.{% endblocktranslate %}{% elif subscribed_browsers %}{% blocktranslate with devices=browsers_text %}Alerts go to {{ devices }} on your account.{% endblocktranslate %}{% else %}{% blocktranslate with devices=phones_text %}Alerts go to {{ devices }} on your account.{% endblocktranslate %}{% endif %}
       </p>
       {% endif %}
       {% else %}
       <p class="alerts-warning">
-        <strong>This deployment cannot send notifications.</strong>
-        Rules are saved and will be delivered once it is configured.
+        <strong>{% translate "This deployment cannot send notifications." %}</strong>
+        {% translate "Rules are saved and will be delivered once it is configured." %}
       </p>
       {% endif %}
     </div>
@@ -133,8 +144,8 @@
     {% if not alerts_live %}
     <div class="alerts-foot">
       <p class="alerts-note">
-        Alerts are not switched on for this site yet: rules are saved, but
-        nothing is sent.
+        {% blocktranslate trimmed %}Alerts are not switched on for this site yet: rules are saved, but
+        nothing is sent.{% endblocktranslate %}
       </p>
     </div>
     {% endif %}

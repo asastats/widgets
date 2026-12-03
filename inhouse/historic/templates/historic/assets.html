@@ -1,4 +1,4 @@
-{% load partials %}{% load static %}{% load core_extras %}{% load l10n %}
+{% load partials %}{% load static %}{% load core_extras %}{% load l10n %}{% load i18n %}
 
 {% comment %} ASA {% endcomment %}
 {% partialdef asaheader %}
@@ -7,7 +7,7 @@
   <img src="{{ base_cdn_url }}/{{ item.header.icon }}" alt="{{ item.info.name }} logo" class="circle asaicon" data-fallback="{{ base_cdn_url }}/icons/empty.png" />
 </div>
 <div class="right">
-  &nbsp;<span class="val" data-val="{{ item.header.total }}">{{ item.header.total|floatformat:'2g' }} ALGO</span>
+  &nbsp;<span class="val" data-val="{{ item.header.total|unlocalize }}">{{ item.header.total|floatformat:'2g' }} ALGO</span>
 </div>
 {% endpartialdef asaheader %}
 
@@ -21,20 +21,20 @@
 <span class="title">{{ item.info.name|escape }}</span>
 <dl class="asa-meta">
   <dt class="asa-meta-hidden">{% if item.info.id != 0 %}Asset id{% else %}Explorer{% endif %}</dt>
-  <dd class="asa-meta-wide"><a href="{% if item.info.id != 0 %}{% explorer_url 'asset' item.info.id %}{% else %}{% explorer_base %}{% endif %}" target="_blank" title="Show in {% explorer_name %}">{% if item.info.id != 0 %}{{ item.info.id }}{% else %}{% explorer_name %}{% endif %}</a>{% if item.info.id != 0 %}<span class="copy">&nbsp;&#128203;&nbsp;</span>{% endif %}</dd>
+  <dd class="asa-meta-wide"><a href="{% if item.info.id != 0 %}{% explorer_url 'asset' item.info.id %}{% else %}{% explorer_base %}{% endif %}" target="_blank" title="{% explorer_name as explorer %}{% blocktranslate %}Show in {{ explorer }}{% endblocktranslate %}">{% if item.info.id != 0 %}{{ item.info.id }}{% else %}{% explorer_name %}{% endif %}</a>{% if item.info.id != 0 %}<span class="copy">&nbsp;&#128203;&nbsp;</span>{% endif %}</dd>
 
-  <dt>Unit name</dt>
+  <dt>{% translate "Unit name" %}</dt>
   <dd>{{ item.info.unit|escape }}</dd>
 
-  <dt>Total supply</dt>
+  <dt>{% translate "Total supply" %}</dt>
   <dd>{{ item.info.total|floatformat:'g' }}</dd>
 
-  <dt>Decimals</dt>
+  <dt>{% translate "Decimals" %}</dt>
   <dd>{{ item.info.decimals }}</dd>
 
   {% if item.info.url %}
   <dt>URL</dt>
-  <dd class="truncate"><a href="{% if item.info.url|slice:':4' != 'http' %}https://{% endif %}{{ asset.url }}" target="_blank" rel="noopener" title="Official URL">{{ item.info.url }}</a></dd>
+  <dd class="truncate"><a href="{% if item.info.url|slice:':4' != 'http' %}https://{% endif %}{{ asset.url }}" target="_blank" rel="noopener" title="{% translate "Official URL" %}">{{ item.info.url }}</a></dd>
   {% endif %}
 </dl>
 {% endpartialdef asainfo %}
@@ -47,21 +47,21 @@
   <div class="asar asa-program">
     <div>
     {% if program.value.0 == "-" %}
-      (<span class="negative val" data-val="{{ program.value }}">{{ program.value|floatformat:'2g' }} ALGO</span>)
+      (<span class="negative val" data-val="{{ program.value|unlocalize }}">{{ program.value|floatformat:'2g' }} ALGO</span>)
     {% else %}
       {% if item.info.id == 0 and program.type == "Balance" %}
-        <span class="balance">{{ program.type }}</span>: <span class="val" data-val="{{ program.value }}">{{ program.value|floatformat:'2g' }} ALGO</span>
+        <span class="balance">{{ program.type }}</span>: <span class="val" data-val="{{ program.value|unlocalize }}">{{ program.value|floatformat:'2g' }} ALGO</span>
       {% else %}
-        <span class="val" data-val="{{ program.value }}">{{ program.value|floatformat:'2g' }} ALGO</span>
+        <span class="val" data-val="{{ program.value|unlocalize }}">{{ program.value|floatformat:'2g' }} ALGO</span>
       {% endif %}
     {% endif %}
     </div>
     {% if program.source and program.source.1 %}
-    <div><a href="{{ program.source.1 }}" target="_blank" title="Go to {{ program.source.0 }} page">{{ program.source.0 }}</a></div>
+    <div><a href="{{ program.source.1 }}" target="_blank" title="{% blocktranslate with name=program.source.0 %}Go to {{ name }} page{% endblocktranslate %}">{{ program.source.0 }}</a></div>
     {% elif program.source %}
     <div>{{ program.source.0 }}</div>
     {% endif %}
-    {% if program.url %}<div><a href="{{ program.url }}" target="_blank" title="Go to {{ program.name }} page">{{ program.name }}</a></div>{% endif %}
+    {% if program.url %}<div><a href="{{ program.url }}" target="_blank" title="{% blocktranslate with name=program.name %}Go to {{ name }} page{% endblocktranslate %}">{{ program.name }}</a></div>{% endif %}
     {% if item.info.id != 0 %}<div>{% if program.type %}<span{% if program.type == "Balance" %} class="balance"{% endif %}>{{ program.type }}</span>: {% endif %}{{ program.amount }} {{ item.info.unit }}</div>{% endif %}
   </div>
 </div>
@@ -71,11 +71,11 @@
 <div class="asa">
   <div class="asar asa-program">
     {% if program.source and program.source.1 %}
-    <div><a href="{{ program.source.1 }}" target="_blank" title="Go to {{ program.source.0 }} page">{{ program.source.0 }}</a></div>
+    <div><a href="{{ program.source.1 }}" target="_blank" title="{% blocktranslate with name=program.source.0 %}Go to {{ name }} page{% endblocktranslate %}">{{ program.source.0 }}</a></div>
     {% elif program.source %}
     <div>{{ program.source.0 }}</div>
     {% endif %}
-    {% if program.url %}<div><a href="{{ program.url }}" target="_blank" title="Go to {{ program.name }} page">{{ program.name }}</a></div>{% endif %}
+    {% if program.url %}<div><a href="{{ program.url }}" target="_blank" title="{% blocktranslate with name=program.name %}Go to {{ name }} page{% endblocktranslate %}">{{ program.name }}</a></div>{% endif %}
     <div>{% if program.type %}<span{% if program.type == "Balance" %} class="balance"{% endif %}>{{ program.type }}</span>: {% endif %}{{ program.amount }} {{ item.info.unit }}</div>
   </div>
 </div>
@@ -92,7 +92,7 @@
   {% endfor %}
 </div>
 <div class="nftright">
-  <small><sub>BETA</sub></small>&nbsp;<span class="val" data-val="{{ item.header.total }}">{{ item.header.total|floatformat:'2g' }} ALGO</span>
+  <small><sub>BETA</sub></small>&nbsp;<span class="val" data-val="{{ item.header.total|unlocalize }}">{{ item.header.total|floatformat:'2g' }} ALGO</span>
 </div>
 {% endpartialdef nftheader %}
 
@@ -101,9 +101,9 @@
   <div>{% if nft.asset.unit %}{{ nft.asset.unit }}{% endif %} {{ nft.amount }}/{{ nft.asset.total }}</div>
   <div><span class="title">{% autoescape on %}{{ nft.asset.name }}{% endautoescape %}</span></div>
   {% comment %} `.copy` reads the element before it, so these stay adjacent. {% endcomment %}
-  <div><a href="{% explorer_url 'asset' nft.asset.id %}" target="_blank" title="Show in {% explorer_name %}">{{ nft.asset.id }}</a><span class="copy">&nbsp;&#128203;&nbsp;</span></div>
-  {% if nft.title %}<div>Title: {{ nft.title }}</div>{% endif %}
-  {% if nft.rarity %}<div>Rarity: {{ nft.rarity }}</div>{% endif %}
+  <div><a href="{% explorer_url 'asset' nft.asset.id %}" target="_blank" title="{% explorer_name as explorer %}{% blocktranslate %}Show in {{ explorer }}{% endblocktranslate %}">{{ nft.asset.id }}</a><span class="copy">&nbsp;&#128203;&nbsp;</span></div>
+  {% if nft.title %}<div>{% blocktranslate with title=nft.title %}Title: {{ title }}{% endblocktranslate %}</div>{% endif %}
+  {% if nft.rarity %}<div>{% blocktranslate with rarity=nft.rarity %}Rarity: {{ rarity }}{% endblocktranslate %}</div>{% endif %}
 </div>
 {% endpartialdef nftinfo %}
 
@@ -120,7 +120,7 @@
 {% for url in nft.asset.urls %}
   <div class="nft-urls">
     <div>
-      <span class="truncate">{{ url.0 }}: <a href="{% if not url.1|slice:':4' in 'http,ipfs' %}https://{% endif %}{{ url.1 }}" target="_blank" title="Visit additional NFT's URL">{{ url.1 }}</a></span>
+      <span class="truncate">{{ url.0 }}: <a href="{% if not url.1|slice:':4' in 'http,ipfs' %}https://{% endif %}{{ url.1 }}" target="_blank" title="{% translate "Visit additional NFT's URL" %}">{{ url.1 }}</a></span>
     </div>
   </div>
 {% endfor %}
@@ -135,14 +135,14 @@
 
 {% partialdef nftprogram %}
 <div class="asa-program">
-  <div><small><sub>BETA</sub></small> Estimated value: <span class="val" data-val="{{ nft.value }}">{{ nft.value|floatformat:'2g' }} ALGO</span></div>
-  {% if nft.url %}<div>{% if nft.type == "Amount" %}Listed at {% endif %}<a href="{{ nft.url }}" target="_blank" title="Go to {{ nft.name }} page">{{ nft.name }}</a></div>{% endif %}
+  <div><small><sub>BETA</sub></small> {% translate "Estimated value" %}: <span class="val" data-val="{{ nft.value|unlocalize }}">{{ nft.value|floatformat:'2g' }} ALGO</span></div>
+  {% if nft.url %}<div>{% if nft.type == "Amount" %}{% translate "Listed at" %} {% endif %}<a href="{{ nft.url }}" target="_blank" title="{% blocktranslate with name=nft.name %}Go to {{ name }} page{% endblocktranslate %}">{{ nft.name }}</a></div>{% endif %}
   <div><span{% if nft.type == "Balance" %} class="balance"{% endif %}>{{ nft.type }}</span>: {{ nft.amount }} {{ item.info.unit }}</div>
 </div>
 {% endpartialdef nftprogram %}
 
 {% partialdef nftimage %}
-<a href="{{ nft.asset.urls.0.1 }}" target="_blank" rel="noopener" title="View original NFT through an IPFS gateway"><img src="{% static 'nft.png' %}" data-src="{{ base_cdn_url }}{{ nft.asset.path }}" alt="{{ nft.asset.name }} link" class="responsive-img hoverable nft" /></a>
+<a href="{{ nft.asset.urls.0.1 }}" target="_blank" rel="noopener" title="{% translate "View original NFT through an IPFS gateway" %}"><img src="{% static 'nft.png' %}" data-src="{{ base_cdn_url }}{{ nft.asset.path }}" alt="{{ nft.asset.name }} link" class="responsive-img hoverable nft" /></a>
 {% endpartialdef nftimage %}
 
 {% partialdef nftelement %}
@@ -240,7 +240,7 @@
      announced, and `setTip` keeps the span in step.
   {% endcomment %}
   <h2 class="historic-total">
-    <span class="sr-only">Total value:</span>
+    <span class="sr-only">{% translate "Total value:" %}</span>
     <span class="pricetip htip" tabindex="0" aria-describedby="id-total-tip" data-price={{ data.total.priceusdc }} data-pricealgo={{ data.total.pricealgo }} data-total={{ data.total.totalusdc }} data-totalwnft={{ data.total.total }} data-totalnft={{ data.total.nft }} data-snapshot-rate="{{ snapshot_fiat.rate|default:1|unlocalize }}" data-tip='{% fiat_figure data.total.totalusdc snapshot_fiat "2g" %} {{ snapshot_fiat.code|default:"USD" }} ({% fiat_figure data.total.pricealgo snapshot_fiat "2g" %} {{ snapshot_fiat.code|default:"USD" }}/ALGO)'>{{ data.total.total|floatformat:"2g" }} ALGO</span>
     <span id="id-total-tip" class="sr-only">{% fiat_figure data.total.totalusdc snapshot_fiat "2g" %} {{ snapshot_fiat.code|default:"USD" }} ({% fiat_figure data.total.pricealgo snapshot_fiat "2g" %} {{ snapshot_fiat.code|default:"USD" }}/ALGO)</span>
   </h2>
@@ -250,24 +250,24 @@
         <summary id="id-cons-header" class="item-header consolidated" data-balance={{ consolidated.balance }} data-staked={{ consolidated.staked }} data-liquidity={{ consolidated.liquidity }} data-defi={{ consolidated.defi }}>
           <div class="cons-grid">
             <div class="cons">
-              <span class="cons-text">Balance</span>
-              <span class="cons-value val" data-val="{{ consolidated.balance }}">{{ consolidated.balance|floatformat:"2g" }} ALGO</span>
+              <span class="cons-text">{% translate "Balance" %}</span>
+              <span class="cons-value val" data-val="{{ consolidated.balance|unlocalize }}">{{ consolidated.balance|floatformat:"2g" }} ALGO</span>
             </div>
             <div class="cons">
-              <span class="cons-text">Staked</span>
-              <span class="cons-value val" data-val="{{ consolidated.staked }}">{{ consolidated.staked|floatformat:"2g" }} ALGO</span>
+              <span class="cons-text">{% translate "Staked" %}</span>
+              <span class="cons-value val" data-val="{{ consolidated.staked|unlocalize }}">{{ consolidated.staked|floatformat:"2g" }} ALGO</span>
             </div>
             <div class="cons">
-              <span class="cons-text">Liquidity</span>
-              <span class="cons-value val" data-val="{{ consolidated.liquidity }}">{{ consolidated.liquidity|floatformat:"2g" }} ALGO</span>
+              <span class="cons-text">{% translate "Liquidity" %}</span>
+              <span class="cons-value val" data-val="{{ consolidated.liquidity|unlocalize }}">{{ consolidated.liquidity|floatformat:"2g" }} ALGO</span>
             </div>
             <div class="cons">
-              <span class="cons-text">DeFi</span>
-              <span class="cons-value val" data-val="{{ consolidated.defi }}">{{ consolidated.defi|floatformat:"2g" }} ALGO</span>
+              <span class="cons-text">{% translate "DeFi" %}</span>
+              <span class="cons-value val" data-val="{{ consolidated.defi|unlocalize }}">{{ consolidated.defi|floatformat:"2g" }} ALGO</span>
             </div>
             <div class="cons">
-              <span class="cons-text">NFT</span>
-              <span class="cons-value val" data-val="{{ data.total.nft }}">{{ data.total.nft|floatformat:"2g" }} ALGO</span>
+              <span class="cons-text">{% translate "NFT" %}</span>
+              <span class="cons-value val" data-val="{{ data.total.nft|unlocalize }}">{{ data.total.nft|floatformat:"2g" }} ALGO</span>
             </div>
           </div>
         </summary>
@@ -297,12 +297,12 @@
   </div>
 
   <div class="cons-expand">
-    <span>Click totals to show charts</span>
+    <span>{% translate "Click totals to show charts" %}</span>
   </div>
 
   <div class="historic-toolbar">
     <div class="filter">
-      <input placeholder="Filter" id="filter" type="text">
+      <input placeholder="{% translate "Filter" %}" id="filter" type="text">
     </div>
   </div>
 

@@ -14,6 +14,7 @@ from decimal import Decimal
 
 from django import forms
 from django.conf import settings
+from django.utils.translation import gettext, gettext_lazy, ngettext
 
 from .models import (
     ASSET_SUBJECTS,
@@ -38,10 +39,10 @@ from .tiers import pages_allowed, rules_allowed, subjects_allowed
 #: chosen to sit above the measured sampling gaps - p50 five minutes, p90 68
 #: minutes - so the shortest offered has a fair chance of containing two points.
 WINDOW_CHOICES = (
-    (3600, "1 hour"),
-    (21600, "6 hours"),
-    (86400, "24 hours"),
-    (604800, "7 days"),
+    (3600, gettext_lazy("1 hour")),
+    (21600, gettext_lazy("6 hours")),
+    (86400, gettext_lazy("24 hours")),
+    (604800, gettext_lazy("7 days")),
 )
 
 #: The units a value threshold may be entered in.
@@ -114,7 +115,7 @@ class AlertRuleForm(forms.Form):
         # that is not a number, so a guard here is a branch no test can reach.
         value = self.cleaned_data["threshold"]
         if value <= 0:
-            raise forms.ValidationError("A threshold has to be more than zero.")
+            raise forms.ValidationError(gettext("A threshold has to be more than zero."))
         return value
 
     def clean_threshold_unit(self):
@@ -149,7 +150,7 @@ class AlertRuleForm(forms.Form):
             # `is None`, never falsiness: **ALGO's asset id is 0**, so a truth
             # test refuses the one asset every reader holds.
             if cleaned.get("asset_id") is None:
-                self.add_error("asset_id", "Choose an asset to watch.")
+                self.add_error("asset_id", gettext("Choose an asset to watch."))
         else:
             # Cleared rather than rejected: the modal keeps the field mounted
             # while the reader switches subject, so a leftover value is not the
@@ -158,16 +159,16 @@ class AlertRuleForm(forms.Form):
 
         if subject in {s.value for s in PERCENT_SUBJECTS}:
             if not cleaned.get("window_seconds"):
-                self.add_error("window_seconds", "Choose a period.")
+                self.add_error("window_seconds", gettext("Choose a period."))
             threshold = cleaned.get("threshold")
             if threshold is not None and threshold > MAX_PERCENT:
-                self.add_error("threshold", "A percentage move cannot be more than 100.")
+                self.add_error("threshold", gettext("A percentage move cannot be more than 100."))
         else:
             cleaned["window_seconds"] = None
 
         if subject in {s.value for s in COLLECTION_SUBJECTS}:
             if not cleaned.get("collection_id"):
-                self.add_error("collection_id", "Choose a collection to watch.")
+                self.add_error("collection_id", gettext("Choose a collection to watch."))
         else:
             cleaned["collection_id"], cleaned["collection_name"] = "", ""
 
@@ -207,13 +208,17 @@ class AlertRuleForm(forms.Form):
             return
         self.add_error(
             None,
-            f"Portfolio alerts cover {allowed} "
-            f"{'page' if allowed == 1 else 'pages'} on your plan, and you are "
-            "watching that many. "
+            ngettext(
+                "Portfolio alerts cover %(allowed)s page on your plan, and you are watching that many.",
+                "Portfolio alerts cover %(allowed)s pages on your plan, and you are watching that many.",
+                allowed,
+            )
+            % {"allowed": allowed}
+            + " "
             + (
-                "Remove one to watch another."
+                gettext("Remove one to watch another.")
                 if self.purchase_hidden
-                else "Remove one, or upgrade to watch more."
+                else gettext("Remove one, or upgrade to watch more.")
             ),
         )
 
@@ -260,14 +265,16 @@ class AlertRuleForm(forms.Form):
         permission = getattr(profile, "permission", 0)
         allowed = rules_allowed(permission)
         if not allowed:
-            raise forms.ValidationError("Alerts are available from the Asastatser tier.")
+            raise forms.ValidationError(gettext("Alerts are available from the Asastatser tier."))
         # **The subject gate, and it is the cost gate.** A priced subject is
         # answered per asset for every reader at once; every other subject pins
         # the reader's page into the engine's live pass for ever. See `tiers`.
         if subject not in subjects_allowed(permission):
             raise forms.ValidationError(
-                "That alert watches a portfolio, which is available from the "
-                "Asastatser tier. Asset price alerts are included with your plan."
+                gettext(
+                    "That alert watches a portfolio, which is available from the "
+                    "Asastatser tier. Asset price alerts are included with your plan."
+                )
             )
         # **An edit spends no slot.** The rule being edited is already among
         # the kept ones, so counting it refuses every edit by a reader at their
@@ -279,11 +286,12 @@ class AlertRuleForm(forms.Form):
         kept = kept.count()
         if kept >= allowed:
             raise forms.ValidationError(
-                f"That is all {allowed} of your alerts. "
+                gettext("That is all %(allowed)s of your alerts.") % {"allowed": allowed}
+                + " "
                 + (
-                    "Remove one to make room for another."
+                    gettext("Remove one to make room for another.")
                     if self.purchase_hidden
-                    else "Remove one, or upgrade for more."
+                    else gettext("Remove one, or upgrade for more.")
                 )
             )
         return subject

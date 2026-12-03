@@ -1,5 +1,5 @@
-{% extends 'base.html' %}{% load static %}{% load core_extras %}{% load l10n %}
-{% block title %}Historic data - {{ website_name }}{% endblock %}
+{% extends 'base.html' %}{% load static %}{% load core_extras %}{% load l10n %}{% load i18n %}
+{% block title %}{% translate "Historic data" %} - {{ website_name }}{% endblock %}
 {% block otherheader %}
 <meta name="format-detection" content="telephone=no">
 <link href="{% static 'historic/style.css' %}" type="text/css" rel="stylesheet" media="screen">
@@ -9,19 +9,19 @@
 <span hidden data-fiat="{{ fiat.code|default:'USD' }}" data-fiat-rate="{{ fiat.rate|default:1|unlocalize }}"></span>
 {# Kept open in the background: a reconnect redraws the charts at full range. #}
 <div hx-ws:connect="/widgets/historic/{{ bundle }}/" hx-config='{"ws": {"pauseOnBackground": false}}'>
-  <h1>Historic data</h1>
+  <h1>{% translate "Historic data" %}</h1>
 
   <div class="historic-body">
 
     {# Native <details>: the browser owns the open state, so nothing has to be #}
     {# initialised and it keeps working if the script fails to load.          #}
     <details id="id-bundle" class="historic-bundle">
-      <summary id="id-bundle-header" title="Click to show/hide bundle's addresses">
+      <summary id="id-bundle-header" title="{% translate "Click to show/hide bundle's addresses" %}">
         {% with addrs=addresses|split_by_space %}<h4 title="{{ bundle }}">{% if addrs|length == 1 %}{{ addrs.0|short_address }}{% else %}{{ bundle|short_address }}{% endif %}</h4>{% endwith %}
       </summary>
       <div id="id-bundle-body" class="historic-bundle-addresses">
         {% for addr in addresses|split_by_space %}
-          <a href="{% url 'historic' addr %}" target="_blank" title="Historic data for address {{ addr }}">{{ addr|short_address }}</a>
+          <a href="{% url 'historic' addr %}" target="_blank" title="{% blocktranslate %}Historic data for address {{ addr }}{% endblocktranslate %}">{{ addr|short_address }}</a>
         {% endfor %}
       </div>
     </details>
@@ -31,28 +31,28 @@
     {# panels toggled with `hidden`. historic.js reveals a panel by id, which  #}
     {# is what the old `tabs("select", id)` calls did.                         #}
     <div class="historic-tabs" role="tablist">
-      <a role="tab" aria-selected="true" href="#tbars">Bars</a>
-      <a role="tab" aria-selected="false" href="#tcandles">Candles</a>
-      <a role="tab" aria-selected="false" href="#tupdate">Update</a>
-      <a role="tab" aria-selected="false" href="#tsettings">Settings</a>
+      <a role="tab" aria-selected="true" href="#tbars">{% translate "Bars" %}</a>
+      <a role="tab" aria-selected="false" href="#tcandles">{% translate "Candles" %}</a>
+      <a role="tab" aria-selected="false" href="#tupdate">{% translate "Update" %}</a>
+      <a role="tab" aria-selected="false" href="#tsettings">{% translate "Settings" %}</a>
     </div>
     <div id="tbars" class="historic-tab-panel canvas">
       <div class="historic-chart-actions">
         <form id="id-reset-bars" hx-ws:send >
-          <button class="reset" type="submit" disabled>Reset chart</button>
+          <button class="reset" type="submit" disabled>{% translate "Reset chart" %}</button>
         </form>
       </div>
       <canvas id="id-bars" width="500" height="250"></canvas>
-      <p class="historic-chart-hint">Zoom: pinch, or Ctrl + scroll. Move: drag with one finger, or Ctrl + drag.</p>
+      <p class="historic-chart-hint">{% translate "Zoom: pinch, or Ctrl + scroll. Move: drag with one finger, or Ctrl + drag." %}</p>
     </div>
     <div id="tcandles" class="historic-tab-panel canvas" hidden>
       <div class="historic-chart-actions">
         <form id="id-reset-candles" hx-ws:send >
-          <button class="reset" type="submit" disabled>Reset chart</button>
+          <button class="reset" type="submit" disabled>{% translate "Reset chart" %}</button>
         </form>
       </div>
       <canvas id="id-candles" width="500" height="250"></canvas>
-      <p class="historic-chart-hint">Zoom: pinch, or Ctrl + scroll. Move: drag with one finger, or Ctrl + drag.</p>
+      <p class="historic-chart-hint">{% translate "Zoom: pinch, or Ctrl + scroll. Move: drag with one finger, or Ctrl + drag." %}</p>
     </div>
     <div id="tupdate" class="historic-tab-panel" hidden>
       <form id="id-process" hx-ws:send data-bundle={{ bundle }} data-addresses="{{ addresses }}">
@@ -64,7 +64,7 @@
             </div>
           </div>
           <div class="historic-process-action">
-            <button class="process" type="submit">Process</button>
+            <button class="process" type="submit">{% translate "Process" %}</button>
           </div>
         </div>
       </form>
@@ -78,22 +78,22 @@
       {% endcomment %}
       <div class="historic-settings-notes">
         <section class="historic-note">
-          <h5>Candlestick chart</h5>
-          <p>Click a candle with the left mouse button (tap on mobile) to retrieve data for timestamp related to <strong>low</strong> value.</p>
-          <p>Click a candle with the middle mouse button (long-press on mobile) to retrieve data for timestamp related to <strong>high</strong> value.</p>
-          <p>Hold CTRL while clicking to retrieve data for timestamp related to <strong>open</strong>, respectively <strong>close</strong> value.</p>
+          <h5>{% translate "Candlestick chart" %}</h5>
+          <p>{% blocktranslate trimmed %}Click a candle with the left mouse button (tap on mobile) to retrieve data for timestamp related to <strong>low</strong> value.{% endblocktranslate %}</p>
+          <p>{% blocktranslate trimmed %}Click a candle with the middle mouse button (long-press on mobile) to retrieve data for timestamp related to <strong>high</strong> value.{% endblocktranslate %}</p>
+          <p>{% blocktranslate trimmed %}Hold CTRL while clicking to retrieve data for timestamp related to <strong>open</strong>, respectively <strong>close</strong> value.{% endblocktranslate %}</p>
         </section>
 
         <section class="historic-note">
-          <h5>This is a BETA software</h5>
-          <p>Changes and bug fixes are deployed on a daily basis.</p>
+          <h5>{% translate "This is a BETA software" %}</h5>
+          <p>{% translate "Changes and bug fixes are deployed on a daily basis." %}</p>
           <p>
-            After you get confirmation that bugs which have affected your data
-            have been fixed, click below to start from scratch.
+            {% blocktranslate trimmed %}After you get confirmation that bugs which have affected your data
+            have been fixed, click below to start from scratch.{% endblocktranslate %}
           </p>
           <form id="id-reset" method="get" action="{% url 'historic_reset' bundle %}">
             {% csrf_token %}
-            <button class="danger" type="submit" name="reset">Reset</button>
+            <button class="danger" type="submit" name="reset">{% translate "Reset" %}</button>
           </form>
         </section>
       </div>
@@ -106,9 +106,9 @@
           </label>
         </div>
         <div class="totalnonft">
-          <label title="Show total value without NFTs">
+          <label title="{% translate "Show total value without NFTs" %}">
             <input type="checkbox">
-            <span>Total without NFTs</span>
+            <span>{% translate "Total without NFTs" %}</span>
           </label>
         </div>
       </div>

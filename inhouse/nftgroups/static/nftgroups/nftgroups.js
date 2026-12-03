@@ -87,7 +87,7 @@
     }).length;
     var parts = ids || group.items.length === ids ? [String(ids)] : [];
     group.items.forEach(function (item) {
-      if (item.all) parts.push("all of " + item.c);
+      if (item.all) parts.push(interpolate(gettext("all of %(collection)s"), { collection: item.c }, true));
     });
     return group.name + " (" + parts.join(" + ") + ")";
   }
@@ -107,12 +107,12 @@
    */
   function addItem(name, item) {
     name = String(name || "").trim().slice(0, LIMITS.name);
-    if (!name) return "A group needs a name.";
+    if (!name) return gettext("A group needs a name.");
     var group = state.groups.filter(function (each) {
       return each.name === name;
     })[0];
     if (!group) {
-      if (state.groups.length >= LIMITS.groups) return "You can keep " + LIMITS.groups + " groups on a page.";
+      if (state.groups.length >= LIMITS.groups) return interpolate(gettext("You can keep %(count)s groups on a page."), { count: LIMITS.groups }, true);
       group = { name: name, items: [] };
       state.groups.push(group);
     }
@@ -123,11 +123,19 @@
     var whole = group.items.some(function (each) {
       return each.c === item.c && each.all;
     });
-    if (whole) return "This NFT is already in " + group.name + " with all of " + item.c + ".";
-    if (itemCount() >= LIMITS.items) return "A page can hold " + LIMITS.items + " grouped NFTs.";
+    if (whole) {
+      return interpolate(
+        gettext("This NFT is already in %(group)s with all of %(collection)s."),
+        { group: group.name, collection: item.c },
+        true
+      );
+    }
+    if (itemCount() >= LIMITS.items) {
+      return interpolate(gettext("A page can hold %(count)s grouped NFTs."), { count: LIMITS.items }, true);
+    }
     var copy = { name: group.name, items: group.items.concat([item]) };
     if (collections(copy) > LIMITS.collections) {
-      return "A group can draw from " + LIMITS.collections + " collections.";
+      return interpolate(gettext("A group can draw from %(count)s collections."), { count: LIMITS.collections }, true);
     }
     if (item.all) {
       // the whole collection covers its single NFTs
@@ -210,7 +218,7 @@
       state.groups.map(function (group) {
         return [group.name, group.name];
       }),
-      [[NEW, "New group…"]]
+      [[NEW, gettext("New group…")]]
     );
     options.forEach(function (pair) {
       var option = document.createElement("option");
@@ -224,14 +232,14 @@
   /** @param {Element} details - an open collection: give it and its NFTs a chooser. */
   function decorate(details) {
     if (!details.querySelector("[data-nftgroups-all]")) {
-      var whole = chooser("Add the whole collection to a group");
+      var whole = chooser(gettext("Add the whole collection to a group"));
       whole.setAttribute("data-nftgroups-all", "");
       var first = details.querySelector("summary");
       first.parentNode.insertBefore(whole, first.nextSibling);
     }
     details.querySelectorAll(".fitem[id]").forEach(function (item) {
       if (!/^\d+$/.test(item.id) || item.querySelector("[data-nftgroups-add]")) return;
-      item.appendChild(chooser("Add to a group"));
+      item.appendChild(chooser(gettext("Add to a group")));
     });
   }
 
@@ -249,7 +257,7 @@
    * @returns {Promise} the items fetched and shown.
    */
   function loadItems(body, group) {
-    body.textContent = "Loading…";
+    body.textContent = gettext("Loading…");
     return fetch(state.itemsUrl, {
       method: "POST",
       credentials: "same-origin",
@@ -267,7 +275,7 @@
           var button = document.createElement("button");
           button.type = "button";
           button.className = "btn btn-xs btn-ghost";
-          button.textContent = "Remove from group";
+          button.textContent = gettext("Remove from group");
           button.setAttribute("data-nftgroups-remove", item.id);
           item.setAttribute("data-nft-id", item.id);
           item.id = "g-" + item.id;
@@ -275,7 +283,7 @@
         });
       })
       .catch(function () {
-        body.textContent = "This group could not be loaded. Close and open it again to retry.";
+        body.textContent = gettext("This group could not be loaded. Close and open it again to retry.");
       });
   }
 
@@ -298,7 +306,7 @@
     block.hidden = false;
     var title = document.createElement("p");
     title.className = "text-xs font-semibold opacity-70";
-    title.textContent = "My groups" + (state.sync ? "" : " (kept in this browser)");
+    title.textContent = state.sync ? gettext("My groups") : gettext("My groups (kept in this browser)");
     block.appendChild(title);
     state.groups.forEach(function (group) {
       var details = document.createElement("details");
@@ -310,7 +318,7 @@
       var drop = document.createElement("button");
       drop.type = "button";
       drop.className = "btn btn-xs btn-ghost";
-      drop.textContent = "Delete group";
+      drop.textContent = gettext("Delete group");
       drop.setAttribute("data-nftgroups-delete", group.name);
       var body = document.createElement("div");
       body.className = "mt-2 space-y-2";
@@ -327,7 +335,7 @@
     if (!select.hasAttribute || !select.hasAttribute("data-nftgroups-add")) return;
     var collection = select.closest("details[data-collection-name]");
     var name = select.value;
-    if (name === NEW) name = window.prompt("Name of the new group:") || "";
+    if (name === NEW) name = window.prompt(gettext("Name of the new group:")) || "";
     var item = select.hasAttribute("data-nftgroups-all")
       ? { c: collection.getAttribute("data-collection-name"), all: true }
       : { c: collection.getAttribute("data-collection-name"), id: Number(select.parentNode.id) };
@@ -352,7 +360,7 @@
     var group = target.closest("[data-nftgroups-group]");
     var reopen = null;
     if (drop !== null) {
-      if (!window.confirm("Delete the group " + drop + "? Its NFTs stay where they are.")) return;
+      if (!window.confirm(interpolate(gettext("Delete the group %(group)s? Its NFTs stay where they are."), { group: drop }, true))) return;
       removeGroup(drop);
     } else if (remove !== null && group) {
       reopen = group.getAttribute("data-nftgroups-group");

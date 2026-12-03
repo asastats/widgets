@@ -2,6 +2,8 @@
 
 from datetime import datetime, timezone
 
+from django.utils.translation import gettext
+
 from .constants import BARS_COUNT, ProcessPhase
 
 
@@ -176,7 +178,7 @@ class UpdateStatus:
         return {
             "bundle": self.bundle,
             "addresses": collection,
-            "labels": ["Fetch", "Analysis", "Process"],
+            "labels": [gettext("Fetch"), gettext("Analysis"), gettext("Process")],
             "statuses": (
                 [[0, 0, 0] for _ in collection]
                 if events is None

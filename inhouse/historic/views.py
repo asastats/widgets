@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext_lazy as _
 from django.views.generic.base import RedirectView, TemplateView
 
 from api.client import engine_request
@@ -16,12 +17,12 @@ from widgethost.manifest import addresses_limit_for_permission
 
 from .manifest import MANIFEST
 
-ADDRESSES_LIMIT_ERROR = (
+ADDRESSES_LIMIT_ERROR = _(
     "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription tier"
     "</a> allows you to evaluate historic data for up to %s address(es)."
 )
 #: The app's variant: no link towards buying (core.appclient.purchase_hidden).
-ADDRESSES_LIMIT_ERROR_APP = (
+ADDRESSES_LIMIT_ERROR_APP = _(
     "Your subscription tier allows you to evaluate historic data for up to %s address(es)."
 )
 

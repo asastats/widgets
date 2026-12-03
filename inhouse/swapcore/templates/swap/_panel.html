@@ -1,4 +1,4 @@
-{% load core_extras %}
+{% load core_extras %}{% load l10n %}{% load i18n %}
 {# Swap form for one linked address, loaded into the modal's .id-swap-panel.     #}
 {# The clicked asset is the ANCHOR. On Sell it is the From (you sell it) and you #}
 {# pick the To; on Buy it is the To (you buy it) and you pick the From you spend #}
@@ -29,8 +29,8 @@
     <section class="swap-leg swap-leg-pay id-swap-leg-pay">
       <div class="swap-leg-top">
         <span class="swap-micro">
-          <span class="id-swap-from-label-sell">You pay</span>
-          <span class="id-swap-from-label-buy">You pay (estimated)</span>
+          <span class="id-swap-from-label-sell">{% translate "You pay" %}</span>
+          <span class="id-swap-from-label-buy">{% translate "You pay (estimated)" %}</span>
           {% comment %} What this leg is worth in USD. `renderQuote` fills
              both legs -- what the trade costs beside what it returns, so the
              spread is readable without arithmetic -- and each leg's figure
@@ -49,26 +49,26 @@
         {# The amount carries no unit: the asset pill under it already names    #}
         {# the asset, and on a phone this row also has to hold the leg's USD    #}
         {# figure. `updateSourceMax` writes it.                                 #}
-        <span class="swap-leg-bal">Available <b class="swap-num id-swap-from-max"></b></span>
+        <span class="swap-leg-bal">{% translate "Available" %} <b class="swap-num id-swap-from-max"></b></span>
       </div>
       <div class="swap-leg-main">
         <div class="swap-amt-slot id-swap-slot-pay">
           <input type="text" class="id-swap-amount swap-amt swap-num" inputmode="decimal"
-                 placeholder="0.0" aria-label="Amount">
+                 placeholder="0.0" aria-label="{% translate "Amount" %}">
         </div>
-        <select class="id-swap-from swap-offscreen" aria-label="Asset to pay with">
+        <select class="id-swap-from swap-offscreen" aria-label="{% translate "Asset to pay with" %}">
           {% for asset in holdings %}{% if asset.amount > 0 %}
           <option value="{{ asset.id }}"
                   data-decimals="{{ asset.decimals }}"
                   data-unit="{{ asset.unit }}"
                   data-name="{{ asset.name }}"
-                  data-amount="{{ asset.amount }}"
+                  data-amount="{{ asset.amount|unlocalize }}"
                   {% comment %} Whole USDC per whole unit, or empty when
                      nothing priced it. What the helper text is multiplied from
                      for every router but ours -- theirs quote in the browser
                      against an SDK that has never heard of USDC.
                   {% endcomment %}
-                  data-usdc-price="{{ asset.usdc_price|default_if_none:'' }}"
+                  data-usdc-price="{{ asset.usdc_price|default_if_none:''|unlocalize }}"
                   data-icon="{{ BASE_CDN_URL }}/icons/{{ asset.id }}t.png">{{ asset.unit|default:asset.id }}</option>
           {% endif %}{% endfor %}
         </select>
@@ -76,7 +76,7 @@
           <img class="swap-tok id-swap-from-icon" alt=""
                src="{{ BASE_CDN_URL }}/icons/empty.png"
                data-fallback="{{ BASE_CDN_URL }}/icons/empty.png">
-          <span class="id-swap-from-unit">Select</span>
+          <span class="id-swap-from-unit">{% translate "Select" %}</span>
           <svg class="swap-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
                aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -87,13 +87,13 @@
           <button type="button" class="swap-chip id-swap-pct-btn" data-pct="25">25%</button>
           <button type="button" class="swap-chip id-swap-pct-btn" data-pct="50">50%</button>
           <button type="button" class="swap-chip id-swap-pct-btn" data-pct="75">75%</button>
-          <button type="button" class="swap-chip id-swap-pct-btn" data-pct="100">Max</button>
+          <button type="button" class="swap-chip id-swap-pct-btn" data-pct="100">{% translate "Max" %}</button>
         </div>
       </div>
     </section>
 
     <button type="button" class="swap-flip id-swap-flip"
-            aria-label="Swap the two assets" title="Swap the two assets">
+            aria-label="{% translate "Swap the two assets" %}" title="{% translate "Swap the two assets" %}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M7 4v16m0 0-3.5-3.5M7 20l3.5-3.5M17 20V4m0 0-3.5 3.5M17 4l3.5 3.5"/>
@@ -103,8 +103,8 @@
     <section class="swap-leg swap-leg-get id-swap-leg-get">
       <div class="swap-leg-top">
         <span class="swap-micro">
-          <span class="id-swap-to-label-sell">You receive (estimated)</span>
-          <span class="id-swap-to-label-buy">You receive</span>
+          <span class="id-swap-to-label-sell">{% translate "You receive (estimated)" %}</span>
+          <span class="id-swap-to-label-buy">{% translate "You receive" %}</span>
           {% comment %} This leg's worth in USD; see the pay leg above.
              For our router this is the engine's own `value_usdc` when selling,
              where the output is the side it computed. {% endcomment %}
@@ -114,7 +114,7 @@
       <div class="swap-leg-main">
         <div class="swap-amt-slot id-swap-slot-get">
           <input type="text" class="id-swap-out swap-amt swap-num" placeholder="0.0"
-                 readonly tabindex="-1" aria-label="Amount you receive">
+                 readonly tabindex="-1" aria-label="{% translate "Amount you receive" %}">
         </div>
         <input type="hidden" class="id-swap-to" data-decimals="" data-unit="" data-opted-in="">
         <button type="button" class="swap-assetbtn swap-assetbtn-empty id-swap-to-btn"
@@ -122,7 +122,7 @@
           <img class="swap-tok id-swap-to-icon" alt=""
                src="{{ BASE_CDN_URL }}/icons/empty.png"
                data-fallback="{{ BASE_CDN_URL }}/icons/empty.png">
-          <span class="id-swap-to-unit">Select token</span>
+          <span class="id-swap-to-unit">{% translate "Select token" %}</span>
           <svg class="swap-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
                aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -140,8 +140,8 @@
          stroke-linecap="round" aria-hidden="true">
       <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>
     </svg>
-    <span>You don't hold this asset yet. Opting in locks 0.1 ALGO of your balance and
-      needs one extra approval, in the same signing step.</span>
+    <span>{% blocktranslate trimmed %}You don't hold this asset yet. Opting in locks 0.1 ALGO of your balance and
+      needs one extra approval, in the same signing step.{% endblocktranslate %}</span>
   </div>
 
   <div class="id-swap-connect-notice swap-notice swap-notice-info" style="display:none;">
@@ -149,20 +149,20 @@
          stroke-linecap="round" aria-hidden="true">
       <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>
     </svg>
-    <span>Quotes are free to look at. Connect the wallet holding this address when
-      you're ready to sign.</span>
+    <span>{% blocktranslate trimmed %}Quotes are free to look at. Connect the wallet holding this address when
+      you're ready to sign.{% endblocktranslate %}</span>
   </div>
 
   <div class="swap-cta-wrap">
-    <button class="swap-cta id-swap-swap-btn" type="button" disabled>Swap</button>
+    <button class="swap-cta id-swap-swap-btn" type="button" disabled>{% translate "Swap" context "button" %}</button>
   </div>
 
   {# Overlays the whole modal card: .swap-shell is the positioned ancestor. #}
   <div class="swap-picker id-swap-picker" hidden>
     <div class="swap-picker-head">
-      <h3 class="swap-picker-title id-swap-picker-title">Select a token</h3>
+      <h3 class="swap-picker-title id-swap-picker-title">{% translate "Select a token" %}</h3>
       <button type="button" class="swap-iconbtn swap-iconbtn-plain id-swap-picker-close"
-              aria-label="Back to swap">
+              aria-label="{% translate "Back to swap" %}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
              stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -173,7 +173,7 @@
       <label class="swap-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
              aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="text" class="id-swap-to-search" placeholder="Search name, unit or asset ID"
+        <input type="text" class="id-swap-to-search" placeholder="{% translate "Search name, unit or asset ID" %}"
                data-select-on-focus
                hx-get="{% url 'swap_assets' %}"
                hx-trigger="keyup changed delay:300ms"

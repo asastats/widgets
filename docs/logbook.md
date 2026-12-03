@@ -3329,3 +3329,107 @@ templates, `|unlocalize` on every machine-read number, a `locale/` of their own)
 
 The frontend's `base.html` footer gained the language switch and loads `/jsi18n/` before `site.js`; the fixture was
 regenerated with `REGENERATE_JEST_FIXTURE=1` from the frontend. Jest wasn't run in the workspace; CI runs it.
+
+## Repository-wide - machine-read numbers unlocalized (2026-12-03)
+
+First part of plan step 4. Django writes a float as "0,5" under German, so every decimal a script, an SVG or a
+posted form reads now carries `|unlocalize`: swap `data-amount` and `data-usdc-price` (`_panel.html`,
+`_assets.html`), alerts `data-current-total`, `data-algo-per-usd` and the threshold input, the pnl chart's
+viewBox, zero line and point coordinates and the alert preset values, and historic's `data-val`. Whole numbers
+needed nothing: `USE_THOUSAND_SEPARATOR` is off, so ids and counts render the same in every language. Found by
+listing every `{{ }}` inside an attribute or a `<script>`; `holdings_json` is built with `json.dumps` and was safe.
+
+Nothing changes for readers yet: `/widgets/` paths are still held to English (entry above). The three templates the
+frontend's `_swap_entry.html` includes (swap modal, sweep modal, alerts toolbar) do render in the reader's
+language already; they carry no decimals in attributes.
+
+`tests/test_unlocalized_numbers.py` renders five templates under `de` with decimal values; each failed before the
+change (checked 2026-12-03). The pnl alert preset in `_row.html` is not in it, because its `{% url %}` needs a real
+pnl path.
+
+## scripts/makemessages.py, locale/ - the widgets' own catalogues (2026-12-03)
+
+Plan step 4. The widgets keep their strings in `locale/` here, not in the frontend's catalogue, so a widgets change
+needs no frontend regeneration. Django finds `locale/` because `widgets` is an installed app, and the frontend's
+`/jsi18n/` view merges every installed app's catalogue, so the widget scripts get theirs from the same URL.
+
+`scripts/makemessages.py` exists because a plain `makemessages` cannot write here: it assigns a file to the first
+locale directory whose parent is a prefix of the file's path, and the frontend's `LOCALE_PATHS` entry
+`website/locale` is a prefix of everything under `website/`. The script empties `LOCALE_PATHS`, runs both domains
+from this folder, and compiles. It forces `config.settings.automated_tests`, since the backend venv exports
+`DJANGO_SETTINGS_MODULE=engine.settings`. Ignore patterns ending in `/*` match every directory of that name in
+Django, so `static/*` would have skipped every widget's `static/` (checked 2026-12-03); the root `static/` and
+`templates/` hold only a `.gitignore` and need no pattern. Commit `.mo` with every `.po`.
+
+## inhouse/swapcore, inhouse/asastats, inhouse/folks, inhouse/haystack, inhouse/hogswap - strings marked (2026-12-03)
+
+The swap modal, panel and asset search templates, the four router pages and `swap.js`. The scripts call
+`gettext`, `ngettext`, `pgettext` and `interpolate` as globals, like the frontend's own scripts: every widget page
+extends the frontend's `base.html`, which loads `/jsi18n/` first. That held for `_swap_entry.html` and the
+historic page but not for the router pages, which loaded `swap.js` inside `{% block content %}`, before the
+catalogue; they now load it in `{% block otherfooter %}`. `startSwap` runs at load and calls no `gettext` today,
+but nothing would have stopped it. Module scripts (`bundle.js`) still run after these, as before.
+
+"Swap" has two msgids by context: the title ("title") and the button ("button"); Croatian needs a noun and a
+verb. Messages that were built by concatenation are whole msgids with named placeholders, and "Best route across N
+venues" is an `ngettext`. In JavaScript a literal percent sign is a single `%`: neither `gettext` nor Django's
+`interpolate` collapses `%%`. The "Swap is not available for this address." notice was an `innerHTML` string and is
+now built with `textContent` (`showUnavailable`), so a translation can never be read as markup. The router names
+("ASA Stats Smart Router", "Haystack Order Router"...) stay English inside the translated title. Engine error
+details passed through by the asastats router stay English (frontend D3); its fallback "the router is unavailable"
+is marked. Jest stubs the four globals in `tests/javascript/test_helpers.js`.
+
+## inhouse/dustsweep - strings marked (2026-12-03)
+
+The modal, the page and `dustsweep.js`, by the swap widgets' rules (entry above); the page now loads the script in
+`{% block otherfooter %}`, after `/jsi18n/`. The badge tables (`DISPOSITIONS`, `INERT`, `APP_ACTIONS`) are built
+when the script loads, so their `label` is a getter that translates at render time; the badges carry the context
+"sweep badge", because the frontend's and the widgets' script catalogues are merged at runtime and a bare "Close"
+or "Keep" would share one translation with any other "Close". Counts are `ngettext` ("%(count)s signatures to
+recover about %(algo)s ALGO"). Left English: the plan's own texts from the engine (`plan.next.label`, `why` and
+the `*_unavailable` reasons, D3) and `leaveProblems`/`sweepProblems`, the safety refusals of a malformed group,
+which only a bug or a tampered plan produces. Jest gained `tests/javascript/test_helpers.js` with the four
+`/jsi18n/` stubs, and one expectation for the "Close out" badge, the only getter no test read.
+
+## inhouse/alerts - strings marked (2026-12-03)
+
+`_toolbar.html` (also rendered on frontend pages), `modal.html`, `_panel.html`, `alerts.js`, the form's messages
+and the `Subject`/`Direction`/window labels (`gettext_lazy`; no migration, choices labels are not in the schema).
+Sentences that were assembled from pieces became whole ones: "No device/browser is set to receive these" is two
+blocks rather than a swapped noun, the held-rules warning and "N of M portfolio pages" are `count` plurals, and
+"Alerts go to ..." takes `browsers_text`/`phones_text` built by their own plural blocks, each inside an `if`
+because `blocktranslate count` refuses a missing count (the view tests pass none for phones). The "3 of 5 left -"
+endings carry translator notes. Left English: the push notifications (`push.py`, `evaluate.py`, `display.py`
+sentences) - built in the engine's webhook path with no request and no reader language to translate into; doing
+it needs a stored language per user. `templates/alerts/service-worker.js` makes xgettext warn "unterminated
+string" (apostrophes in its comment block); it has no strings to extract.
+
+## inhouse/nftgroups, inhouse/liverefresh - strings marked (2026-12-03)
+
+nftgroups: `_items.html` and `nftgroups.js` (limits, choosers, prompt and confirm). The server's `clean_groups`
+messages stay English: the script refuses the same things first, so a reader sees them only from a tampered or
+stale script. liverefresh: the unread badge, the refresh control's title and the time-left badge (`humanize` is
+gettext per unit: "%(hours)sh %(minutes)sm"). The livelog CSV header "Time;Event;Value;Details" stays English,
+like the other exports' column names. The fragments carry no text of their own; they include frontend snippets.
+
+## inhouse/historic - strings marked (2026-12-03)
+
+`index.html`, `assets.html`, `processing.html`, `historic.js` and the phase labels in `structs.py` (eager `gettext`:
+the dict may cross the channel layer, which cannot carry lazy strings). `assets.html` reuses the frontend's
+msgids ("Show in {{ explorer }}", "Go to {{ name }} page", "Rarity: {{ rarity }}"). Inert for now twice over: the
+page is under `/widgets/` (English-only, the user's decision), and `assets.html`/`processing.html` are rendered by
+the websocket consumer, where `LocaleMiddleware` does not run - lifting the rule needs the consumer to activate
+the language from the scope's cookie as well.
+
+## inhouse/pnl - strings marked; historic's limit messages (2026-12-03)
+
+All 23 templates, the labels `display.py` builds (event kinds, alert presets, the issue groups), the period labels
+and messages in `views.py`, and the settings and override choices in `models.py` (`gettext_lazy`; no migration).
+`data-label` values are translated: phones show them through CSS `content: attr(data-label)`. Pieced-together
+sentences became whole ones (`count` plurals for every "N holding(s)", one block per variant for "Ready, with
+every asset in full"); include arguments use `_("...")`, which makemessages extracts. The "Show N ..." button
+branches on the group key rather than using `MORE_ROWS`' labels. The CSV stays English: `export._english` renders
+the event kinds under `translation.override("en")`, as the header is English. `ADDRESSES_LIMIT_ERROR(_APP)` here
+and in `historic/views.py` keep their "address(es)" wording inside `gettext_lazy`, because the tests compare
+against `ADDRESSES_LIMIT_ERROR_APP % (5,)`. Like historic, pnl is under `/widgets/`, so all of this is inert until
+`ENGLISH_ONLY_PREFIXES` changes.

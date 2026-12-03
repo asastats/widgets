@@ -21,6 +21,7 @@ case where it crosses back and forth faster than anyone wants telling.
 from django.conf import settings
 from django.db import models
 from django.dispatch import receiver
+from django.utils.translation import gettext_lazy as _
 
 from core.signals import user_deactivated
 
@@ -33,25 +34,25 @@ class Subject(models.TextChoices):
     history half, and the one the thin-asset problem applies to.
     """
 
-    ASA_PRICE = "asa_price", "Asset price"
-    ASA_PRICE_PERCENT = "asa_price_percent", "Asset price, percentage move"
+    ASA_PRICE = "asa_price", _("Asset price")
+    ASA_PRICE_PERCENT = "asa_price_percent", _("Asset price, percentage move")
     ASA_LIQUIDITY_PERCENT = (
         "asa_liquidity_percent",
-        "Asset's pooled liquidity, percentage move",
+        _("Asset's pooled liquidity, percentage move"),
     )
-    ASA_AMOUNT = "asa_amount", "How much of an asset I hold"
-    ASA_TOTAL = "asa_total", "What my holding of an asset is worth"
-    TOTAL_VALUE = "total_value", "Portfolio total"
-    TOTAL_PERCENT = "total_percent", "Portfolio total, percentage move"
-    OUTFLOW = "outflow", "Value sent out of the portfolio in one block"
-    NFT_FLOOR = "nft_floor", "NFT collection floor"
+    ASA_AMOUNT = "asa_amount", _("How much of an asset I hold")
+    ASA_TOTAL = "asa_total", _("What my holding of an asset is worth")
+    TOTAL_VALUE = "total_value", _("Portfolio total")
+    TOTAL_PERCENT = "total_percent", _("Portfolio total, percentage move")
+    OUTFLOW = "outflow", _("Value sent out of the portfolio in one block")
+    NFT_FLOOR = "nft_floor", _("NFT collection floor")
 
 
 class Direction(models.TextChoices):
     """Which way the value has to cross the threshold to fire."""
 
-    UP = "up", "Rises above"
-    DOWN = "down", "Falls below"
+    UP = "up", _("Rises above")
+    DOWN = "down", _("Falls below")
 
 
 #: Subjects that name a single asset, and so require `asset_id`.

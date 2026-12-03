@@ -1,4 +1,4 @@
-{% load core_extras %}
+{% load core_extras %}{% load i18n %}
 {# Responsive Swap modal. A Swap button (.id-swap-swap-toggle, data-from)     #}
 {# opens it; swap.js resolves the router and cfg from the #id-swap-enabled    #}
 {# marker and loads the holdings form into .id-swap-panel. The provider name, #}
@@ -13,7 +13,7 @@
   <div class="swap-shell">
 
     <div class="swap-head">
-      <h2 class="swap-title">Swap</h2>
+      <h2 class="swap-title">{% translate "Swap" context "title" %}</h2>
 {# The router's name lives in the footer, beside the link that changes it.  #}
 {# In the header it was hidden under 600px, which is exactly where a reader #}
 {# is least likely to know which router they are on.                        #}
@@ -21,7 +21,7 @@
 
       <button type="button" class="swap-iconbtn id-swap-slip-toggle"
               aria-expanded="false" aria-controls="swap-slippage-pop"
-              title="Maximum slippage">
+              title="{% translate "Maximum slippage" %}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
              stroke-linecap="round" aria-hidden="true">
           <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/>
@@ -31,28 +31,28 @@
       </button>
 
       <button type="button" class="swap-iconbtn swap-iconbtn-plain id-swap-close"
-              aria-label="Close swap">
+              aria-label="{% translate "Close swap" %}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
              stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
     <div class="swap-slip" id="swap-slippage-pop" hidden>
-      <span class="swap-micro">Max slippage</span>
+      <span class="swap-micro">{% translate "Max slippage" %}</span>
       <div class="swap-slip-row">
         <button type="button" class="swap-chip id-swap-slip-preset" data-slippage="0.1">0.1%</button>
         <button type="button" class="swap-chip id-swap-slip-preset" data-slippage="0.5" aria-pressed="true">0.5%</button>
         <button type="button" class="swap-chip id-swap-slip-preset" data-slippage="1">1%</button>
         <input type="text" class="swap-slip-custom swap-num id-swap-slip-custom"
-               inputmode="decimal" placeholder="Custom" aria-label="Custom slippage percent">
+               inputmode="decimal" placeholder="{% translate "Custom" %}" aria-label="{% translate "Custom slippage percent" %}">
       </div>
       <p class="swap-slip-warn id-swap-slip-warn" hidden></p>
     </div>
 
 {# wireSwapTabs needs only [data-swap-mode]. #}
-    <div class="swap-modes" role="tablist" aria-label="Which amount you fix">
-      <button type="button" role="tab" data-swap-mode="sell" aria-selected="true">Sell an amount</button>
-      <button type="button" role="tab" data-swap-mode="buy" aria-selected="false">Buy an amount</button>
+    <div class="swap-modes" role="tablist" aria-label="{% translate "Which amount you fix" %}">
+      <button type="button" role="tab" data-swap-mode="sell" aria-selected="true">{% translate "Sell an amount" %}</button>
+      <button type="button" role="tab" data-swap-mode="buy" aria-selected="false">{% translate "Buy an amount" %}</button>
     </div>
 
     <div class="id-swap-panel swap-panel" data-from=""></div>
@@ -61,9 +61,9 @@
 {# Which router quoted this, next to the link that changes it. Both the name #}
 {# and the venue line truncate before the link does: the link is the one     #}
 {# thing here that stops being usable when it is clipped.                    #}
-      <span class="swap-routertag">{{ swap_router_name|default:"smart router" }}</span>
+      <span class="swap-routertag">{% translate "smart router" as smart_router %}{{ swap_router_name|default:smart_router }}</span>
       <span class="id-swap-venues swap-num"></span>
-      <a href="{% url 'profile_settings' %}">Change default router</a>
+      <a href="{% url 'profile_settings' %}">{% translate "Change default router" %}</a>
     </div>
   </div>
 </dialog>

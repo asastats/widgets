@@ -1,4 +1,4 @@
-{% load static %}
+{% load static %}{% load i18n %}
 {% if alerts_entitled %}
 <div id="id-alerts" class="alerts-toolbar" hidden
      data-bundle="{{ alerts_bundle }}"
@@ -8,7 +8,7 @@
           hx-target="#id-alerts-modal-slot"
           hx-swap="innerHTML"
           {% if alerts_left == 0 %}data-at-limit="true"{% endif %}>
-    Alerts
+    {% translate "Alerts" %}
     <span class="badge badge-sm alerts-count"
           {% if not alerts_kept %}hidden{% endif %}>{{ alerts_kept }}</span>
   </button>
@@ -16,14 +16,14 @@
 {% elif user.is_authenticated %}
 <div id="id-alerts" class="alerts-toolbar">
   {% if PURCHASE_HIDDEN %}
-  <span class="alerts-upgrade" title="Alerts are available from the Asastatser tier">
-    Alerts
+  <span class="alerts-upgrade" title="{% translate "Alerts are available from the Asastatser tier" %}">
+    {% translate "Alerts" %}
     <span class="badge badge-outline badge-xs ml-2">Asastatser</span>
   </span>
   {% else %}
   <a href="{% url 'subscriptions' %}" class="alerts-upgrade"
-     title="Alerts are available from the Asastatser tier">
-    Alerts
+     title="{% translate "Alerts are available from the Asastatser tier" %}">
+    {% translate "Alerts" %}
     <span class="badge badge-outline badge-xs ml-2">Asastatser</span>
   </a>
   {% endif %}

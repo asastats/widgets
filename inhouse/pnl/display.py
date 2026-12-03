@@ -10,6 +10,8 @@ from itertools import zip_longest
 from datetime import UTC, datetime
 from decimal import Decimal
 
+from django.utils.translation import gettext, gettext_lazy as _, ngettext
+
 from utils.explorers import marker_link
 from utils.fiat import FIAT_SYMBOLS
 
@@ -27,23 +29,23 @@ EXTREMES_SHOWN = 5
 TRANSACTION_ID = re.compile(r"[A-Z2-7]{52}")
 
 EVENT_LABELS = {
-    "deposit": "Deposit",
-    "withdrawal": "Withdrawal",
-    "swap": "Swap",
-    "unpriced_swap": "Swap (no price)",
-    "income": "Income",
-    "expense": "Cost",
-    "fee": "Fee",
-    "liquidity_in": "Liquidity added",
-    "liquidity_out": "Liquidity removed",
-    "position_in": "Deposited in dApp",
-    "position_out": "Withdrawn from dApp",
-    "own_out": "To your other wallet",
-    "own_in": "From your other wallet",
+    "deposit": _("Deposit"),
+    "withdrawal": _("Withdrawal"),
+    "swap": _("Swap"),
+    "unpriced_swap": _("Swap (no price)"),
+    "income": _("Income"),
+    "expense": _("Cost"),
+    "fee": _("Fee"),
+    "liquidity_in": _("Liquidity added"),
+    "liquidity_out": _("Liquidity removed"),
+    "position_in": _("Deposited in dApp"),
+    "position_out": _("Withdrawn from dApp"),
+    "own_out": _("To your other wallet"),
+    "own_in": _("From your other wallet"),
 }
 
 #: Price alert presets as (label, multiple of the average cost).
-ALERT_PRESETS = (("Break-even", 1), ("+25%", 1.25), ("+50%", 1.5), ("-20%", 0.8))
+ALERT_PRESETS = ((_("Break-even"), 1), ("+25%", 1.25), ("+50%", 1.5), ("-20%", 0.8))
 #: The chart's SVG viewBox: width, height and inner padding.
 CHART_WIDTH, CHART_HEIGHT, CHART_PAD = 600, 180, 6
 
@@ -237,7 +239,11 @@ def table_row(row, currency):
     return {
         "asset": row["asset"],
         "label": asset_label(row),
-        "name": f"LP token {row['asset']}" if row.get("lp") else row.get("name") or "",
+        "name": (
+            gettext("LP token %(asset)s") % {"asset": row["asset"]}
+            if row.get("lp")
+            else row.get("name") or ""
+        ),
         "quantity": quantity(row["quantity"], decimals),
         "average_cost": unit_price(row["average_cost"], decimals, currency),
         "price": unit_price(row["price"], decimals, currency),
@@ -281,7 +287,11 @@ def _issue_item(row, detail, effect):
     return {
         "asset": row["asset"],
         "label": asset_label(row),
-        "name": f"LP token {row['asset']}" if row.get("lp") else row.get("name") or "",
+        "name": (
+            gettext("LP token %(asset)s") % {"asset": row["asset"]}
+            if row.get("lp")
+            else row.get("name") or ""
+        ),
         "detail": detail,
         "effect": effect,
     }
@@ -338,35 +348,45 @@ def issues(assets, currency):
     )
     groups = [
         _issue_group(
-            "Holdings without a current price",
-            "Left out of value and unrealized; the amount is their cost.",
+            gettext("Holdings without a current price"),
+            gettext("Left out of value and unrealized; the amount is their cost."),
             [
                 _issue_item(
                     row,
-                    "LP token without a pool price" if row.get("lp") else "No current price",
+                    gettext("LP token without a pool price")
+                    if row.get("lp")
+                    else gettext("No current price"),
                     money(row["cost"], currency),
                 )
                 for row in unvalued
             ],
         ),
         _issue_group(
-            "Sold beyond the known history",
-            "Their cost is unknown, so these sales are left out of realized; "
-            "the amount is what they fetched.",
+            gettext("Sold beyond the known history"),
+            gettext(
+                "Their cost is unknown, so these sales are left out of realized; "
+                "the amount is what they fetched."
+            ),
             [
                 _issue_item(
                     row,
-                    f"{quantity(row['missing_quantity'], row.get('decimals'))} units",
+                    gettext("%(quantity)s units")
+                    % {"quantity": quantity(row["missing_quantity"], row.get("decimals"))},
                     money(row.get("missing_proceeds"), currency),
                 )
                 for row in missing
             ],
         ),
         _issue_group(
-            "Events without a price",
-            "Each counts as zero; open the asset to see which.",
+            gettext("Events without a price"),
+            gettext("Each counts as zero; open the asset to see which."),
             [
-                _issue_item(row, f"{row['unpriced']} event{'s' * (row['unpriced'] > 1)}", "")
+                _issue_item(
+                    row,
+                    ngettext("%(count)s event", "%(count)s events", row["unpriced"])
+                    % {"count": row["unpriced"]},
+                    "",
+                )
                 for row in unpriced
             ],
         ),

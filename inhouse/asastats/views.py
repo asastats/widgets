@@ -22,6 +22,7 @@ import logging
 
 from django.http import JsonResponse
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext
 from django.views.decorators.cache import never_cache
 from django.views.generic.base import TemplateView, View
 
@@ -158,7 +159,7 @@ class _RouterEndpoint(WidgetAccessMixin, View):
             # 503 and one useful sentence into a 500 and a stack trace.
             logger.info("asastats router refused: %s", error)
             return JsonResponse(
-                {"error": error.detail or "the router is unavailable"},
+                {"error": error.detail or gettext("the router is unavailable")},
                 status=error.status_code or 502,
             )
 

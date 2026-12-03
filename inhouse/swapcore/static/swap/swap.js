@@ -884,18 +884,18 @@ async function refreshQuote(panel, ctx) {
     setCtaLabel(panel, ctaLabelFor(panel));
     return;
   }
-  setPanelStatus(panel, "Fetching best route…");
-  setCtaLabel(panel, "Finding the best route", true);
+  setPanelStatus(panel, gettext("Fetching best route…"));
+  setCtaLabel(panel, gettext("Finding the best route"), true);
   try {
     ctx.lastQuote = await ctx.adapter.getQuote(params, ctx.cfg);
     if (quoteIsEmpty(ctx.lastQuote)) {
       setPanelStatus(
         panel,
-        "No route available for this swap. Try a different amount or asset.",
+        gettext("No route available for this swap. Try a different amount or asset."),
         true
       );
       if (btn) btn.disabled = true;
-      setCtaLabel(panel, "No route available");
+      setCtaLabel(panel, gettext("No route available"));
       return;
     }
     renderQuote(panel, ctx.lastQuote);
@@ -910,9 +910,13 @@ async function refreshQuote(panel, ctx) {
     applyOwnership(panel, walletOwns(ctx.fromAddress));
     scheduleRequote(panel, ctx);
   } catch (e) {
-    setPanelStatus(panel, "Could not fetch a quote: " + (e && e.message), true);
+    setPanelStatus(
+      panel,
+      interpolate(gettext("Could not fetch a quote: %(reason)s"), { reason: e && e.message }, true),
+      true
+    );
     if (btn) btn.disabled = true;
-    setCtaLabel(panel, "Quote unavailable");
+    setCtaLabel(panel, gettext("Quote unavailable"));
   }
 }
 
@@ -921,7 +925,9 @@ function shortfallLabel(panel) {
   var sel = panel.querySelector(".id-swap-from");
   var opt = sel && sel.options[sel.selectedIndex];
   var unit = (opt && opt.dataset.unit) || "";
-  return unit ? "Not enough " + unit : "Not enough to cover this";
+  return unit
+    ? interpolate(gettext("Not enough %(unit)s"), { unit: unit }, true)
+    : gettext("Not enough to cover this");
 }
 
 async function executeSwap(panel, ctx) {
@@ -931,7 +937,7 @@ async function executeSwap(panel, ctx) {
   // now (it may have connected, disconnected, or switched since the quote). The
   // on-chain sender check is the ultimate backstop; this is the clear message.
   if (!walletOwns(ctx.fromAddress)) {
-    setPanelStatus(panel, "Connect the wallet for this address to swap.", true);
+    setPanelStatus(panel, gettext("Connect the wallet for this address to swap."), true);
     return;
   }
   var btn = panel.querySelector(".id-swap-swap-btn");
@@ -941,8 +947,8 @@ async function executeSwap(panel, ctx) {
   // that is already being built is the one moment it must not happen.
   ctx.swapping = true;
   clearTimeout(ctx.requoteTimer);
-  setPanelStatus(panel, "Re-checking balance…");
-  setCtaLabel(panel, "Re-checking balance", true);
+  setPanelStatus(panel, gettext("Re-checking balance…"));
+  setCtaLabel(panel, gettext("Re-checking balance"), true);
   try {
     var fresh = await fetchHoldings(ctx.holdingsUrl);
     var from = fresh.filter(function (h) {
@@ -951,15 +957,15 @@ async function executeSwap(panel, ctx) {
     var requiredInput =
       ctx.lastQuote.mode === "buy" ? ctx.lastQuote.maximumSent : params.amount;
     if (!from || BigInt(from.amount) < requiredInput) {
-      setPanelStatus(panel, "Insufficient balance — it may have changed.", true);
+      setPanelStatus(panel, gettext("Insufficient balance — it may have changed."), true);
       setCtaLabel(panel, shortfallLabel(panel));
       return;
     }
     var txid;
     if (typeof ctx.adapter.executeSwap === "function") {
       // Router owns build + opt-in + sign + submit (e.g. Haystack's composer).
-      setPanelStatus(panel, "Awaiting signature…");
-      setCtaLabel(panel, "Check your wallet", true);
+      setPanelStatus(panel, gettext("Awaiting signature…"));
+      setCtaLabel(panel, gettext("Check your wallet"), true);
       txid = await ctx.adapter.executeSwap(
         {
           params: params,
@@ -975,8 +981,8 @@ async function executeSwap(panel, ctx) {
       // prepends — into THIS atomic group (Folks' Option 2 / shape B) — the
       // user's target-asset opt-in if needed, and the per-referrer escrow's
       // logic-sig opt-in if a referrer is set and its escrow isn't opted in yet.
-      setPanelStatus(panel, "Building transaction…");
-      setCtaLabel(panel, "Building transaction", true);
+      setPanelStatus(panel, gettext("Building transaction…"));
+      setCtaLabel(panel, gettext("Building transaction"), true);
       var group = await ctx.adapter.buildSwapGroup(
         ctx.lastQuote,
         ctx.fromAddress,
@@ -1005,12 +1011,12 @@ async function executeSwap(panel, ctx) {
         // confirmation, and the group's own window is 120 rounds, so the few
         // seconds it takes are well inside it.
         if (Number(params.toAssetId) !== 0 && !isOptedIn(fresh, params.toAssetId)) {
-          setPanelStatus(panel, "Opting in — this is the first of two signatures…");
-          setCtaLabel(panel, "Check your wallet", true);
+          setPanelStatus(panel, gettext("Opting in — this is the first of two signatures…"));
+          setCtaLabel(panel, gettext("Check your wallet"), true);
           await window.asastatsSwap.optIn(Number(params.toAssetId));
         }
-        setPanelStatus(panel, "Awaiting signature…");
-        setCtaLabel(panel, "Check your wallet", true);
+        setPanelStatus(panel, gettext("Awaiting signature…"));
+        setCtaLabel(panel, gettext("Check your wallet"), true);
         txid = await window.asastatsSwap.signAndSendPartial(group);
         renderSwapSuccess(panel, txid);
         markSwapDirty(panel);
@@ -1021,10 +1027,10 @@ async function executeSwap(panel, ctx) {
       setPanelStatus(
         panel,
         userNeedsOptIn || (ctx.cfg && ctx.cfg.referrer)
-          ? "Awaiting signature (may include opt-in)…"
-          : "Awaiting signature…"
+          ? gettext("Awaiting signature (may include opt-in)…")
+          : gettext("Awaiting signature…")
       );
-      setCtaLabel(panel, "Check your wallet", true);
+      setCtaLabel(panel, gettext("Check your wallet"), true);
       txid = await window.asastatsSwap.signAndSend(group, {
         outputAssetId: params.toAssetId,
         userNeedsOptIn: userNeedsOptIn,
@@ -1035,14 +1041,18 @@ async function executeSwap(panel, ctx) {
     markSwapDirty(panel);
     submitted = true;
   } catch (e) {
-    setPanelStatus(panel, "Swap failed or cancelled: " + (e && e.message), true);
-    setCtaLabel(panel, "Try again");
+    setPanelStatus(
+      panel,
+      interpolate(gettext("Swap failed or cancelled: %(reason)s"), { reason: e && e.message }, true),
+      true
+    );
+    setCtaLabel(panel, gettext("Try again"));
   } finally {
     ctx.swapping = false;
     // Keep the button disabled after a successful submit (the amount was
     // cleared); on failure, restore it to the owner's normal state.
     if (btn) btn.disabled = submitted || !ctx.owns;
-    if (submitted) setCtaLabel(panel, "Swap submitted");
+    if (submitted) setCtaLabel(panel, gettext("Swap submitted"));
     else if (btn) btn.classList.remove("is-busy");
   }
 }
@@ -1181,7 +1191,7 @@ function renderQuote(panel, q) {
   rateEl.className = "swap-quote-rate";
   rateEl.textContent = rate
     ? "1 " + fromUnit + " = " + rate + " " + toUnit
-    : "Quote ready";
+    : gettext("Quote ready");
   summary.appendChild(rateEl);
 
   var chev = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -1204,22 +1214,22 @@ function renderQuote(panel, q) {
   details.className = "swap-quote-det";
   details.appendChild(
     buy
-      ? quoteRow("Maximum sent", baseUnitsToDecimal(q.maximumSent, fromDec) + " " + fromUnit)
+      ? quoteRow(gettext("Maximum sent"), baseUnitsToDecimal(q.maximumSent, fromDec) + " " + fromUnit)
       : quoteRow(
-          "Minimum received",
+          gettext("Minimum received"),
           baseUnitsToDecimal(q.minimumReceived, toDec) + " " + toUnit
         )
   );
   if (q.priceImpactPct != null) {
     var impact = Number(q.priceImpactPct);
     details.appendChild(
-      quoteRow("Price impact", impact.toFixed(2) + "%", impactSeverity(impact))
+      quoteRow(gettext("Price impact"), impact.toFixed(2) + "%", impactSeverity(impact))
     );
   }
   details.appendChild(
-    quoteRow("Network fee", baseUnitsToDecimal(BigInt(q.feesTotal), 6) + " ALGO")
+    quoteRow(gettext("Network fee"), baseUnitsToDecimal(BigInt(q.feesTotal), 6) + " ALGO")
   );
-  details.appendChild(quoteRow("Route", routePills(q)));
+  details.appendChild(quoteRow(gettext("Route"), routePills(q)));
   out.appendChild(details);
 
   out.dataset.open = panel.dataset.quoteOpen === "1" ? "1" : "0";
@@ -1233,7 +1243,11 @@ function renderVenueCount(panel, q) {
   if (!el) return;
   var count = (q && q.routeParts && q.routeParts.length) || 0;
   el.textContent = count
-    ? "Best route across " + count + (count === 1 ? " venue" : " venues")
+    ? interpolate(
+        ngettext("Best route across %(count)s venue", "Best route across %(count)s venues", count),
+        { count: count },
+        true
+      )
     : "";
 }
 
@@ -1258,8 +1272,8 @@ function affordabilityError(panel, quote) {
     var need = baseUnitsToDecimal(required, dec) + " " + unit;
     var have = baseUnitsToDecimal(held, dec) + " " + unit;
     return buy
-      ? "Need up to " + need + " but you have " + have + "."
-      : "You only have " + have + " (tried to sell " + need + ").";
+      ? interpolate(gettext("Need up to %(need)s but you have %(have)s."), { need: need, have: have }, true)
+      : interpolate(gettext("You only have %(have)s (tried to sell %(need)s)."), { need: need, have: have }, true);
   }
   return "";
 }
@@ -1326,9 +1340,9 @@ function setCtaLabel(panel, label, busy) {
 function ctaLabelFor(panel) {
   var to = panel.querySelector(".id-swap-to");
   var amount = panel.querySelector(".id-swap-amount");
-  if (!to || !to.value) return "Select a token";
-  if (!amount || !amount.value) return "Enter an amount";
-  return to.dataset.optedIn === "0" ? "Opt in and swap" : "Swap";
+  if (!to || !to.value) return gettext("Select a token");
+  if (!amount || !amount.value) return gettext("Enter an amount");
+  return to.dataset.optedIn === "0" ? gettext("Opt in and swap") : pgettext("button", "Swap");
 }
 
 function setPanelStatus(panel, msg, isError) {
@@ -1409,6 +1423,14 @@ function readPanelCfg(panelEl) {
     explorerBase: el.dataset.explorerBase || "",
     explorerTxPath: el.dataset.explorerTxPath || "",
   };
+}
+
+/** Replace the panel with the "not available" notice; textContent, so a translation is never markup. */
+function showUnavailable(panelEl) {
+  var notice = document.createElement("div");
+  notice.className = "id-swap-status id-swap-status-error";
+  notice.textContent = gettext("Swap is not available for this address.");
+  panelEl.replaceChildren(notice);
 }
 
 /** Build a holdings URL from the per-user marker template + connected address. */
@@ -1598,14 +1620,17 @@ function retargetForMode(panel, mode) {
     toHidden.dataset.icon = (anchorOpt && anchorOpt.dataset.icon) || "";
     toHidden.dataset.optedIn = "1"; // the anchor is held, so already opted in
     panel.querySelector(".id-swap-optin-notice").style.display = "none";
-    var anchorUnit = (anchorOpt && anchorOpt.dataset.unit) || "asset";
+    var anchorUnit = (anchorOpt && anchorOpt.dataset.unit) || gettext("asset");
     // Leave the search box EMPTY so typing searches cleanly; advertise the default
     // buy target in the placeholder. The actual default selection lives in the
     // hidden input, so a quote works with no further interaction, and the user can
     // type to pick a different asset to buy.
     toSearch.value = "";
-    toSearch.placeholder =
-      "Buying " + anchorUnit + " (#" + anchorId + ") — type to change";
+    toSearch.placeholder = interpolate(
+      gettext("Buying %(unit)s (#%(id)s) — type to change"),
+      { unit: anchorUnit, id: anchorId },
+      true
+    );
     panel.querySelector(".id-swap-to-results").innerHTML = "";
     // Default the source (From) to the first held asset that is NOT the anchor.
     var src = "";
@@ -1633,7 +1658,7 @@ function retargetForMode(panel, mode) {
   toHidden.dataset.icon = "";
   toHidden.dataset.optedIn = "";
   toSearch.value = "";
-  toSearch.placeholder = "Search name, unit or asset ID";
+  toSearch.placeholder = gettext("Search name, unit or asset ID");
   panel.querySelector(".id-swap-optin-notice").style.display = "none";
   syncAssetButtons(panel);
   return { mode: "sell", ok: true };
@@ -1662,7 +1687,7 @@ function renderSwapSuccess(panel, txid) {
   var status = panel.querySelector(".id-swap-status");
   if (status) {
     status.classList.remove("id-swap-status-error");
-    status.textContent = "Swap submitted: ";
+    status.textContent = gettext("Swap submitted: ");
     var a = document.createElement("a");
     a.className = "id-swap-tx-link";
     var cfg = readPanelCfg(panel) || {};
@@ -1776,7 +1801,7 @@ function applyOwnership(panel, owns) {
   if (btn) btn.disabled = !owns;
   var notice = panel.querySelector(".id-swap-connect-notice");
   if (notice) notice.style.display = owns ? "none" : "block";
-  setCtaLabel(panel, owns ? ctaLabelFor(panel) : "Connect wallet to swap");
+  setCtaLabel(panel, owns ? ctaLabelFor(panel) : gettext("Connect wallet to swap"));
   return !!owns;
 }
 
@@ -1795,8 +1820,8 @@ function setAssetPill(panel, side, unit, icon) {
   label.textContent = chosen
     ? unit
     : side === "from"
-      ? "Select"
-      : "Select token";
+      ? gettext("Select")
+      : gettext("Select token");
   btn.classList.toggle("swap-assetbtn-empty", !chosen);
   var img = panel.querySelector(".id-swap-" + side + "-icon");
   if (img) {
@@ -1830,8 +1855,8 @@ function syncAssetButtons(panel) {
     var able = canFlipAssets(panel);
     flip.disabled = !able;
     flip.title = able
-      ? "Swap the two assets"
-      : "You can only swap into this direction from an asset you hold";
+      ? gettext("Swap the two assets")
+      : gettext("You can only swap into this direction from an asset you hold");
   }
   return hasTarget;
 }
@@ -1901,7 +1926,7 @@ function renderOwnedList(panel) {
   if (!shown) {
     var empty = document.createElement("p");
     empty.className = "swap-row-empty";
-    empty.textContent = "You hold nothing else to spend on this swap.";
+    empty.textContent = gettext("You hold nothing else to spend on this swap.");
     host.appendChild(empty);
     return 0;
   }
@@ -1918,7 +1943,7 @@ function openAssetPicker(panel, side) {
   var title = panel.querySelector(".id-swap-picker-title");
   if (title) {
     title.textContent =
-      side === "from" ? "Select a token to pay with" : "Select a token to receive";
+      side === "from" ? gettext("Select a token to pay with") : gettext("Select a token to receive");
   }
   if (side === "from") renderOwnedList(panel);
   var search = panel.querySelector(".id-swap-to-search");
@@ -1987,7 +2012,7 @@ function flipAssets(panel) {
   var search = panel.querySelector(".id-swap-to-search");
   if (search) {
     search.value = "";
-    search.placeholder = "Search name, unit or asset ID";
+    search.placeholder = gettext("Search name, unit or asset ID");
   }
   var results = panel.querySelector(".id-swap-to-results");
   if (results) results.innerHTML = "";
@@ -2002,12 +2027,14 @@ function flipAssets(panel) {
 /** The advice for a tolerance that will cost the user something either way. */
 function slippageWarning(value) {
   if (value >= 5) {
-    return (
-      "At " + value + "% a swap can fill far below the price you were quoted."
+    return interpolate(
+      gettext("At %(value)s% a swap can fill far below the price you were quoted."),
+      { value: value },
+      true
     );
   }
   if (value > 0 && value < 0.1) {
-    return "Below 0.1% most swaps fail before they confirm, and you pay the fee anyway.";
+    return gettext("Below 0.1% most swaps fail before they confirm, and you pay the fee anyway.");
   }
   return "";
 }
@@ -2199,8 +2226,8 @@ function handleInlineSwapClick(ev) {
   var panelEl = wrap.querySelector(".id-swap-panel");
   var labelEl = btn.querySelector(".swap-label");
   var shown = toggleInlineSwap(wrap, labelEl, {
-    show: btn.dataset.labelShow || "Swap",
-    hide: btn.dataset.labelHide || "Hide",
+    show: btn.dataset.labelShow || pgettext("button", "Swap"),
+    hide: btn.dataset.labelHide || gettext("Hide"),
   });
   if (!shown || !panelEl) return;
 
@@ -2211,8 +2238,7 @@ function handleInlineSwapClick(ev) {
   // never ask the user to reconnect just to look.
   var address = markerFromAddress(marker);
   if (!marker || !address) {
-    panelEl.innerHTML =
-      '<div class="id-swap-status id-swap-status-error">Swap is not available for this address.</div>';
+    showUnavailable(panelEl);
     return;
   }
   // Loaded holdings belong to one account. Re-opening the same row after the
@@ -2253,8 +2279,7 @@ function openSwapModal(fromAsset) {
   // Resolve the adapter + cfg from the marker, NOT from the loaded partial: a
   // quote must never fail just because the holdings island lacks router config.
   if (!cfg || !cfg.router || !ROUTERS[cfg.router] || !address) {
-    panelEl.innerHTML =
-      '<div class="id-swap-status id-swap-status-error">Swap is not available for this address.</div>';
+    showUnavailable(panelEl);
     return;
   }
   // The account is part of what makes a loaded panel current, not just the
@@ -2342,7 +2367,7 @@ function wireSwapTabs() {
     if (status) {
       status.textContent = res.ok
         ? ""
-        : "You hold no other assets to spend on a buy.";
+        : gettext("You hold no other assets to spend on a buy.");
     }
     if (btn) btn.disabled = true;
   });

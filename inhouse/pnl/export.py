@@ -6,7 +6,15 @@ import math
 from datetime import UTC, datetime
 from decimal import Decimal
 
+from django.utils import translation
+
 from .display import EVENT_LABELS, asset_label
+
+def _english(label):
+    """Return a lazily translated label in English: the CSV's header is English."""
+    with translation.override("en"):
+        return str(label)
+
 
 #: Cells starting with these are formulas to a spreadsheet; asset names are anyone's.
 FORMULA_STARTS = ("=", "+", "-", "@", "\t", "\r")
@@ -235,7 +243,7 @@ def _event_line(event, asset, currency):
         event.get("id") or "",
         event["asset"],
         _text(asset_label(asset)),
-        EVENT_LABELS.get(event["kind"], event["kind"]),
+        _english(EVENT_LABELS.get(event["kind"], event["kind"])),
         _text(event.get("description") or ""),
         _number(units, -decimals, decimals),
         _money(value),

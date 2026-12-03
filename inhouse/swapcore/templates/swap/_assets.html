@@ -1,4 +1,4 @@
-{% load core_extras %}
+{% load core_extras %}{% load l10n %}{% load i18n %}
 {# Rows for the target-asset search, rendered into .id-swap-to-results inside    #}
 {# the picker sheet. selectTarget reads the data-* attributes, so those stay     #}
 {# exactly as they were; only the row's presentation changed.                    #}
@@ -9,7 +9,7 @@
       data-unit="{{ asset.unit }}"
       data-name="{{ asset.name }}"
       data-decimals="{{ asset.decimals }}"
-      data-usdc-price="{{ asset.usdc_price|default_if_none:'' }}"
+      data-usdc-price="{{ asset.usdc_price|default_if_none:''|unlocalize }}"
       data-icon="{{ BASE_CDN_URL }}/icons/{{ asset.id }}t.png">
     <img src="{{ BASE_CDN_URL }}/icons/{{ asset.id }}t.png" alt=""
          class="swap-tok swapicon"
@@ -23,6 +23,6 @@
     </span>
   </li>
   {% empty %}
-  {% if query %}<li class="swap-row swap-row-empty">No assets match "{{ query }}".</li>{% endif %}
+  {% if query %}<li class="swap-row swap-row-empty">{% blocktranslate %}No assets match "{{ query }}".{% endblocktranslate %}</li>{% endif %}
   {% endfor %}
 </ul>

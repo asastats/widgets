@@ -1,5 +1,5 @@
-{% extends 'base.html' %}{% load static %}{% load core_extras %}
-{% block title %}Dust Sweep - {{ WEBSITE_NAME }}{% endblock %}
+{% extends 'base.html' %}{% load static %}{% load core_extras %}{% load i18n %}
+{% block title %}{% translate "Dust Sweep" %} - {{ WEBSITE_NAME }}{% endblock %}
 {% block content %}
 {# Page context handed to the controller via data-*. The plan URL is the whole #}
 {# configuration: every decision a sweep makes is made in the engine, so there #}
@@ -14,13 +14,13 @@
      data-explorer-base="{% explorer_base %}"
      data-explorer-tx-path="{% explorer_tx_path %}">
 
-  <h1 class="dustsweep-page-title">Dust Sweep</h1>
+  <h1 class="dustsweep-page-title">{% translate "Dust Sweep" %}</h1>
 
   {% if linked_addresses %}
   <p class="dustsweep-intro">
-    Closing an empty asset holding returns the 0.1&nbsp;ALGO it locks. Most of
+    {% blocktranslate trimmed %}Closing an empty asset holding returns the 0.1&nbsp;ALGO it locks. Most of
     what a sweep recovers is that minimum balance rather than the tokens
-    themselves.
+    themselves.{% endblocktranslate %}
   </p>
 
   {# One row per linked address, each opening the modal for that address. A #}
@@ -33,7 +33,7 @@
         <span class="dustsweep-address-name">{{ address|short_address }}</span>
         <button type="button" class="dustsweep-open id-dustsweep-open"
                 data-address="{{ address }}">
-          Sweep this address
+          {% translate "Sweep this address" %}
         </button>
       </div>
     </li>
@@ -43,7 +43,7 @@
   {% include "dustsweep/_sweep_modal.html" %}
   {% else %}
   <blockquote id="id-dustsweep-locked">
-    Connect the wallet that owns an address on this page to sweep it.
+    {% blocktranslate trimmed %}Connect the wallet that owns an address on this page to sweep it.{% endblocktranslate %}
   </blockquote>
   {% endif %}
 </div>
@@ -51,5 +51,8 @@
 {# Requires the wallet swap bridge (window.asastatsSwap: activeAddress/ #}
 {# signAndSend/signAndSendPartial, dispatching 'asastats:swap-ready') to be #}
 {# loaded on this page -- it ships with the wallet bundle. #}
+{% endblock %}
+
+{% block otherfooter %}
 <script src="{% static 'dustsweep/dustsweep.js' %}"></script>
 {% endblock %}

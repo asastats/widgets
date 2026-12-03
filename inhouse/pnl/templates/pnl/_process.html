@@ -1,20 +1,21 @@
-{% load core_extras %}
+{% load i18n %}{% load core_extras %}
 <div class="pnl-process">
   {% if over_allowance %}
     <p class="pnl-warning">
-      Your tier allows profit and loss for {{ over_allowance.allowed }} address{{ over_allowance.allowed|pluralize:"es" }}
-      across all bundles, and {{ over_allowance.used }} are in use. Remove a bundle to make room:
+      {% blocktranslate trimmed count counter=over_allowance.allowed with used=over_allowance.used %}Your tier allows profit and loss for {{ counter }} address
+      across all bundles, and {{ used }} are in use. Remove a bundle to make room:{% plural %}Your tier allows profit and loss for
+      {{ counter }} addresses across all bundles, and {{ used }} are in use. Remove a bundle to make room:{% endblocktranslate %}
     </p>
     <ul class="pnl-kept">
       {% for kept_bundle in kept %}
         <li>
           {{ kept_bundle.bundle|short_address }} ({{ kept_bundle.address_count }})
-          <button type="button" class="pnl-button" hx-post="{% url 'pnl_remove' kept_bundle.bundle %}" hx-target="closest li" hx-swap="outerHTML">Remove</button>
+          <button type="button" class="pnl-button" hx-post="{% url 'pnl_remove' kept_bundle.bundle %}" hx-target="closest li" hx-swap="outerHTML">{% translate "Remove" %}</button>
         </li>
       {% endfor %}
     </ul>
   {% else %}
-    <p>Profit and loss needs every transaction of {% if addresses|split_by_space|length > 1 %}these addresses{% else %}this address{% endif %} processed once.</p>
+    <p>{% if addresses|split_by_space|length > 1 %}{% translate "Profit and loss needs every transaction of these addresses processed once." %}{% else %}{% translate "Profit and loss needs every transaction of this address processed once." %}{% endif %}</p>
   {% endif %}
-  <button type="button" class="pnl-button pnl-button-primary" hx-post="{% url 'pnl_process' path %}?{{ query }}" hx-target="#id-pnl-body">Process</button>
+  <button type="button" class="pnl-button pnl-button-primary" hx-post="{% url 'pnl_process' path %}?{{ query }}" hx-target="#id-pnl-body">{% translate "Process" %}</button>
 </div>
