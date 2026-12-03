@@ -5,6 +5,7 @@ import json
 from asgiref.sync import async_to_sync
 from django.conf import settings
 from django.template.loader import get_template
+from django.utils import translation
 
 from widgets.inhouse.historic.consumers import (
     HistoricConsumer,
@@ -287,6 +288,32 @@ class TestHistoricConsumersBroadcasting:
         consumer.send.assert_awaited_once_with(
             text_data=json.dumps({"type": "lock_no_blur", "locked": False})
         )
+
+
+class TestHistoricConsumersDispatch:
+    """Testing class for :py:meth:`...HistoricConsumer.dispatch`."""
+
+    def test_historic_consumers_dispatch_in_the_readers_language_found_once(self, mocker):
+        consumer = _consumer(mocker)
+        consumer.scope = {"cookies": {settings.LANGUAGE_COOKIE_NAME: "de"}}
+        seen = []
+
+        async def parent(self, message):
+            seen.append((message, translation.get_language()))
+
+        mocker.patch(
+            "channels.generic.websocket.AsyncWebsocketConsumer.dispatch", parent
+        )
+        found = mocker.patch(
+            "widgets.inhouse.historic.consumers.language_from_scope", return_value="de"
+        )
+        with translation.override("en"):
+            async_to_sync(consumer.dispatch)({"type": "one"})
+            async_to_sync(consumer.dispatch)({"type": "two"})
+            assert translation.get_language() == "en"
+        assert seen == [({"type": "one"}, "de"), ({"type": "two"}, "de")]
+        found.assert_called_once_with(consumer.scope)
+        assert consumer.language == "de"
 
 
 class TestHistoricConsumersConnect:

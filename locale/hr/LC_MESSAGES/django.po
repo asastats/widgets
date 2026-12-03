@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 20:02+0000\n"
+"POT-Creation-Date: 2026-12-03 20:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -525,6 +525,10 @@ msgstr ""
 #: inhouse/historic/templates/historic/index.html:67
 #: inhouse/pnl/templates/pnl/_process.html:20
 msgid "Process"
+msgstr ""
+
+#: inhouse/historic/templates/historic/address_locked.html:7
+msgid "Address is currently locked for processing!"
 msgstr ""
 
 #: inhouse/historic/templates/historic/assets.html:25

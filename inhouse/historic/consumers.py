@@ -6,8 +6,10 @@ from asgiref.sync import sync_to_async
 from channels.generic.websocket import AsyncWebsocketConsumer
 from django.conf import settings
 from django.template.loader import get_template, render_to_string
+from django.utils import translation
 
 from api.client import engine_request
+from languages.services import language_from_scope
 from utils.fiat import USD_FIAT, fiat_for_user
 
 from .charts import consolidated_view_charts_from_assets_data
@@ -102,8 +104,16 @@ class HistoricConsumer(AsyncWebsocketConsumer):
     """
 
     bundle_group_name = None
+    language = None
     update = None
     view = None
+
+    async def dispatch(self, message):
+        """Handle every event in the reader's language (`languages.services.language_from_scope`)."""
+        if self.language is None:
+            self.language = await sync_to_async(language_from_scope)(self.scope)
+        with translation.override(self.language):
+            await super().dispatch(message)
 
     async def connect(self):
         """Add consumer to group defined from bundle argument and accept connections.

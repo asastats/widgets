@@ -3433,3 +3433,13 @@ the event kinds under `translation.override("en")`, as the header is English. `A
 and in `historic/views.py` keep their "address(es)" wording inside `gettext_lazy`, because the tests compare
 against `ADDRESSES_LIMIT_ERROR_APP % (5,)`. Like historic, pnl is under `/widgets/`, so all of this is inert until
 `ENGLISH_ONLY_PREFIXES` changes.
+
+## Repository-wide - widget pages follow the reader's language (2026-12-03)
+
+Correction to "widget pages are always English, for now" above: the user wants the widgets translated, and both
+reasons are gone - every machine-read number is `|unlocalize`d (with a test) and every widget is marked. The
+frontend's `ENGLISH_ONLY_PREFIXES` is now `/api/` alone, so `/widgets/...` pages and fragments take the reader's
+language like any page; a widget embedded on another site follows that reader's browser. `historic`'s websocket
+consumer renders outside the middleware, so `HistoricConsumer.dispatch` finds the language once per connection
+with the frontend's `languages.services.language_from_scope` (profile, cookie, Accept-Language) and handles every
+event under `translation.override`. `address_locked.html` was missed in the first pass and is marked now.
