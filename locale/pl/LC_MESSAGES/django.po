@@ -1,0 +1,2196 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ASA Stats\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && "
+"(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
+"n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
+
+#: inhouse/alerts/forms.py:42
+msgid "1 hour"
+msgstr "1 godzina"
+
+#: inhouse/alerts/forms.py:43
+msgid "6 hours"
+msgstr "6 godzin"
+
+#: inhouse/alerts/forms.py:44
+msgid "24 hours"
+msgstr "24 godziny"
+
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+msgid "7 days"
+msgstr "7 dni"
+
+#: inhouse/alerts/forms.py:118
+msgid "A threshold has to be more than zero."
+msgstr "Próg musi być większy od zera."
+
+#: inhouse/alerts/forms.py:153
+msgid "Choose an asset to watch."
+msgstr "Wybierz token do obserwowania."
+
+#: inhouse/alerts/forms.py:162
+msgid "Choose a period."
+msgstr "Wybierz okres."
+
+#: inhouse/alerts/forms.py:165
+msgid "A percentage move cannot be more than 100."
+msgstr "Ruch procentowy nie może przekraczać 100."
+
+#: inhouse/alerts/forms.py:171
+msgid "Choose a collection to watch."
+msgstr "Wybierz kolekcję do obserwowania."
+
+#: inhouse/alerts/forms.py:212
+#, python-format
+msgid ""
+"Portfolio alerts cover %(allowed)s page on your plan, and you are watching "
+"that many."
+msgid_plural ""
+"Portfolio alerts cover %(allowed)s pages on your plan, and you are watching "
+"that many."
+msgstr[0] ""
+"Alerty portfolio obejmują w twoim planie %(allowed)s stronę i tyle już "
+"obserwujesz."
+msgstr[1] ""
+"Alerty portfolio obejmują w twoim planie %(allowed)s strony i tyle już "
+"obserwujesz."
+msgstr[2] ""
+"Alerty portfolio obejmują w twoim planie %(allowed)s stron i tyle już "
+"obserwujesz."
+msgstr[3] ""
+"Alerty portfolio obejmują w twoim planie %(allowed)s strony i tyle już "
+"obserwujesz."
+
+#: inhouse/alerts/forms.py:219
+msgid "Remove one to watch another."
+msgstr "Usuń jedną, aby obserwować inną."
+
+#: inhouse/alerts/forms.py:221
+msgid "Remove one, or upgrade to watch more."
+msgstr "Usuń jedną lub przejdź na wyższy plan, aby obserwować więcej."
+
+#: inhouse/alerts/forms.py:268
+msgid "Alerts are available from the Asastatser tier."
+msgstr "Alerty są dostępne od poziomu Asastatser."
+
+#: inhouse/alerts/forms.py:275
+msgid ""
+"That alert watches a portfolio, which is available from the Asastatser tier. "
+"Asset price alerts are included with your plan."
+msgstr ""
+"Ten alert obserwuje portfolio, co jest dostępne od poziomu Asastatser. "
+"Alerty cenowe tokenów są w twoim planie."
+
+#: inhouse/alerts/forms.py:289
+#, python-format
+msgid "That is all %(allowed)s of your alerts."
+msgstr "To już wszystkie twoje alerty (%(allowed)s)."
+
+#: inhouse/alerts/forms.py:292 inhouse/alerts/templates/alerts/_panel.html:269
+msgid "Remove one to make room for another."
+msgstr "Usuń jeden, aby zrobić miejsce na inny."
+
+#: inhouse/alerts/forms.py:294
+msgid "Remove one, or upgrade for more."
+msgstr "Usuń jeden lub przejdź na wyższy plan, aby mieć więcej."
+
+#: inhouse/alerts/models.py:37
+msgid "Asset price"
+msgstr "Cena tokena"
+
+#: inhouse/alerts/models.py:38
+msgid "Asset price, percentage move"
+msgstr "Cena tokena, ruch procentowy"
+
+#: inhouse/alerts/models.py:41
+msgid "Asset's pooled liquidity, percentage move"
+msgstr "Płynność tokena w pulach, ruch procentowy"
+
+#: inhouse/alerts/models.py:43
+msgid "How much of an asset I hold"
+msgstr "Ile tokena posiadam"
+
+#: inhouse/alerts/models.py:44
+msgid "What my holding of an asset is worth"
+msgstr "Ile jest warte moje posiadanie tokena"
+
+#: inhouse/alerts/models.py:45
+msgid "Portfolio total"
+msgstr "Suma portfolio"
+
+#: inhouse/alerts/models.py:46
+msgid "Portfolio total, percentage move"
+msgstr "Suma portfolio, ruch procentowy"
+
+#: inhouse/alerts/models.py:47
+msgid "Value sent out of the portfolio in one block"
+msgstr "Wartość wysłana z portfolio w jednym bloku"
+
+#: inhouse/alerts/models.py:48
+msgid "NFT collection floor"
+msgstr "Floor kolekcji NFT"
+
+#: inhouse/alerts/models.py:54
+msgid "Rises above"
+msgstr "Wzrośnie powyżej"
+
+#: inhouse/alerts/models.py:55
+msgid "Falls below"
+msgstr "Spadnie poniżej"
+
+#: inhouse/alerts/templates/alerts/_panel.html:74
+msgid "Watch"
+msgstr "Obserwuj"
+
+#: inhouse/alerts/templates/alerts/_panel.html:93
+msgid ""
+"Portfolio alerts &mdash; your total, a holding, what a holding is worth "
+"&mdash; come with Asastatser."
+msgstr ""
+"Alerty portfolio &mdash; twoja suma, pozycja, wartość pozycji &mdash; są "
+"dostępne w Asastatser."
+
+#: inhouse/alerts/templates/alerts/_panel.html:94
+#, python-format
+msgid ""
+"Portfolio alerts &mdash; your total, a holding, what a holding is worth "
+"&mdash; come with <a href=\"%(subscriptions_url)s\" "
+"class=\"link\">Asastatser</a>."
+msgstr ""
+"Alerty portfolio &mdash; twoja suma, pozycja, wartość pozycji &mdash; są "
+"dostępne w <a href=\"%(subscriptions_url)s\" class=\"link\">Asastatser</a>."
+
+#: inhouse/alerts/templates/alerts/_panel.html:119
+#: inhouse/pnl/templates/pnl/_table.html:71
+#: inhouse/pnl/templates/pnl/_table.html:139
+msgid "Asset"
+msgstr "Token"
+
+#: inhouse/alerts/templates/alerts/_panel.html:136
+msgid "Choose asset"
+msgstr "Wybierz token"
+
+#: inhouse/alerts/templates/alerts/_panel.html:151
+msgid "Select an asset"
+msgstr "Wybierz token"
+
+#: inhouse/alerts/templates/alerts/_panel.html:153
+msgid "Back to the rule"
+msgstr "Wróć do reguły"
+
+#: inhouse/alerts/templates/alerts/_panel.html:157
+#: inhouse/swapcore/templates/swap/_panel.html:179
+msgid "Search name, unit or asset ID"
+msgstr "Szukaj nazwy, jednostki lub ID tokena"
+
+#: inhouse/alerts/templates/alerts/_panel.html:169
+msgid "Collection"
+msgstr "Kolekcja"
+
+#: inhouse/alerts/templates/alerts/_panel.html:171
+msgid "Choose a collection"
+msgstr "Wybierz kolekcję"
+
+#: inhouse/alerts/templates/alerts/_panel.html:176
+msgid "The collections on this page."
+msgstr "Kolekcje na tej stronie."
+
+#: inhouse/alerts/templates/alerts/_panel.html:180
+msgid "When it"
+msgstr "Gdy"
+
+#: inhouse/alerts/templates/alerts/_panel.html:201
+msgid "Threshold"
+msgstr "Próg"
+
+#: inhouse/alerts/templates/alerts/_panel.html:206
+msgid "Threshold unit"
+msgstr "Jednostka progu"
+
+#: inhouse/alerts/templates/alerts/_panel.html:232
+msgid "Over"
+msgstr "W ciągu"
+
+#: inhouse/alerts/templates/alerts/_panel.html:246
+msgid "A new alert starts reporting once it has this much history."
+msgstr "Nowy alert zaczyna raportować, gdy ma tyle historii."
+
+#: inhouse/alerts/templates/alerts/_panel.html:252
+msgid "Save changes"
+msgstr "Zapisz zmiany"
+
+#: inhouse/alerts/templates/alerts/_panel.html:252
+msgid "Add alert"
+msgstr "Dodaj alert"
+
+#: inhouse/alerts/templates/alerts/_panel.html:260
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: inhouse/alerts/templates/alerts/_panel.html:265
+#, python-format
+msgid "That is all %(rules_allowed)s of your alerts."
+msgstr "To już wszystkie twoje alerty (%(rules_allowed)s)."
+
+#: inhouse/alerts/templates/alerts/_panel.html:267
+msgid "Upgrade for more"
+msgstr "Przejdź wyżej, aby mieć więcej"
+
+#: inhouse/alerts/templates/alerts/_panel.html:280
+#, python-format
+msgid "%(rules_left)s of %(rules_allowed)s left"
+msgstr "Zostało %(rules_left)s z %(rules_allowed)s"
+
+#. Translators: follows "3 of 5 left —".
+#: inhouse/alerts/templates/alerts/_panel.html:293
+msgid "the limit of your current plan."
+msgstr "limit twojego obecnego planu."
+
+#. Translators: follows "3 of 5 left —".
+#: inhouse/alerts/templates/alerts/_panel.html:297
+#, python-format
+msgid ""
+"<a href=\"%(subscriptions_url)s\" class=\"link\">a larger plan</a> keeps "
+"more."
+msgstr ""
+"<a href=\"%(subscriptions_url)s\" class=\"link\">większy plan</a> mieści "
+"więcej."
+
+#. Translators: follows "3 of 5 left —".
+#: inhouse/alerts/templates/alerts/_panel.html:300
+msgid "the most any plan keeps."
+msgstr "najwięcej, ile mieści jakikolwiek plan."
+
+#: inhouse/alerts/templates/alerts/_panel.html:311
+#, python-format
+msgid "%(kept)s of %(counter)s portfolio page."
+msgid_plural "%(kept)s of %(counter)s portfolio pages."
+msgstr[0] "%(kept)s z %(counter)s strony portfolio."
+msgstr[1] "%(kept)s z %(counter)s stron portfolio."
+msgstr[2] "%(kept)s z %(counter)s stron portfolio."
+msgstr[3] "%(kept)s z %(counter)s strony portfolio."
+
+#: inhouse/alerts/templates/alerts/_panel.html:326
+msgid "Change this alert"
+msgstr "Zmień ten alert"
+
+#: inhouse/alerts/templates/alerts/_panel.html:326
+msgid "Edit"
+msgstr "Edytuj"
+
+#: inhouse/alerts/templates/alerts/_panel.html:331
+msgid "Remove this alert"
+msgstr "Usuń ten alert"
+
+#: inhouse/alerts/templates/alerts/_panel.html:334
+msgid "No alerts yet."
+msgstr "Nie masz jeszcze alertów."
+
+#: inhouse/alerts/templates/alerts/_toolbar.html:11
+#: inhouse/alerts/templates/alerts/_toolbar.html:20
+#: inhouse/alerts/templates/alerts/_toolbar.html:26
+#: inhouse/alerts/templates/alerts/modal.html:19
+#: inhouse/pnl/templates/pnl/_table.html:142
+msgid "Alerts"
+msgstr "Alerty"
+
+#: inhouse/alerts/templates/alerts/_toolbar.html:19
+#: inhouse/alerts/templates/alerts/_toolbar.html:25
+msgid "Alerts are available from the Asastatser tier"
+msgstr "Alerty są dostępne od poziomu Asastatser"
+
+#: inhouse/alerts/templates/alerts/modal.html:22
+msgid "Close"
+msgstr "Zamknij"
+
+#: inhouse/alerts/templates/alerts/modal.html:29
+msgid ""
+"Alerts are available from the <span class=\"text-primary\">Asastatser</span> "
+"tier."
+msgstr ""
+"Alerty są dostępne od poziomu <span class=\"text-primary\">Asastatser</span>."
+
+#: inhouse/alerts/templates/alerts/modal.html:30
+msgid "See the plans"
+msgstr "Zobacz plany"
+
+#: inhouse/alerts/templates/alerts/modal.html:50
+msgid "On iPhone and iPad, alerts only arrive from the Home Screen."
+msgstr "Na iPhonie i iPadzie alerty docierają tylko z ekranu początkowego."
+
+#: inhouse/alerts/templates/alerts/modal.html:51
+#, python-format
+msgid ""
+"Tap Share, then <em>Add to Home Screen</em>, and open %(WEBSITE_NAME)s from "
+"there. Rules you save now will be waiting."
+msgstr ""
+"Stuknij Udostępnij, potem <em>Do ekranu początkowego</em>, i otwieraj "
+"%(WEBSITE_NAME)s stamtąd. Reguły zapisane teraz będą czekać."
+
+#: inhouse/alerts/templates/alerts/modal.html:55
+msgid "This iOS is too old for web alerts."
+msgstr "Ta wersja iOS jest za stara na alerty webowe."
+
+#: inhouse/alerts/templates/alerts/modal.html:56
+msgid ""
+"They need iOS 16.4 or later. Rules you save now will be kept, and will start "
+"arriving once the device is updated."
+msgstr ""
+"Wymagają iOS 16.4 lub nowszego. Reguły zapisane teraz zostaną zachowane i "
+"zaczną docierać po aktualizacji urządzenia."
+
+#: inhouse/alerts/templates/alerts/modal.html:60
+msgid "This browser cannot receive web alerts."
+msgstr "Ta przeglądarka nie może odbierać alertów webowych."
+
+#: inhouse/alerts/templates/alerts/modal.html:61
+#, python-format
+msgid ""
+"Rules you save now are kept on your account, so they will be here when you "
+"open %(WEBSITE_NAME)s in a browser that can."
+msgstr ""
+"Reguły zapisane teraz są przechowywane na koncie, więc będą czekać, gdy "
+"otworzysz %(WEBSITE_NAME)s w przeglądarce, która to obsługuje."
+
+#: inhouse/alerts/templates/alerts/modal.html:103
+msgid "No device is set to receive these."
+msgstr "Żadne urządzenie nie jest ustawione do ich odbierania."
+
+#: inhouse/alerts/templates/alerts/modal.html:104
+#, python-format
+msgid ""
+"%(counter)s alert saved, and nothing to send it to. It is held until a "
+"device is on, so nothing is lost - but nothing arrives either."
+msgid_plural ""
+"%(counter)s alerts saved, and nothing to send them to. They are held until a "
+"device is on, so nothing is lost - but nothing arrives either."
+msgstr[0] ""
+"Zapisano %(counter)s alert, ale nie ma dokąd go wysłać. Jest wstrzymany, "
+"dopóki jakieś urządzenie nie zostanie włączone, więc nic nie przepada - ale "
+"też nic nie dociera."
+msgstr[1] ""
+"Zapisano %(counter)s alerty, ale nie ma dokąd ich wysłać. Są wstrzymane, "
+"dopóki jakieś urządzenie nie zostanie włączone, więc nic nie przepada - ale "
+"też nic nie dociera."
+msgstr[2] ""
+"Zapisano %(counter)s alertów, ale nie ma dokąd ich wysłać. Są wstrzymane, "
+"dopóki jakieś urządzenie nie zostanie włączone, więc nic nie przepada - ale "
+"też nic nie dociera."
+msgstr[3] ""
+"Zapisano %(counter)s alertu, ale nie ma dokąd ich wysłać. Są wstrzymane, "
+"dopóki jakieś urządzenie nie zostanie włączone, więc nic nie przepada - ale "
+"też nic nie dociera."
+
+#: inhouse/alerts/templates/alerts/modal.html:109
+msgid "No browser is set to receive these."
+msgstr "Żadna przeglądarka nie jest ustawiona do ich odbierania."
+
+#: inhouse/alerts/templates/alerts/modal.html:110
+#, python-format
+msgid ""
+"%(counter)s alert saved, and nothing to send it to. It is held until a "
+"browser is on, so nothing is lost - but nothing arrives either."
+msgid_plural ""
+"%(counter)s alerts saved, and nothing to send them to. They are held until a "
+"browser is on, so nothing is lost - but nothing arrives either."
+msgstr[0] ""
+"Zapisano %(counter)s alert, ale nie ma dokąd go wysłać. Jest wstrzymany, "
+"dopóki jakaś przeglądarka nie zostanie włączona, więc nic nie przepada - ale "
+"też nic nie dociera."
+msgstr[1] ""
+"Zapisano %(counter)s alerty, ale nie ma dokąd ich wysłać. Są wstrzymane, "
+"dopóki jakaś przeglądarka nie zostanie włączona, więc nic nie przepada - ale "
+"też nic nie dociera."
+msgstr[2] ""
+"Zapisano %(counter)s alertów, ale nie ma dokąd ich wysłać. Są wstrzymane, "
+"dopóki jakaś przeglądarka nie zostanie włączona, więc nic nie przepada - ale "
+"też nic nie dociera."
+msgstr[3] ""
+"Zapisano %(counter)s alertu, ale nie ma dokąd ich wysłać. Są wstrzymane, "
+"dopóki jakaś przeglądarka nie zostanie włączona, więc nic nie przepada - ale "
+"też nic nie dociera."
+
+#: inhouse/alerts/templates/alerts/modal.html:119
+msgid "Notify this device"
+msgstr "Powiadamiaj to urządzenie"
+
+#: inhouse/alerts/templates/alerts/modal.html:119
+msgid "Notify this browser"
+msgstr "Powiadamiaj tę przeglądarkę"
+
+#: inhouse/alerts/templates/alerts/modal.html:123
+#, python-format
+msgid "%(counter)s browser"
+msgid_plural "%(counter)s browsers"
+msgstr[0] "%(counter)s przeglądarka"
+msgstr[1] "%(counter)s przeglądarki"
+msgstr[2] "%(counter)s przeglądarek"
+msgstr[3] "%(counter)s przeglądarki"
+
+#: inhouse/alerts/templates/alerts/modal.html:124
+#, python-format
+msgid "%(counter)s phone"
+msgid_plural "%(counter)s phones"
+msgstr[0] "%(counter)s telefon"
+msgstr[1] "%(counter)s telefony"
+msgstr[2] "%(counter)s telefonów"
+msgstr[3] "%(counter)s telefonu"
+
+#: inhouse/alerts/templates/alerts/modal.html:125
+#, python-format
+msgid "Alerts go to %(browsers)s and %(phones)s on your account."
+msgstr "Alerty trafiają do: %(browsers)s i %(phones)s na twoim koncie."
+
+#: inhouse/alerts/templates/alerts/modal.html:125
+#, python-format
+msgid "Alerts go to %(devices)s on your account."
+msgstr "Alerty trafiają do: %(devices)s na twoim koncie."
+
+#: inhouse/alerts/templates/alerts/modal.html:130
+msgid "This deployment cannot send notifications."
+msgstr "Ta instalacja nie może wysyłać powiadomień."
+
+#: inhouse/alerts/templates/alerts/modal.html:131
+msgid "Rules are saved and will be delivered once it is configured."
+msgstr "Reguły są zapisane i zostaną dostarczone po konfiguracji."
+
+#: inhouse/alerts/templates/alerts/modal.html:151
+msgid ""
+"Alerts are not switched on for this site yet: rules are saved, but nothing "
+"is sent."
+msgstr ""
+"Alerty nie są jeszcze włączone w tym serwisie: reguły są zapisywane, ale nic "
+"nie jest wysyłane."
+
+#: inhouse/asastats/templates/asastats/index.html:2
+#: inhouse/folks/templates/folks/index.html:2
+#: inhouse/haystack/templates/haystack/index.html:2
+#: inhouse/hogswap/templates/hogswap/index.html:2
+#, python-format
+msgid "Swap (%(router)s)"
+msgstr "Swap (%(router)s)"
+
+#: inhouse/asastats/templates/asastats/index.html:18
+#: inhouse/folks/templates/folks/index.html:15
+#: inhouse/haystack/templates/haystack/index.html:15
+#: inhouse/hogswap/templates/hogswap/index.html:15
+#: inhouse/swapcore/templates/swap/_swap_modal.html:16
+msgctxt "title"
+msgid "Swap"
+msgstr "Swap"
+
+#: inhouse/asastats/templates/asastats/index.html:37
+#: inhouse/folks/templates/folks/index.html:34
+#: inhouse/haystack/templates/haystack/index.html:33
+#: inhouse/hogswap/templates/hogswap/index.html:33
+msgid "Connect the wallet that owns an address on this page to swap from it."
+msgstr ""
+"Połącz portfel, do którego należy adres na tej stronie, aby z niego swapować."
+
+#: inhouse/asastats/views.py:162
+msgid "the router is unavailable"
+msgstr "router jest niedostępny"
+
+#: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:19
+#: inhouse/dustsweep/templates/dustsweep/index.html:2
+#: inhouse/dustsweep/templates/dustsweep/index.html:17
+msgid "Dust Sweep"
+msgstr "Dust Sweep"
+
+#: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:25
+msgid "What counts as dust"
+msgstr "Co jest pyłem"
+
+#: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:35
+msgid "Close dust sweep"
+msgstr "Zamknij Dust Sweep"
+
+#: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:42
+msgid "Sweep holdings worth up to"
+msgstr "Wyczyść pozycje warte do"
+
+#: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:51
+msgid "Custom dust threshold in ALGO"
+msgstr "Własny próg pyłu w ALGO"
+
+#: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:59
+msgid "Which holdings to show"
+msgstr "Które pozycje pokazać"
+
+#: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:61
+msgid "To sweep"
+msgstr "Do wyczyszczenia"
+
+#: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:63
+msgid "Everything"
+msgstr "Wszystko"
+
+#: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:72
+msgid "Reading your holdings…"
+msgstr "Odczytywanie twoich pozycji…"
+
+#: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:79
+msgid ""
+"Closing a holding returns the 0.1 ALGO it locks; leaving an app returns what "
+"its opt-in locks."
+msgstr ""
+"Zamknięcie pozycji zwraca blokowane przez nią 0,1 ALGO; opuszczenie "
+"aplikacji zwraca to, co blokuje jej opt-in."
+
+#: inhouse/dustsweep/templates/dustsweep/index.html:21
+msgid ""
+"Closing an empty asset holding returns the 0.1&nbsp;ALGO it locks. Most of "
+"what a sweep recovers is that minimum balance rather than the tokens "
+"themselves."
+msgstr ""
+"Zamknięcie pustej pozycji tokena zwraca blokowane przez nią 0,1&nbsp;ALGO. "
+"Większość tego, co odzyskuje czyszczenie, to ta minimalna kwota, a nie same "
+"tokeny."
+
+#: inhouse/dustsweep/templates/dustsweep/index.html:36
+msgid "Sweep this address"
+msgstr "Wyczyść ten adres"
+
+#: inhouse/dustsweep/templates/dustsweep/index.html:46
+msgid "Connect the wallet that owns an address on this page to sweep it."
+msgstr ""
+"Połącz portfel, do którego należy adres na tej stronie, aby go wyczyścić."
+
+#: inhouse/dustsweep/views.py:148
+msgid "the sweep is unavailable"
+msgstr "czyszczenie jest niedostępne"
+
+#: inhouse/historic/structs.py:181
+msgid "Fetch"
+msgstr "Pobierz"
+
+#: inhouse/historic/structs.py:181
+msgid "Analysis"
+msgstr "Analiza"
+
+#: inhouse/historic/structs.py:181
+#: inhouse/historic/templates/historic/index.html:67
+#: inhouse/pnl/templates/pnl/_process.html:20
+msgid "Process"
+msgstr "Przetwórz"
+
+#: inhouse/historic/templates/historic/address_locked.html:7
+msgid "Address is currently locked for processing!"
+msgstr "Adres jest obecnie zablokowany do przetwarzania!"
+
+#: inhouse/historic/templates/historic/assets.html:25
+#: inhouse/historic/templates/historic/assets.html:107
+#, python-format
+msgid "Show in %(explorer)s"
+msgstr "Pokaż w %(explorer)s"
+
+#: inhouse/historic/templates/historic/assets.html:27
+msgid "Unit name"
+msgstr "Nazwa jednostki"
+
+#: inhouse/historic/templates/historic/assets.html:30
+msgid "Total supply"
+msgstr "Całkowita podaż"
+
+#: inhouse/historic/templates/historic/assets.html:33
+msgid "Decimals"
+msgstr "Miejsca dziesiętne"
+
+#: inhouse/historic/templates/historic/assets.html:38
+msgid "Official URL"
+msgstr "Oficjalny URL"
+
+#: inhouse/historic/templates/historic/assets.html:61
+#: inhouse/historic/templates/historic/assets.html:65
+#: inhouse/historic/templates/historic/assets.html:75
+#: inhouse/historic/templates/historic/assets.html:79
+#: inhouse/historic/templates/historic/assets.html:142
+#, python-format
+msgid "Go to %(name)s page"
+msgstr "Przejdź do strony %(name)s"
+
+#: inhouse/historic/templates/historic/assets.html:108
+#, python-format
+msgid "Title: %(title)s"
+msgstr "Tytuł: %(title)s"
+
+#: inhouse/historic/templates/historic/assets.html:109
+#, python-format
+msgid "Rarity: %(rarity)s"
+msgstr "Rzadkość: %(rarity)s"
+
+#: inhouse/historic/templates/historic/assets.html:126
+msgid "Visit additional NFT's URL"
+msgstr "Odwiedź dodatkowy URL NFT"
+
+#: inhouse/historic/templates/historic/assets.html:141
+msgid "Estimated value"
+msgstr "Wartość szacunkowa"
+
+#: inhouse/historic/templates/historic/assets.html:142
+msgid "Listed at"
+msgstr "Wystawione za"
+
+#: inhouse/historic/templates/historic/assets.html:148
+msgid "View original NFT through an IPFS gateway"
+msgstr "Zobacz oryginalne NFT przez bramkę IPFS"
+
+#: inhouse/historic/templates/historic/assets.html:250
+msgid "Total value:"
+msgstr "Wartość całkowita:"
+
+#: inhouse/historic/templates/historic/assets.html:260
+msgid "Balance"
+msgstr "Saldo"
+
+#: inhouse/historic/templates/historic/assets.html:264
+msgid "Staked"
+msgstr "Stakowane"
+
+#: inhouse/historic/templates/historic/assets.html:268
+msgid "Liquidity"
+msgstr "Płynność"
+
+#: inhouse/historic/templates/historic/assets.html:272
+msgid "DeFi"
+msgstr "DeFi"
+
+#: inhouse/historic/templates/historic/assets.html:276
+msgid "NFT"
+msgstr "NFT"
+
+#: inhouse/historic/templates/historic/assets.html:307
+msgid "Click totals to show charts"
+msgstr "Kliknij sumy, aby pokazać wykresy"
+
+#: inhouse/historic/templates/historic/assets.html:312
+msgid "Filter"
+msgstr "Filtr"
+
+#: inhouse/historic/templates/historic/index.html:2
+#: inhouse/historic/templates/historic/index.html:12
+msgid "Historic data"
+msgstr "Dane historyczne"
+
+#: inhouse/historic/templates/historic/index.html:19
+msgid "Click to show/hide bundle's addresses"
+msgstr "Kliknij, aby pokazać/ukryć adresy grupy"
+
+#: inhouse/historic/templates/historic/index.html:24
+#, python-format
+msgid "Historic data for address %(addr)s"
+msgstr "Dane historyczne adresu %(addr)s"
+
+#: inhouse/historic/templates/historic/index.html:34
+msgid "Bars"
+msgstr "Słupki"
+
+#: inhouse/historic/templates/historic/index.html:35
+msgid "Candles"
+msgstr "Świece"
+
+#: inhouse/historic/templates/historic/index.html:36
+#: inhouse/pnl/templates/pnl/_table.html:4
+msgid "Update"
+msgstr "Aktualizuj"
+
+#: inhouse/historic/templates/historic/index.html:37
+#: inhouse/pnl/templates/pnl/index.html:12
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: inhouse/historic/templates/historic/index.html:42
+#: inhouse/historic/templates/historic/index.html:51
+msgid "Reset chart"
+msgstr "Resetuj wykres"
+
+#: inhouse/historic/templates/historic/index.html:46
+#: inhouse/historic/templates/historic/index.html:55
+msgid ""
+"Zoom: pinch, or Ctrl + scroll. Move: drag with one finger, or Ctrl + drag."
+msgstr ""
+"Powiększanie: uszczypnij lub Ctrl + przewijanie. Przesuwanie: przeciągnij "
+"jednym palcem lub Ctrl + przeciągnij."
+
+#: inhouse/historic/templates/historic/index.html:82
+msgid "Candlestick chart"
+msgstr "Wykres świecowy"
+
+#: inhouse/historic/templates/historic/index.html:83
+msgid ""
+"Click a candle with the left mouse button (tap on mobile) to retrieve data "
+"for timestamp related to <strong>low</strong> value."
+msgstr ""
+"Kliknij świecę lewym przyciskiem myszy (stuknij na telefonie), aby pobrać "
+"dane dla momentu wartości <strong>najniższej</strong>."
+
+#: inhouse/historic/templates/historic/index.html:84
+msgid ""
+"Click a candle with the middle mouse button (long-press on mobile) to "
+"retrieve data for timestamp related to <strong>high</strong> value."
+msgstr ""
+"Kliknij świecę środkowym przyciskiem myszy (przytrzymaj na telefonie), aby "
+"pobrać dane dla momentu wartości <strong>najwyższej</strong>."
+
+#: inhouse/historic/templates/historic/index.html:85
+msgid ""
+"Hold CTRL while clicking to retrieve data for timestamp related to "
+"<strong>open</strong>, respectively <strong>close</strong> value."
+msgstr ""
+"Przytrzymaj CTRL podczas klikania, aby pobrać dane dla momentu wartości "
+"<strong>otwarcia</strong> lub <strong>zamknięcia</strong>."
+
+#: inhouse/historic/templates/historic/index.html:89
+msgid "This is a BETA software"
+msgstr "To oprogramowanie w wersji BETA"
+
+#: inhouse/historic/templates/historic/index.html:90
+msgid "Changes and bug fixes are deployed on a daily basis."
+msgstr "Zmiany i poprawki błędów są wdrażane codziennie."
+
+#: inhouse/historic/templates/historic/index.html:92
+msgid ""
+"After you get confirmation that bugs which have affected your data have been "
+"fixed, click below to start from scratch."
+msgstr ""
+"Gdy otrzymasz potwierdzenie, że błędy, które dotknęły twoich danych, zostały "
+"naprawione, kliknij poniżej, aby zacząć od nowa."
+
+#: inhouse/historic/templates/historic/index.html:97
+msgid "Reset"
+msgstr "Zacznij od nowa"
+
+#: inhouse/historic/templates/historic/index.html:110
+msgid "Show total value without NFTs"
+msgstr "Pokaż wartość całkowitą bez NFT"
+
+#: inhouse/historic/templates/historic/index.html:112
+msgid "Total without NFTs"
+msgstr "Suma bez NFT"
+
+#: inhouse/historic/templates/historic/processing.html:18
+#, python-format
+msgid "%(address)s total"
+msgstr "Suma %(address)s"
+
+#: inhouse/historic/views.py:21
+#, python-format
+msgid ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s address(es)."
+msgstr ""
+"Twój <a href='/subscriptions/' target='_blank' rel='noopener'>poziom "
+"subskrypcji</a> pozwala wyceniać dane historyczne maksymalnie dla tylu "
+"adresów: %s."
+
+#: inhouse/historic/views.py:26
+#, python-format
+msgid ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"address(es)."
+msgstr ""
+"Twój poziom subskrypcji pozwala wyceniać dane historyczne maksymalnie dla "
+"tylu adresów: %s."
+
+#: inhouse/nftgroups/templates/nftgroups/_items.html:9
+msgid "This group could not be loaded. Close and open it again to retry."
+msgstr ""
+"Nie udało się załadować tej grupy. Zamknij ją i otwórz ponownie, aby "
+"spróbować jeszcze raz."
+
+#: inhouse/nftgroups/templates/nftgroups/_items.html:9
+msgid "This group holds no NFTs on this page."
+msgstr "Ta grupa nie zawiera NFT na tej stronie."
+
+#: inhouse/nftgroups/templates/nftgroups/_items.html:11
+msgid "Some of this group's collections could not be loaded."
+msgstr "Nie udało się załadować niektórych kolekcji tej grupy."
+
+#: inhouse/pnl/display.py:32
+msgid "Deposit"
+msgstr "Wpłata"
+
+#: inhouse/pnl/display.py:33
+msgid "Withdrawal"
+msgstr "Wypłata"
+
+#: inhouse/pnl/display.py:34
+msgid "Swap"
+msgstr "Swap"
+
+#: inhouse/pnl/display.py:35
+msgid "Swap (no price)"
+msgstr "Swap (bez ceny)"
+
+#: inhouse/pnl/display.py:36 inhouse/pnl/templates/pnl/_row.html:9
+#: inhouse/pnl/templates/pnl/_table.html:27
+#: inhouse/pnl/templates/pnl/_table.html:71
+#: inhouse/pnl/templates/pnl/_table.html:79
+#: inhouse/pnl/templates/pnl/_table.html:140
+msgid "Income"
+msgstr "Dochód"
+
+#: inhouse/pnl/display.py:37 inhouse/pnl/templates/pnl/_asset.html:6
+#: inhouse/pnl/templates/pnl/_asset.html:15
+msgid "Cost"
+msgstr "Koszt"
+
+#: inhouse/pnl/display.py:38
+msgid "Fee"
+msgstr "Opłata"
+
+#: inhouse/pnl/display.py:39
+msgid "Liquidity added"
+msgstr "Dodano płynność"
+
+#: inhouse/pnl/display.py:40
+msgid "Liquidity removed"
+msgstr "Usunięto płynność"
+
+#: inhouse/pnl/display.py:41
+msgid "Deposited in dApp"
+msgstr "Wpłacono do dAppa"
+
+#: inhouse/pnl/display.py:42
+msgid "Withdrawn from dApp"
+msgstr "Wypłacono z dAppa"
+
+#: inhouse/pnl/display.py:43
+msgid "To your other wallet"
+msgstr "Do twojego innego portfela"
+
+#: inhouse/pnl/display.py:44
+msgid "From your other wallet"
+msgstr "Z twojego innego portfela"
+
+#: inhouse/pnl/display.py:48
+msgid "Break-even"
+msgstr "Próg rentowności"
+
+#: inhouse/pnl/display.py:243 inhouse/pnl/display.py:291
+#, python-format
+msgid "LP token %(asset)s"
+msgstr "Token LP %(asset)s"
+
+#: inhouse/pnl/display.py:351
+msgid "Holdings without a current price"
+msgstr "Pozycje bez bieżącej ceny"
+
+#: inhouse/pnl/display.py:352
+msgid "Left out of value and unrealized; the amount is their cost."
+msgstr "Pominięte w wartości i niezrealizowanym; kwota to ich koszt."
+
+#: inhouse/pnl/display.py:356
+msgid "LP token without a pool price"
+msgstr "Token LP bez ceny puli"
+
+#: inhouse/pnl/display.py:358
+msgid "No current price"
+msgstr "Brak bieżącej ceny"
+
+#: inhouse/pnl/display.py:365
+msgid "Sold beyond the known history"
+msgstr "Sprzedane poza znaną historią"
+
+#: inhouse/pnl/display.py:367
+msgid ""
+"Their cost is unknown, so these sales are left out of realized; the amount "
+"is what they fetched."
+msgstr ""
+"Ich koszt jest nieznany, więc te sprzedaże są pominięte w zrealizowanym; "
+"kwota to uzyskany przychód."
+
+#: inhouse/pnl/display.py:373
+#, python-format
+msgid "%(quantity)s units"
+msgstr "%(quantity)s jednostek"
+
+#: inhouse/pnl/display.py:381
+msgid "Events without a price"
+msgstr "Zdarzenia bez ceny"
+
+#: inhouse/pnl/display.py:382
+msgid "Each counts as zero; open the asset to see which."
+msgstr "Każde liczy się jako zero; otwórz token, aby zobaczyć które."
+
+#: inhouse/pnl/display.py:386
+#, python-format
+msgid "%(count)s event"
+msgid_plural "%(count)s events"
+msgstr[0] "%(count)s zdarzenie"
+msgstr[1] "%(count)s zdarzenia"
+msgstr[2] "%(count)s zdarzeń"
+msgstr[3] "%(count)s zdarzenia"
+
+#: inhouse/pnl/models.py:65
+msgid "Comma (,)"
+msgstr "Przecinek (,)"
+
+#: inhouse/pnl/models.py:66
+msgid "Semicolon (;)"
+msgstr "Średnik (;)"
+
+#: inhouse/pnl/models.py:67
+msgid "Tab"
+msgstr "Tabulator"
+
+#: inhouse/pnl/models.py:70
+msgid "Average cost"
+msgstr "Średni koszt"
+
+#: inhouse/pnl/models.py:71
+msgid "FIFO (first in, first out)"
+msgstr "FIFO (pierwsze weszło, pierwsze wyszło)"
+
+#: inhouse/pnl/models.py:72
+msgid "LIFO (last in, first out)"
+msgstr "LIFO (ostatnie weszło, pierwsze wyszło)"
+
+#: inhouse/pnl/models.py:73
+msgid "HIFO (highest cost out first)"
+msgstr "HIFO (najwyższy koszt wychodzi pierwszy)"
+
+#: inhouse/pnl/models.py:75
+msgid "US Letter"
+msgstr "US Letter"
+
+#: inhouse/pnl/models.py:173
+msgid "Deposit cost"
+msgstr "Koszt wpłaty"
+
+#: inhouse/pnl/models.py:173 inhouse/pnl/templates/pnl/_asset.html:6
+#: inhouse/pnl/templates/pnl/_asset.html:14
+#: inhouse/pnl/templates/pnl/_row.html:6
+#: inhouse/pnl/templates/pnl/_table.html:125
+#: inhouse/pnl/templates/pnl/_table.html:128
+#: inhouse/pnl/templates/pnl/_table.html:139
+msgid "Value"
+msgstr "Wartość"
+
+#: inhouse/pnl/models.py:173
+msgid "Wallet"
+msgstr "Portfel"
+
+#: inhouse/pnl/templates/pnl/_alert.html:2
+#, python-format
+msgid "Alert set: %(direction)s %(threshold)s %(unit)s."
+msgstr "Ustawiono alert: %(direction)s %(threshold)s %(unit)s."
+
+#: inhouse/pnl/templates/pnl/_alert.html:2
+msgid "Manage alerts"
+msgstr "Zarządzaj alertami"
+
+#: inhouse/pnl/templates/pnl/_asset.html:3
+msgid "Back to the table"
+msgstr "Wróć do tabeli"
+
+#: inhouse/pnl/templates/pnl/_asset.html:6
+#: inhouse/pnl/templates/pnl/_asset.html:11
+msgid "Date"
+msgstr "Data"
+
+#: inhouse/pnl/templates/pnl/_asset.html:6
+#: inhouse/pnl/templates/pnl/_asset.html:12
+msgid "Event"
+msgstr "Zdarzenie"
+
+#: inhouse/pnl/templates/pnl/_asset.html:6
+#: inhouse/pnl/templates/pnl/_asset.html:13
+#: inhouse/pnl/templates/pnl/_row.html:3
+#: inhouse/pnl/templates/pnl/_table.html:71
+#: inhouse/pnl/templates/pnl/_table.html:76
+#: inhouse/pnl/templates/pnl/_table.html:139
+msgid "Quantity"
+msgstr "Ilość"
+
+#: inhouse/pnl/templates/pnl/_asset.html:6
+#: inhouse/pnl/templates/pnl/_asset.html:16
+#: inhouse/pnl/templates/pnl/_row.html:8
+#: inhouse/pnl/templates/pnl/_table.html:25
+#: inhouse/pnl/templates/pnl/_table.html:71
+#: inhouse/pnl/templates/pnl/_table.html:78
+#: inhouse/pnl/templates/pnl/_table.html:140
+msgid "Realized"
+msgstr "Zrealizowane"
+
+#: inhouse/pnl/templates/pnl/_asset.html:6
+#: inhouse/pnl/templates/pnl/_asset.html:17
+msgid "Transaction"
+msgstr "Transakcja"
+
+#: inhouse/pnl/templates/pnl/_asset.html:12
+msgid "no price"
+msgstr "brak ceny"
+
+#: inhouse/pnl/templates/pnl/_asset.html:15
+#, python-format
+msgid "Set by you on %(date)s"
+msgstr "Ustawione przez ciebie %(date)s"
+
+#: inhouse/pnl/templates/pnl/_asset.html:15
+#, python-format
+msgid "you paid %(amount)s %(currency)s"
+msgstr "zapłaciłeś %(amount)s %(currency)s"
+
+#: inhouse/pnl/templates/pnl/_asset.html:15
+msgid ""
+"What you paid for this deposit in total, instead of its market value on "
+"arrival"
+msgstr ""
+"Ile łącznie zapłaciłeś za tę wpłatę, zamiast jej wartości rynkowej w chwili "
+"otrzymania"
+
+#: inhouse/pnl/templates/pnl/_asset.html:15
+msgid "Set cost"
+msgstr "Ustaw koszt"
+
+#: inhouse/pnl/templates/pnl/_asset.html:15
+msgid "Change cost"
+msgstr "Zmień koszt"
+
+#: inhouse/pnl/templates/pnl/_asset.html:15
+msgid "Paid in total"
+msgstr "Zapłacono łącznie"
+
+#: inhouse/pnl/templates/pnl/_asset.html:15
+msgid "Remove your cost"
+msgstr "Usuń swój koszt"
+
+#: inhouse/pnl/templates/pnl/_asset.html:20
+msgid "No events."
+msgstr "Brak zdarzeń."
+
+#: inhouse/pnl/templates/pnl/_chart.html:4
+msgid "Profit and loss over time"
+msgstr "Zyski i straty w czasie"
+
+#: inhouse/pnl/templates/pnl/_chart.html:7
+#, python-format
+msgid "Cumulative profit and loss from %(start)s to %(end)s, now %(last)s"
+msgstr "Skumulowane zyski i straty od %(start)s do %(end)s, teraz %(last)s"
+
+#: inhouse/pnl/templates/pnl/_chart.html:13
+#, python-format
+msgid "high %(high)s, low %(low)s"
+msgstr "maks. %(high)s, min. %(low)s"
+
+#: inhouse/pnl/templates/pnl/_chart.html:14
+#, python-format
+msgid "Largest fall: %(amount)s, from %(start)s to %(end)s."
+msgstr "Największy spadek: %(amount)s, od %(start)s do %(end)s."
+
+#: inhouse/pnl/templates/pnl/_chart.html:15
+msgid ""
+"Holdings without a price at a point count for nothing there, so the line can "
+"dip where prices are missing."
+msgstr ""
+"Pozycje bez ceny w danym momencie nic tam nie liczą, więc linia może spadać "
+"tam, gdzie brakuje cen."
+
+#: inhouse/pnl/templates/pnl/_chart_wait.html:2
+msgid "The profit and loss chart could not be loaded just now."
+msgstr "Nie udało się teraz załadować wykresu zysków i strat."
+
+#: inhouse/pnl/templates/pnl/_chart_wait.html:4
+msgid "Drawing profit and loss over time…"
+msgstr "Rysowanie zysków i strat w czasie…"
+
+#: inhouse/pnl/templates/pnl/_evaluating.html:2
+msgid ""
+"Working out profit and loss for every asset. This runs in the background and "
+"can take a minute or two for large bundles."
+msgstr ""
+"Obliczanie zysków i strat dla każdego tokena. Działa w tle i przy dużych "
+"grupach może potrwać minutę lub dwie."
+
+#: inhouse/pnl/templates/pnl/_override_form.html:3
+#: inhouse/pnl/templates/pnl/index.html:16
+msgid "Currency"
+msgstr "Waluta"
+
+#: inhouse/pnl/templates/pnl/_override_form.html:3
+#: inhouse/pnl/templates/pnl/_settings_form.html:41
+msgid "Save"
+msgstr "Zapisz"
+
+#: inhouse/pnl/templates/pnl/_pricing.html:2
+msgid ""
+"Pricing every transaction at the time it happened. This runs in the "
+"background and can take a few minutes the first time."
+msgstr ""
+"Wycenianie każdej transakcji w chwili, gdy nastąpiła. Działa w tle i za "
+"pierwszym razem może potrwać kilka minut."
+
+#: inhouse/pnl/templates/pnl/_pricing.html:4
+#, python-format
+msgid "All %(total)s assets priced, finishing"
+msgstr "Wyceniono wszystkie tokeny (%(total)s), kończenie"
+
+#: inhouse/pnl/templates/pnl/_pricing.html:4
+#, python-format
+msgid "%(done)s of %(total)s assets priced"
+msgstr "Wyceniono tokeny: %(done)s z %(total)s"
+
+#: inhouse/pnl/templates/pnl/_process.html:5
+#, python-format
+msgid ""
+"Your tier allows profit and loss for %(counter)s address across all bundles, "
+"and %(used)s are in use. Remove a bundle to make room:"
+msgid_plural ""
+"Your tier allows profit and loss for %(counter)s addresses across all "
+"bundles, and %(used)s are in use. Remove a bundle to make room:"
+msgstr[0] ""
+"Twój poziom pozwala na zyski i straty dla %(counter)s adresu we wszystkich "
+"grupach, a w użyciu jest %(used)s. Usuń grupę, aby zrobić miejsce:"
+msgstr[1] ""
+"Twój poziom pozwala na zyski i straty dla %(counter)s adresów we wszystkich "
+"grupach, a w użyciu jest %(used)s. Usuń grupę, aby zrobić miejsce:"
+msgstr[2] ""
+"Twój poziom pozwala na zyski i straty dla %(counter)s adresów we wszystkich "
+"grupach, a w użyciu jest %(used)s. Usuń grupę, aby zrobić miejsce:"
+msgstr[3] ""
+"Twój poziom pozwala na zyski i straty dla %(counter)s adresu we wszystkich "
+"grupach, a w użyciu jest %(used)s. Usuń grupę, aby zrobić miejsce:"
+
+#: inhouse/pnl/templates/pnl/_process.html:13
+#: inhouse/pnl/templates/pnl/_wallets.html:9
+msgid "Remove"
+msgstr "Usuń"
+
+#: inhouse/pnl/templates/pnl/_process.html:18
+msgid ""
+"Profit and loss needs every transaction of these addresses processed once."
+msgstr ""
+"Zyski i straty wymagają jednorazowego przetworzenia każdej transakcji tych "
+"adresów."
+
+#: inhouse/pnl/templates/pnl/_process.html:18
+msgid "Profit and loss needs every transaction of this address processed once."
+msgstr ""
+"Zyski i straty wymagają jednorazowego przetworzenia każdej transakcji tego "
+"adresu."
+
+#: inhouse/pnl/templates/pnl/_progress.html:3
+msgid ""
+"Processing every transaction. The first run for an address can take from "
+"minutes to hours; you can leave this page and come back."
+msgstr ""
+"Przetwarzanie każdej transakcji. Pierwsze przetwarzanie adresu może trwać od "
+"minut do godzin; możesz opuścić tę stronę i wrócić."
+
+#: inhouse/pnl/templates/pnl/_progress.html:6
+msgid "Bundle"
+msgstr "Grupa"
+
+#: inhouse/pnl/templates/pnl/_removed.html:1
+#, python-format
+msgid "Removed %(bundle)s."
+msgstr "Usunięto %(bundle)s."
+
+#: inhouse/pnl/templates/pnl/_report.html:4
+msgid "Download PDF report"
+msgstr "Pobierz raport PDF"
+
+#: inhouse/pnl/templates/pnl/_report.html:5
+msgid "Ready, with every asset in full."
+msgstr "Gotowe, z każdym tokenem w całości."
+
+#: inhouse/pnl/templates/pnl/_report.html:5
+msgid "Ready."
+msgstr "Gotowe."
+
+#: inhouse/pnl/templates/pnl/_report.html:8
+msgid "Checking the PDF report…"
+msgstr "Sprawdzanie raportu PDF…"
+
+#: inhouse/pnl/templates/pnl/_report.html:10
+msgid ""
+"Preparing the PDF report with every asset in full. A large bundle can take a "
+"few minutes; you can leave this page and prepare it again later."
+msgstr ""
+"Przygotowywanie raportu PDF z każdym tokenem w całości. Duża grupa może "
+"zająć kilka minut; możesz opuścić tę stronę i przygotować go ponownie "
+"później."
+
+#: inhouse/pnl/templates/pnl/_report.html:10
+msgid ""
+"Preparing the PDF report. A large bundle can take a few minutes; you can "
+"leave this page and prepare it again later."
+msgstr ""
+"Przygotowywanie raportu PDF. Duża grupa może zająć kilka minut; możesz "
+"opuścić tę stronę i przygotować go ponownie później."
+
+#: inhouse/pnl/templates/pnl/_report.html:13
+msgid "Prepare PDF report"
+msgstr "Przygotuj raport PDF"
+
+#: inhouse/pnl/templates/pnl/_report.html:14
+msgid "Every asset in full, also those sold out or without a price"
+msgstr "Każdy token w całości, także sprzedane w całości lub bez ceny"
+
+#: inhouse/pnl/templates/pnl/_report.html:16
+msgid "The report could not be prepared just now; try again in a moment."
+msgstr "Nie udało się teraz przygotować raportu; spróbuj za chwilę."
+
+#: inhouse/pnl/templates/pnl/_report.html:16
+msgid ""
+"The figures are being updated; prepare the report once the new ones show."
+msgstr "Liczby są aktualizowane; przygotuj raport, gdy pojawią się nowe."
+
+#: inhouse/pnl/templates/pnl/_report_badge.html:2
+msgid "PDF ready"
+msgstr "PDF gotowy"
+
+#: inhouse/pnl/templates/pnl/_report_badge.html:2
+msgid "Preparing PDF"
+msgstr "Przygotowywanie PDF"
+
+#: inhouse/pnl/templates/pnl/_row.html:2
+msgid ""
+"Sold beyond the known history, or an acquisition, income or cost without a "
+"price"
+msgstr "Sprzedane poza znaną historią albo nabycie, dochód lub koszt bez ceny"
+
+#: inhouse/pnl/templates/pnl/_row.html:2
+msgid "incomplete"
+msgstr "niepełne"
+
+#: inhouse/pnl/templates/pnl/_row.html:2
+msgid "no market"
+msgstr "brak rynku"
+
+#: inhouse/pnl/templates/pnl/_row.html:2
+#, python-format
+msgid "Selling the whole holding would fetch less than 80%% of its spot value"
+msgstr "Sprzedaż całej pozycji dałaby mniej niż 80%% jej wartości spot"
+
+#: inhouse/pnl/templates/pnl/_row.html:2
+msgid "illiquid"
+msgstr "niepłynne"
+
+#: inhouse/pnl/templates/pnl/_row.html:2
+msgid ""
+"NFT valued at its ASA Stats appraisal, capped by your lowest active listing"
+msgstr ""
+"NFT wycenione według szacunku ASA Stats, ograniczonego twoją najniższą "
+"aktywną ofertą"
+
+#: inhouse/pnl/templates/pnl/_row.html:2
+msgid "appraised"
+msgstr "szacowane"
+
+#: inhouse/pnl/templates/pnl/_row.html:2
+#, python-format
+msgid "Valued at the value you set: %(amount)s %(currency)s per unit"
+msgstr ""
+"Wycenione według ustawionej przez ciebie wartości: %(amount)s %(currency)s "
+"za jednostkę"
+
+#: inhouse/pnl/templates/pnl/_row.html:2
+msgid "set by you"
+msgstr "ustawione przez ciebie"
+
+#: inhouse/pnl/templates/pnl/_row.html:4
+#: inhouse/pnl/templates/pnl/_table.html:139
+msgid "Avg cost"
+msgstr "Śr. koszt"
+
+#: inhouse/pnl/templates/pnl/_row.html:5
+#: inhouse/pnl/templates/pnl/_table.html:139
+msgid "Price"
+msgstr "Cena"
+
+#: inhouse/pnl/templates/pnl/_row.html:7
+#: inhouse/pnl/templates/pnl/_table.html:26
+#: inhouse/pnl/templates/pnl/_table.html:140
+msgid "Unrealized"
+msgstr "Niezrealizowane"
+
+#: inhouse/pnl/templates/pnl/_row.html:9
+#, python-format
+msgid ""
+"Rewards paid by the farms and staking this asset was in, in %(paid_in)s: "
+"open those assets for the reward events. Already counted as their income."
+msgstr ""
+"Nagrody wypłacone przez farmy i staking, w których był ten token, w "
+"%(paid_in)s: otwórz te tokeny, aby zobaczyć zdarzenia nagród. Już policzone "
+"jako ich dochód."
+
+#: inhouse/pnl/templates/pnl/_row.html:9
+msgid ""
+"Rewards paid by the farms and staking this asset was in. Already counted as "
+"their income."
+msgstr ""
+"Nagrody wypłacone przez farmy i staking, w których był ten token. Już "
+"policzone jako ich dochód."
+
+#: inhouse/pnl/templates/pnl/_row.html:9
+#, python-format
+msgid "farm yield %(income)s, %(unpriced)s without a price"
+msgstr "zysk z farmy %(income)s, %(unpriced)s bez ceny"
+
+#: inhouse/pnl/templates/pnl/_row.html:9
+#, python-format
+msgid "farm yield %(income)s"
+msgstr "zysk z farmy %(income)s"
+
+#: inhouse/pnl/templates/pnl/_row.html:10
+#: inhouse/pnl/templates/pnl/_table.html:110
+#: inhouse/pnl/templates/pnl/_table.html:114
+#: inhouse/pnl/templates/pnl/_table.html:115
+#: inhouse/pnl/templates/pnl/_table.html:140
+msgid "Return"
+msgstr "Zwrot"
+
+#: inhouse/pnl/templates/pnl/_row.html:11
+#: inhouse/pnl/templates/pnl/_table.html:141
+msgid "vs holding"
+msgstr "vs trzymanie"
+
+#: inhouse/pnl/templates/pnl/_row.html:11
+msgid "Fees earned since adding liquidity, and the rest: price divergence"
+msgstr "Opłaty zarobione od dodania płynności, a reszta: rozbieżność cen"
+
+#: inhouse/pnl/templates/pnl/_row.html:11
+#, python-format
+msgid "fees %(fees)s · divergence %(divergence)s"
+msgstr "opłaty %(fees)s · rozbieżność %(divergence)s"
+
+#: inhouse/pnl/templates/pnl/_row.html:13
+msgid "Price alert from your average cost"
+msgstr "Alert cenowy od twojego średniego kosztu"
+
+#: inhouse/pnl/templates/pnl/_row.html:13
+msgid "Alert"
+msgstr "Alert"
+
+#: inhouse/pnl/templates/pnl/_row.html:14
+msgid ""
+"Your own value for one whole unit, used while the asset has no market price"
+msgstr ""
+"Twoja własna wartość jednej całej jednostki, używana, dopóki token nie ma "
+"ceny rynkowej"
+
+#: inhouse/pnl/templates/pnl/_row.html:14
+msgid "Set value"
+msgstr "Ustaw wartość"
+
+#: inhouse/pnl/templates/pnl/_row.html:14
+msgid "Your value"
+msgstr "Twoja wartość"
+
+#: inhouse/pnl/templates/pnl/_row.html:14
+msgid "Per unit"
+msgstr "Za jednostkę"
+
+#: inhouse/pnl/templates/pnl/_row.html:14
+msgid "Remove your value"
+msgstr "Usuń swoją wartość"
+
+#: inhouse/pnl/templates/pnl/_row.html:16
+msgid "Show this asset in the table again"
+msgstr "Pokaż ten token ponownie w tabeli"
+
+#: inhouse/pnl/templates/pnl/_row.html:16
+msgid "Hide this asset from the table; it still counts in the totals"
+msgstr "Ukryj ten token w tabeli; nadal liczy się do sum"
+
+#: inhouse/pnl/templates/pnl/_row.html:16
+msgid "Show again"
+msgstr "Pokaż ponownie"
+
+#: inhouse/pnl/templates/pnl/_row.html:16
+msgid "Hide"
+msgstr "Ukryj"
+
+#: inhouse/pnl/templates/pnl/_row_hidden.html:4
+#, python-format
+msgid "%(label)s is hidden; it still counts in the totals."
+msgstr "%(label)s jest ukryty; nadal liczy się do sum."
+
+#: inhouse/pnl/templates/pnl/_row_hidden.html:7
+msgid "Undo"
+msgstr "Cofnij"
+
+#: inhouse/pnl/templates/pnl/_settings_form.html:5
+#: inhouse/pnl/templates/pnl/_table.html:30
+#: inhouse/pnl/templates/pnl/_table.html:71
+#: inhouse/pnl/templates/pnl/_table.html:77
+msgid "Cost basis"
+msgstr "Koszt nabycia"
+
+#: inhouse/pnl/templates/pnl/_settings_form.html:6
+msgid "Method"
+msgstr "Metoda"
+
+#: inhouse/pnl/templates/pnl/_settings_form.html:15
+msgid "NFTs"
+msgstr "NFT"
+
+#: inhouse/pnl/templates/pnl/_settings_form.html:17
+msgid "Value held NFTs at their ASA Stats appraisal"
+msgstr "Wyceniaj posiadane NFT według szacunku ASA Stats"
+
+#: inhouse/pnl/templates/pnl/_settings_form.html:22
+msgid "PDF report"
+msgstr "Raport PDF"
+
+#: inhouse/pnl/templates/pnl/_settings_form.html:23
+msgid "Page size"
+msgstr "Rozmiar strony"
+
+#: inhouse/pnl/templates/pnl/_settings_form.html:32
+msgid "CSV export"
+msgstr "Eksport CSV"
+
+#: inhouse/pnl/templates/pnl/_settings_form.html:33
+msgid "Separator"
+msgstr "Separator"
+
+#: inhouse/pnl/templates/pnl/_settings_form.html:42
+msgid "Saved."
+msgstr "Zapisano."
+
+#: inhouse/pnl/templates/pnl/_table.html:3
+#, python-format
+msgid ""
+"The figures below are from transactions processed <time "
+"datetime=\"%(processed_iso)s\" data-local-time>%(processed_at)s</time>."
+msgstr ""
+"Poniższe liczby pochodzą z transakcji przetworzonych <time "
+"datetime=\"%(processed_iso)s\" data-local-time>%(processed_at)s</time>."
+
+#: inhouse/pnl/templates/pnl/_table.html:3
+#, python-format
+msgid ""
+"Transactions processed <time datetime=\"%(processed_iso)s\" data-local-"
+"time>%(processed_at)s</time>."
+msgstr ""
+"Transakcje przetworzone <time datetime=\"%(processed_iso)s\" data-local-"
+"time>%(processed_at)s</time>."
+
+#: inhouse/pnl/templates/pnl/_table.html:4
+msgid ""
+"Process new transactions; these figures stay until the new ones are ready"
+msgstr ""
+"Przetwórz nowe transakcje; te liczby pozostaną, dopóki nowe nie będą gotowe"
+
+#: inhouse/pnl/templates/pnl/_table.html:13
+#, python-format
+msgid "Value %(start)s → %(end)s, money added or withdrawn %(flows)s."
+msgstr "Wartość %(start)s → %(end)s, pieniądze dodane lub wypłacone %(flows)s."
+
+#: inhouse/pnl/templates/pnl/_table.html:14
+#, python-format
+msgid "%(counter)s holding without a price at one end of the period."
+msgid_plural "%(counter)s holdings without a price at one end of the period."
+msgstr[0] "%(counter)s pozycja bez ceny na jednym z końców okresu."
+msgstr[1] "%(counter)s pozycje bez ceny na jednym z końców okresu."
+msgstr[2] "%(counter)s pozycji bez ceny na jednym z końców okresu."
+msgstr[3] "%(counter)s pozycji bez ceny na jednym z końców okresu."
+
+#: inhouse/pnl/templates/pnl/_table.html:19
+msgid "Total profit and loss"
+msgstr "Łączne zyski i straty"
+
+#: inhouse/pnl/templates/pnl/_table.html:21
+msgid ""
+"Profit and loss against the cost of everything acquired, each swap counting "
+"again"
+msgstr ""
+"Zyski i straty względem kosztu wszystkiego, co nabyto, gdzie każdy swap "
+"liczy się ponownie"
+
+#: inhouse/pnl/templates/pnl/_table.html:21
+#, python-format
+msgid "%(return)s of all purchases"
+msgstr "%(return)s wszystkich zakupów"
+
+#: inhouse/pnl/templates/pnl/_table.html:22
+msgid ""
+"Profit and loss against what was brought in from outside this bundle, at its "
+"value on arrival, minus what was sent out"
+msgstr ""
+"Zyski i straty względem tego, co wniesiono spoza tej grupy, według wartości "
+"w chwili otrzymania, minus to, co wysłano"
+
+#: inhouse/pnl/templates/pnl/_table.html:22
+#, python-format
+msgid "%(return)s of %(brought_in)s net brought in"
+msgstr "%(return)s z %(brought_in)s wniesionych netto"
+
+#: inhouse/pnl/templates/pnl/_table.html:22
+#, python-format
+msgid "Net brought in %(brought_in)s"
+msgstr "Wniesione netto %(brought_in)s"
+
+#: inhouse/pnl/templates/pnl/_table.html:28
+#: inhouse/pnl/templates/pnl/_table.html:71
+#: inhouse/pnl/templates/pnl/_table.html:80
+msgid "Costs and fees"
+msgstr "Koszty i opłaty"
+
+#: inhouse/pnl/templates/pnl/_table.html:29
+msgid "Current value"
+msgstr "Bieżąca wartość"
+
+#: inhouse/pnl/templates/pnl/_table.html:38
+#, python-format
+msgid "%(counter)s asset sold beyond the known history."
+msgid_plural "%(counter)s assets sold beyond the known history."
+msgstr[0] "%(counter)s token sprzedany poza znaną historią."
+msgstr[1] "%(counter)s tokeny sprzedane poza znaną historią."
+msgstr[2] "%(counter)s tokenów sprzedanych poza znaną historią."
+msgstr[3] "%(counter)s tokena sprzedanego poza znaną historią."
+
+#: inhouse/pnl/templates/pnl/_table.html:39
+#, python-format
+msgid "%(counter)s event without a price."
+msgid_plural "%(counter)s events without a price."
+msgstr[0] "%(counter)s zdarzenie bez ceny."
+msgstr[1] "%(counter)s zdarzenia bez ceny."
+msgstr[2] "%(counter)s zdarzeń bez ceny."
+msgstr[3] "%(counter)s zdarzenia bez ceny."
+
+#: inhouse/pnl/templates/pnl/_table.html:40
+#, python-format
+msgid ""
+"%(counter)s holding without a current price (cost %(cost)s), left out of "
+"value and unrealized."
+msgid_plural ""
+"%(counter)s holdings without a current price (cost %(cost)s), left out of "
+"value and unrealized."
+msgstr[0] ""
+"%(counter)s pozycja bez bieżącej ceny (koszt %(cost)s), pominięta w wartości "
+"i niezrealizowanym."
+msgstr[1] ""
+"%(counter)s pozycje bez bieżącej ceny (koszt %(cost)s), pominięte w wartości "
+"i niezrealizowanym."
+msgstr[2] ""
+"%(counter)s pozycji bez bieżącej ceny (koszt %(cost)s), pominiętych w "
+"wartości i niezrealizowanym."
+msgstr[3] ""
+"%(counter)s pozycji bez bieżącej ceny (koszt %(cost)s), pominiętych w "
+"wartości i niezrealizowanym."
+
+#: inhouse/pnl/templates/pnl/_table.html:41
+msgid "Rows marked <span class=\"pnl-badge\">incomplete</span> are affected."
+msgstr ""
+"Dotyczy to wierszy oznaczonych jako <span class=\"pnl-badge\">niepełne</"
+"span>."
+
+#: inhouse/pnl/templates/pnl/_table.html:45
+msgid "Show the affected assets"
+msgstr "Pokaż dotknięte tokeny"
+
+#: inhouse/pnl/templates/pnl/_table.html:54
+msgid "Issue"
+msgstr "Problem"
+
+#: inhouse/pnl/templates/pnl/_table.html:55
+#: inhouse/swapcore/templates/swap/_panel.html:58
+msgid "Amount"
+msgstr "Kwota"
+
+#: inhouse/pnl/templates/pnl/_table.html:60
+#: inhouse/pnl/templates/pnl/_table.html:85
+#, python-format
+msgid "And %(more)s more, smaller."
+msgstr "I jeszcze %(more)s mniejszych."
+
+#: inhouse/pnl/templates/pnl/_table.html:65
+#, python-format
+msgid ""
+"%(counter)s of your own figures is not used: the asset now has a market "
+"price or is no longer held, or the deposit is no longer found."
+msgid_plural ""
+"%(counter)s of your own figures are not used: the asset now has a market "
+"price or is no longer held, or the deposit is no longer found."
+msgstr[0] ""
+"%(counter)s z twoich własnych liczb nie jest używana: token ma teraz cenę "
+"rynkową lub nie jest już posiadany albo wpłata nie jest już znajdowana."
+msgstr[1] ""
+"%(counter)s z twoich własnych liczb nie są używane: token ma teraz cenę "
+"rynkową lub nie jest już posiadany albo wpłata nie jest już znajdowana."
+msgstr[2] ""
+"%(counter)s z twoich własnych liczb nie jest używanych: token ma teraz cenę "
+"rynkową lub nie jest już posiadany albo wpłata nie jest już znajdowana."
+msgstr[3] ""
+"%(counter)s z twoich własnych liczb nie jest używane: token ma teraz cenę "
+"rynkową lub nie jest już posiadany albo wpłata nie jest już znajdowana."
+
+#: inhouse/pnl/templates/pnl/_table.html:68
+#, python-format
+msgid ""
+"What changed when the history was processed again: %(counter)s asset, "
+"realized %(realized)s, cost basis %(cost)s"
+msgid_plural ""
+"What changed when the history was processed again: %(counter)s assets, "
+"realized %(realized)s, cost basis %(cost)s"
+msgstr[0] ""
+"Co zmieniło się po ponownym przetworzeniu historii: tokeny %(counter)s, "
+"zrealizowane %(realized)s, koszt nabycia %(cost)s"
+msgstr[1] ""
+"Co zmieniło się po ponownym przetworzeniu historii: tokeny %(counter)s, "
+"zrealizowane %(realized)s, koszt nabycia %(cost)s"
+msgstr[2] ""
+"Co zmieniło się po ponownym przetworzeniu historii: tokeny %(counter)s, "
+"zrealizowane %(realized)s, koszt nabycia %(cost)s"
+msgstr[3] ""
+"Co zmieniło się po ponownym przetworzeniu historii: tokeny %(counter)s, "
+"zrealizowane %(realized)s, koszt nabycia %(cost)s"
+
+#: inhouse/pnl/templates/pnl/_table.html:69
+#, python-format
+msgid ""
+"Transactions from before <time datetime=\"%(since_iso)s\" data-local-"
+"time>%(since)s</time>, classified or priced differently this time. Market "
+"moves and new transactions are not counted here."
+msgstr ""
+"Transakcje sprzed <time datetime=\"%(since_iso)s\" data-local-"
+"time>%(since)s</time>, tym razem inaczej sklasyfikowane lub wycenione. Ruchy "
+"rynku i nowe transakcje nie są tu liczone."
+
+#: inhouse/pnl/templates/pnl/_table.html:89
+msgid ""
+"Holdings valued at what selling each would fetch from its pools now (MVE); "
+"ALGO and LP tokens at spot."
+msgstr ""
+"Pozycje wycenione według tego, ile przyniosłaby teraz sprzedaż każdej z nich "
+"w jej pulach (MVE); ALGO i tokeny LP po cenie spot."
+
+#: inhouse/pnl/templates/pnl/_table.html:92
+#, python-format
+msgid ""
+"%(counter)s holding marked <span class=\"pnl-badge pnl-badge-"
+"illiquid\">illiquid</span> would fetch less than 80%% of its spot value if "
+"sold."
+msgid_plural ""
+"%(counter)s holdings marked <span class=\"pnl-badge pnl-badge-"
+"illiquid\">illiquid</span> would fetch less than 80%% of their spot value if "
+"sold."
+msgstr[0] ""
+"%(counter)s pozycja oznaczona jako <span class=\"pnl-badge pnl-badge-"
+"illiquid\">niepłynne</span> dałaby przy sprzedaży mniej niż 80%% swojej "
+"wartości spot."
+msgstr[1] ""
+"%(counter)s pozycje oznaczone jako <span class=\"pnl-badge pnl-badge-"
+"illiquid\">niepłynne</span> dałyby przy sprzedaży mniej niż 80%% swojej "
+"wartości spot."
+msgstr[2] ""
+"%(counter)s pozycji oznaczonych jako <span class=\"pnl-badge pnl-badge-"
+"illiquid\">niepłynne</span> dałoby przy sprzedaży mniej niż 80%% swojej "
+"wartości spot."
+msgstr[3] ""
+"%(counter)s pozycji oznaczonych jako <span class=\"pnl-badge pnl-badge-"
+"illiquid\">niepłynne</span> dałoby przy sprzedaży mniej niż 80%% swojej "
+"wartości spot."
+
+#: inhouse/pnl/templates/pnl/_table.html:95
+msgid ""
+"NFTs are not valued, as chosen in Settings: they count as held without a "
+"current price."
+msgstr ""
+"NFT nie są wyceniane, zgodnie z wyborem w Ustawieniach: liczą się jako "
+"posiadane bez bieżącej ceny."
+
+#: inhouse/pnl/templates/pnl/_table.html:98
+#, python-format
+msgid ""
+"%(value)s of the value is NFTs marked <span class=\"pnl-badge pnl-badge-"
+"muted\">appraised</span>, at their ASA Stats appraisal capped by your lowest "
+"active listing. The chart has no NFT values over time and leaves them out."
+msgstr ""
+"%(value)s wartości to NFT oznaczone jako <span class=\"pnl-badge pnl-badge-"
+"muted\">szacowane</span>, według szacunku ASA Stats ograniczonego twoją "
+"najniższą aktywną ofertą. Wykres nie ma wartości NFT w czasie i je pomija."
+
+#: inhouse/pnl/templates/pnl/_table.html:101
+#, python-format
+msgid ""
+"%(counter)s asset never had a market price, usually unsolicited tokens; it "
+"is listed last and counts for nothing."
+msgid_plural ""
+"%(counter)s assets never had a market price, usually unsolicited tokens; "
+"they are listed last and count for nothing."
+msgstr[0] ""
+"%(counter)s token nigdy nie miał ceny rynkowej, zwykle to niechciane tokeny; "
+"jest na końcu listy i nie liczy się wcale."
+msgstr[1] ""
+"%(counter)s tokeny nigdy nie miały ceny rynkowej, zwykle to niechciane "
+"tokeny; są na końcu listy i nie liczą się wcale."
+msgstr[2] ""
+"%(counter)s tokenów nigdy nie miało ceny rynkowej, zwykle to niechciane "
+"tokeny; są na końcu listy i nie liczą się wcale."
+msgstr[3] ""
+"%(counter)s tokena nigdy nie miało ceny rynkowej, zwykle to niechciane "
+"tokeny; są na końcu listy i nie liczą się wcale."
+
+#: inhouse/pnl/templates/pnl/_table.html:103
+msgid "How these figures are made"
+msgstr "Jak powstają te liczby"
+
+#: inhouse/pnl/templates/pnl/_table.html:108
+msgid "Winners and losers"
+msgstr "Zwycięzcy i przegrani"
+
+#: inhouse/pnl/templates/pnl/_table.html:110
+msgid "Gained most"
+msgstr "Najwięcej zyskały"
+
+#: inhouse/pnl/templates/pnl/_table.html:110
+#: inhouse/pnl/templates/pnl/_table.html:114
+#: inhouse/pnl/templates/pnl/_table.html:115
+msgid "Total"
+msgstr "Suma"
+
+#: inhouse/pnl/templates/pnl/_table.html:110
+msgid "Lost most"
+msgstr "Najwięcej straciły"
+
+#: inhouse/pnl/templates/pnl/_table.html:122
+msgid "Concentration"
+msgstr "Koncentracja"
+
+#: inhouse/pnl/templates/pnl/_table.html:123
+#, python-format
+msgid ""
+"The %(counter)s largest holding makes up %(share)s of the current value."
+msgid_plural ""
+"The %(counter)s largest holdings make up %(share)s of the current value."
+msgstr[0] ""
+"Największa pozycja (%(counter)s) stanowi %(share)s bieżącej wartości."
+msgstr[1] ""
+"%(counter)s największe pozycje stanowią %(share)s bieżącej wartości."
+msgstr[2] ""
+"%(counter)s największych pozycji stanowi %(share)s bieżącej wartości."
+msgstr[3] ""
+"%(counter)s największej pozycji stanowi %(share)s bieżącej wartości."
+
+#: inhouse/pnl/templates/pnl/_table.html:125
+msgid "Holding"
+msgstr "Pozycja"
+
+#: inhouse/pnl/templates/pnl/_table.html:125
+#: inhouse/pnl/templates/pnl/_table.html:128
+msgid "Share"
+msgstr "Udział"
+
+#: inhouse/pnl/templates/pnl/_table.html:141
+msgid "LP position now, against holding the tokens it was made of"
+msgstr "Pozycja LP teraz w porównaniu z trzymaniem tokenów, z których powstała"
+
+#: inhouse/pnl/templates/pnl/_table.html:151
+#, python-format
+msgid "Show %(counter)s held without a current price"
+msgid_plural "Show %(counter)s held without a current price"
+msgstr[0] "Pokaż posiadane bez bieżącej ceny (%(counter)s)"
+msgstr[1] "Pokaż posiadane bez bieżącej ceny (%(counter)s)"
+msgstr[2] "Pokaż posiadane bez bieżącej ceny (%(counter)s)"
+msgstr[3] "Pokaż posiadane bez bieżącej ceny (%(counter)s)"
+
+#: inhouse/pnl/templates/pnl/_table.html:151
+#, python-format
+msgid "Show %(counter)s sold out or without a market"
+msgid_plural "Show %(counter)s sold out or without a market"
+msgstr[0] "Pokaż sprzedane w całości lub bez rynku (%(counter)s)"
+msgstr[1] "Pokaż sprzedane w całości lub bez rynku (%(counter)s)"
+msgstr[2] "Pokaż sprzedane w całości lub bez rynku (%(counter)s)"
+msgstr[3] "Pokaż sprzedane w całości lub bez rynku (%(counter)s)"
+
+#: inhouse/pnl/templates/pnl/_table.html:151
+#, python-format
+msgid "Show %(counter)s hidden by you"
+msgid_plural "Show %(counter)s hidden by you"
+msgstr[0] "Pokaż ukryte przez ciebie (%(counter)s)"
+msgstr[1] "Pokaż ukryte przez ciebie (%(counter)s)"
+msgstr[2] "Pokaż ukryte przez ciebie (%(counter)s)"
+msgstr[3] "Pokaż ukryte przez ciebie (%(counter)s)"
+
+#: inhouse/pnl/templates/pnl/_table.html:156
+msgid "Assets you hide still count in the totals."
+msgstr "Ukryte tokeny nadal liczą się do sum."
+
+#: inhouse/pnl/templates/pnl/_table.html:157
+msgid ""
+"First in, first out: a sale uses the cost of the oldest units still held; "
+"Avg cost is that of the units held now."
+msgstr ""
+"Pierwsze weszło, pierwsze wyszło: sprzedaż używa kosztu najstarszych wciąż "
+"posiadanych jednostek; Śr. koszt to koszt jednostek posiadanych teraz."
+
+#: inhouse/pnl/templates/pnl/_table.html:157
+msgid ""
+"Last in, first out: a sale uses the cost of the newest units still held; Avg "
+"cost is that of the units held now."
+msgstr ""
+"Ostatnie weszło, pierwsze wyszło: sprzedaż używa kosztu najnowszych wciąż "
+"posiadanych jednostek; Śr. koszt to koszt jednostek posiadanych teraz."
+
+#: inhouse/pnl/templates/pnl/_table.html:157
+msgid ""
+"Highest cost out first: a sale uses the units held that cost the most per "
+"unit; Avg cost is that of the units held now."
+msgstr ""
+"Najwyższy koszt wychodzi pierwszy: sprzedaż używa posiadanych jednostek o "
+"najwyższym koszcie jednostkowym; Śr. koszt to koszt jednostek posiadanych "
+"teraz."
+
+#: inhouse/pnl/templates/pnl/_table.html:157
+msgid "Average cost per asset."
+msgstr "Średni koszt na token."
+
+#: inhouse/pnl/templates/pnl/_table.html:157
+msgid ""
+"Transfers between this bundle's addresses are not sales; sending to other "
+"addresses removes holdings at cost. Not tax advice."
+msgstr ""
+"Przelewy między adresami tej grupy nie są sprzedażą; wysłanie na inne adresy "
+"usuwa pozycje po koszcie. To nie jest porada podatkowa."
+
+#: inhouse/pnl/templates/pnl/_unavailable.html:2
+msgid "Profit and loss could not be loaded just now."
+msgstr "Nie udało się teraz załadować zysków i strat."
+
+#: inhouse/pnl/templates/pnl/_unavailable.html:3
+msgid "Retry"
+msgstr "Ponów"
+
+#: inhouse/pnl/templates/pnl/_updating.html:3
+msgid ""
+"Update requested: waiting for its turn to process new transactions. The "
+"figures below stay until it is done."
+msgstr ""
+"Zlecono aktualizację: czeka na swoją kolej do przetworzenia nowych "
+"transakcji. Poniższe liczby pozostaną do jej zakończenia."
+
+#: inhouse/pnl/templates/pnl/_updating.html:4
+msgid ""
+"Updating: processing new transactions. The figures below stay until it is "
+"done."
+msgstr ""
+"Aktualizacja: przetwarzanie nowych transakcji. Poniższe liczby pozostaną do "
+"jej zakończenia."
+
+#: inhouse/pnl/templates/pnl/_updating.html:5
+#, python-format
+msgid ""
+"Updating: pricing new transactions (%(done)s of %(total)s assets). The "
+"figures below stay until it is done."
+msgstr ""
+"Aktualizacja: wycenianie nowych transakcji (%(done)s z %(total)s tokenów). "
+"Poniższe liczby pozostaną do jej zakończenia."
+
+#: inhouse/pnl/templates/pnl/_updating.html:5
+msgid ""
+"Updating: pricing new transactions. The figures below stay until it is done."
+msgstr ""
+"Aktualizacja: wycenianie nowych transakcji. Poniższe liczby pozostaną do jej "
+"zakończenia."
+
+#: inhouse/pnl/templates/pnl/_updating.html:6
+msgid "Updating: working out the new figures."
+msgstr "Aktualizacja: obliczanie nowych liczb."
+
+#: inhouse/pnl/templates/pnl/_updating.html:7
+msgid "Updating; its progress cannot be read right now."
+msgstr "Aktualizacja w toku; nie można teraz odczytać jej postępu."
+
+#: inhouse/pnl/templates/pnl/_updating.html:8
+msgid "The update has not started yet. Reload the page later to check again."
+msgstr ""
+"Aktualizacja jeszcze się nie zaczęła. Przeładuj stronę później, aby "
+"sprawdzić ponownie."
+
+#: inhouse/pnl/templates/pnl/_updating.html:9
+msgid "New figures are ready."
+msgstr "Nowe liczby są gotowe."
+
+#: inhouse/pnl/templates/pnl/_updating.html:9
+msgid "Show them"
+msgstr "Pokaż je"
+
+#: inhouse/pnl/templates/pnl/_valuing.html:2
+msgid ""
+"Working out what selling each holding would fetch from its pools now. This "
+"runs in the background and can take a few minutes."
+msgstr ""
+"Obliczanie, ile przyniosłaby teraz sprzedaż każdej pozycji w jej pulach. "
+"Działa w tle i może potrwać kilka minut."
+
+#: inhouse/pnl/templates/pnl/_wallets.html:3
+msgid "Your other wallets"
+msgstr "Twoje inne portfele"
+
+#: inhouse/pnl/templates/pnl/_wallets.html:4
+msgid ""
+"Units you send to one of these wallets and later bring back keep the cost "
+"they left with, instead of taking their market value on return."
+msgstr ""
+"Jednostki, które wysyłasz do jednego z tych portfeli i później sprowadzasz z "
+"powrotem, zachowują koszt, z jakim odeszły, zamiast przyjmować wartość "
+"rynkową po powrocie."
+
+#: inhouse/pnl/templates/pnl/_wallets.html:14
+msgid "Address"
+msgstr "Adres"
+
+#: inhouse/pnl/templates/pnl/_wallets.html:15
+msgid "Add"
+msgstr "Dodaj"
+
+#: inhouse/pnl/templates/pnl/index.html:2
+#: inhouse/pnl/templates/pnl/index.html:5
+#: inhouse/pnl/templates/pnl/index.html:10
+msgid "Profit and loss"
+msgstr "Zyski i straty"
+
+#: inhouse/pnl/templates/pnl/index.html:9
+msgid "Tabs"
+msgstr "Karty"
+
+#: inhouse/pnl/templates/pnl/index.html:11
+msgid "Download"
+msgstr "Pobierz"
+
+#: inhouse/pnl/templates/pnl/index.html:21
+msgid "Period"
+msgstr "Okres"
+
+#: inhouse/pnl/templates/pnl/index.html:27
+msgid "Valuation"
+msgstr "Wycena"
+
+#: inhouse/pnl/templates/pnl/index.html:29
+msgid "What selling each holding would fetch from its pools now"
+msgstr "Ile przyniosłaby teraz sprzedaż każdej pozycji w jej pulach"
+
+#: inhouse/pnl/templates/pnl/index.html:29
+msgid "Current market price"
+msgstr "Bieżąca cena rynkowa"
+
+#: inhouse/pnl/templates/pnl/index.html:37
+msgid "Download CSV"
+msgstr "Pobierz CSV"
+
+#: inhouse/pnl/templates/pnl/index.html:37
+msgid "Download events CSV"
+msgstr "Pobierz CSV zdarzeń"
+
+#: inhouse/pnl/templates/pnl/index.html:45
+#: inhouse/pnl/templates/pnl/index.html:47
+msgid "Start from scratch"
+msgstr "Zacznij od nowa"
+
+#: inhouse/pnl/templates/pnl/index.html:46
+msgid ""
+"After a fix that affected your data, start from scratch to process every "
+"transaction again."
+msgstr ""
+"Po poprawce, która dotknęła twoich danych, zacznij od nowa, aby ponownie "
+"przetworzyć każdą transakcję."
+
+#: inhouse/pnl/templates/pnl/index.html:47
+msgid "Delete this bundle's processed data and start from scratch?"
+msgstr "Usunąć przetworzone dane tej grupy i zacząć od nowa?"
+
+#: inhouse/pnl/templates/pnl/index.html:53
+msgid "Loading…"
+msgstr "Ładowanie…"
+
+#: inhouse/pnl/views.py:54
+#, python-format
+msgid ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s address(es)."
+msgstr ""
+"Twój <a href='/subscriptions/' target='_blank' rel='noopener'>poziom "
+"subskrypcji</a> pozwala na zyski i straty maksymalnie dla tylu adresów: %s."
+
+#: inhouse/pnl/views.py:59
+#, python-format
+msgid "Your subscription tier allows profit and loss for up to %s address(es)."
+msgstr ""
+"Twój poziom subskrypcji pozwala na zyski i straty maksymalnie dla tylu "
+"adresów: %s."
+
+#: inhouse/pnl/views.py:62
+msgid "All time"
+msgstr "Cały okres"
+
+#: inhouse/pnl/views.py:63
+msgid "This year"
+msgstr "Ten rok"
+
+#: inhouse/pnl/views.py:64
+msgid "30 days"
+msgstr "30 dni"
+
+#: inhouse/pnl/views.py:68
+msgid ""
+"Without a subscription, profit and loss is available for one address you "
+"have linked to your account."
+msgstr ""
+"Bez subskrypcji zyski i straty są dostępne dla jednego adresu powiązanego z "
+"twoim kontem."
+
+#: inhouse/pnl/views.py:81
+msgid "That PDF report is no longer available; prepare it again below."
+msgstr "Ten raport PDF nie jest już dostępny; przygotuj go ponownie poniżej."
+
+#: inhouse/pnl/views.py:83
+msgid ""
+"Profit and loss is still being worked out; download the CSV once the table "
+"shows."
+msgstr "Zyski i straty są wciąż obliczane; pobierz CSV, gdy pojawi się tabela."
+
+#: inhouse/pnl/views.py:86
+msgid "The events are still being prepared; download them again in a minute."
+msgstr "Zdarzenia są wciąż przygotowywane; pobierz je ponownie za minutę."
+
+#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#, python-format
+msgid "At most %(limit)s per bundle."
+msgstr "Najwyżej %(limit)s na grupę."
+
+#: inhouse/pnl/views.py:1039
+msgid "That is not an Algorand address."
+msgstr "To nie jest adres Algorand."
+
+#: inhouse/pnl/views.py:1041
+msgid "That address is already in this bundle."
+msgstr "Ten adres jest już w tej grupie."
+
+#: inhouse/swapcore/templates/swap/_assets.html:26
+#, python-format
+msgid "No assets match \"%(query)s\"."
+msgstr "Brak tokenów pasujących do \"%(query)s\"."
+
+#: inhouse/swapcore/templates/swap/_panel.html:32
+msgid "You pay"
+msgstr "Płacisz"
+
+#: inhouse/swapcore/templates/swap/_panel.html:33
+msgid "You pay (estimated)"
+msgstr "Płacisz (szacunkowo)"
+
+#: inhouse/swapcore/templates/swap/_panel.html:53
+msgid "Available"
+msgstr "Dostępne"
+
+#: inhouse/swapcore/templates/swap/_panel.html:60
+msgid "Asset to pay with"
+msgstr "Token do zapłaty"
+
+#: inhouse/swapcore/templates/swap/_panel.html:81
+msgid "Select"
+msgstr "Wybierz"
+
+#: inhouse/swapcore/templates/swap/_panel.html:92
+msgid "Max"
+msgstr "Maks."
+
+#: inhouse/swapcore/templates/swap/_panel.html:98
+msgid "Swap the two assets"
+msgstr "Zamień tokeny miejscami"
+
+#: inhouse/swapcore/templates/swap/_panel.html:108
+msgid "You receive (estimated)"
+msgstr "Otrzymasz (szacunkowo)"
+
+#: inhouse/swapcore/templates/swap/_panel.html:109
+msgid "You receive"
+msgstr "Otrzymasz"
+
+#: inhouse/swapcore/templates/swap/_panel.html:120
+msgid "Amount you receive"
+msgstr "Kwota, którą otrzymasz"
+
+#: inhouse/swapcore/templates/swap/_panel.html:128
+msgid "Select token"
+msgstr "Wybierz token"
+
+#: inhouse/swapcore/templates/swap/_panel.html:146
+msgid ""
+"You don't hold this asset yet. Opting in locks 0.1 ALGO of your balance and "
+"needs one extra approval, in the same signing step."
+msgstr ""
+"Nie masz jeszcze tego tokena. Opt-in blokuje 0,1 ALGO twojego salda i wymaga "
+"jednego dodatkowego zatwierdzenia w tym samym kroku podpisywania."
+
+#: inhouse/swapcore/templates/swap/_panel.html:155
+msgid ""
+"Quotes are free to look at. Connect the wallet holding this address when "
+"you're ready to sign."
+msgstr ""
+"Oglądanie wycen jest darmowe. Połącz portfel z tym adresem, gdy będziesz "
+"gotowy podpisać."
+
+#: inhouse/swapcore/templates/swap/_panel.html:160
+msgctxt "button"
+msgid "Swap"
+msgstr "Swap"
+
+#: inhouse/swapcore/templates/swap/_panel.html:166
+msgid "Select a token"
+msgstr "Wybierz token"
+
+#: inhouse/swapcore/templates/swap/_panel.html:168
+msgid "Back to swap"
+msgstr "Wróć do swapu"
+
+#: inhouse/swapcore/templates/swap/_swap_modal.html:24
+msgid "Maximum slippage"
+msgstr "Maksymalny poślizg"
+
+#: inhouse/swapcore/templates/swap/_swap_modal.html:34
+msgid "Close swap"
+msgstr "Zamknij swap"
+
+#: inhouse/swapcore/templates/swap/_swap_modal.html:41
+msgid "Max slippage"
+msgstr "Maks. poślizg"
+
+#: inhouse/swapcore/templates/swap/_swap_modal.html:47
+msgid "Custom"
+msgstr "Własny"
+
+#: inhouse/swapcore/templates/swap/_swap_modal.html:47
+msgid "Custom slippage percent"
+msgstr "Własny procent poślizgu"
+
+#: inhouse/swapcore/templates/swap/_swap_modal.html:53
+msgid "Which amount you fix"
+msgstr "Którą kwotę ustalasz"
+
+#: inhouse/swapcore/templates/swap/_swap_modal.html:54
+msgid "Sell an amount"
+msgstr "Sprzedaj kwotę"
+
+#: inhouse/swapcore/templates/swap/_swap_modal.html:55
+msgid "Buy an amount"
+msgstr "Kup kwotę"
+
+#: inhouse/swapcore/templates/swap/_swap_modal.html:64
+msgid "smart router"
+msgstr "smart router"
+
+#: inhouse/swapcore/templates/swap/_swap_modal.html:66
+msgid "Change default router"
+msgstr "Zmień domyślny router"

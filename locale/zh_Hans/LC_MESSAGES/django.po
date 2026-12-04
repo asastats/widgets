@@ -6,13 +6,13 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 20:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: zh_Hans\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -20,39 +20,39 @@ msgstr ""
 
 #: inhouse/alerts/forms.py:42
 msgid "1 hour"
-msgstr ""
+msgstr "1 小时"
 
 #: inhouse/alerts/forms.py:43
 msgid "6 hours"
-msgstr ""
+msgstr "6 小时"
 
 #: inhouse/alerts/forms.py:44
 msgid "24 hours"
-msgstr ""
+msgstr "24 小时"
 
 #: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
 msgid "7 days"
-msgstr ""
+msgstr "7 天"
 
 #: inhouse/alerts/forms.py:118
 msgid "A threshold has to be more than zero."
-msgstr ""
+msgstr "阈值必须大于零。"
 
 #: inhouse/alerts/forms.py:153
 msgid "Choose an asset to watch."
-msgstr ""
+msgstr "选择要关注的资产。"
 
 #: inhouse/alerts/forms.py:162
 msgid "Choose a period."
-msgstr ""
+msgstr "选择一个时间段。"
 
 #: inhouse/alerts/forms.py:165
 msgid "A percentage move cannot be more than 100."
-msgstr ""
+msgstr "百分比变动不能超过 100。"
 
 #: inhouse/alerts/forms.py:171
 msgid "Choose a collection to watch."
-msgstr ""
+msgstr "选择要关注的合集。"
 
 #: inhouse/alerts/forms.py:212
 #, python-format
@@ -62,92 +62,96 @@ msgid ""
 msgid_plural ""
 "Portfolio alerts cover %(allowed)s pages on your plan, and you are watching "
 "that many."
-msgstr[0] ""
+msgstr[0] "你的套餐中投资组合提醒覆盖 %(allowed)s 个页面，你已经关注了这么多。"
 
 #: inhouse/alerts/forms.py:219
 msgid "Remove one to watch another."
-msgstr ""
+msgstr "移除一个才能关注另一个。"
 
 #: inhouse/alerts/forms.py:221
 msgid "Remove one, or upgrade to watch more."
-msgstr ""
+msgstr "移除一个，或升级以关注更多。"
 
 #: inhouse/alerts/forms.py:268
 msgid "Alerts are available from the Asastatser tier."
-msgstr ""
+msgstr "从 Asastatser 等级起可使用提醒。"
 
 #: inhouse/alerts/forms.py:275
 msgid ""
 "That alert watches a portfolio, which is available from the Asastatser tier. "
 "Asset price alerts are included with your plan."
 msgstr ""
+"该提醒关注的是投资组合，从 Asastatser 等级起可用。资产价格提醒包含在你的套餐"
+"中。"
 
 #: inhouse/alerts/forms.py:289
 #, python-format
 msgid "That is all %(allowed)s of your alerts."
-msgstr ""
+msgstr "你的 %(allowed)s 个提醒已全部用完。"
 
 #: inhouse/alerts/forms.py:292 inhouse/alerts/templates/alerts/_panel.html:269
 msgid "Remove one to make room for another."
-msgstr ""
+msgstr "移除一个以腾出空间。"
 
 #: inhouse/alerts/forms.py:294
 msgid "Remove one, or upgrade for more."
-msgstr ""
+msgstr "移除一个，或升级以获得更多。"
 
 #: inhouse/alerts/models.py:37
 msgid "Asset price"
-msgstr ""
+msgstr "资产价格"
 
 #: inhouse/alerts/models.py:38
 msgid "Asset price, percentage move"
-msgstr ""
+msgstr "资产价格，百分比变动"
 
 #: inhouse/alerts/models.py:41
 msgid "Asset's pooled liquidity, percentage move"
-msgstr ""
+msgstr "资产池中流动性，百分比变动"
 
 #: inhouse/alerts/models.py:43
 msgid "How much of an asset I hold"
-msgstr ""
+msgstr "我持有某资产的数量"
 
 #: inhouse/alerts/models.py:44
 msgid "What my holding of an asset is worth"
-msgstr ""
+msgstr "我持有的某资产价值"
 
 #: inhouse/alerts/models.py:45
 msgid "Portfolio total"
-msgstr ""
+msgstr "投资组合总计"
 
 #: inhouse/alerts/models.py:46
 msgid "Portfolio total, percentage move"
-msgstr ""
+msgstr "投资组合总计，百分比变动"
 
 #: inhouse/alerts/models.py:47
 msgid "Value sent out of the portfolio in one block"
-msgstr ""
+msgstr "单个区块内转出投资组合的价值"
 
 #: inhouse/alerts/models.py:48
 msgid "NFT collection floor"
-msgstr ""
+msgstr "NFT 合集地板价"
 
 #: inhouse/alerts/models.py:54
 msgid "Rises above"
-msgstr ""
+msgstr "升至高于"
 
 #: inhouse/alerts/models.py:55
 msgid "Falls below"
-msgstr ""
+msgstr "跌至低于"
 
 #: inhouse/alerts/templates/alerts/_panel.html:74
 msgid "Watch"
-msgstr ""
+msgstr "关注"
 
 #: inhouse/alerts/templates/alerts/_panel.html:93
 msgid ""
 "Portfolio alerts &mdash; your total, a holding, what a holding is worth "
 "&mdash; come with Asastatser."
 msgstr ""
+"投资组合提醒 &mdash; 你的总计、某项持仓、某项持仓的价值 &mdash; 随 "
+"Asastatser 提供。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:94
 #, python-format
@@ -156,92 +160,94 @@ msgid ""
 "&mdash; come with <a href=\"%(subscriptions_url)s\" "
 "class=\"link\">Asastatser</a>."
 msgstr ""
+"投资组合提醒 &mdash; 你的总计、某项持仓、某项持仓的价值 &mdash; 随 <a "
+"href=\"%(subscriptions_url)s\" class=\"link\">Asastatser</a> 提供。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:119
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Asset"
-msgstr ""
+msgstr "资产"
 
 #: inhouse/alerts/templates/alerts/_panel.html:136
 msgid "Choose asset"
-msgstr ""
+msgstr "选择资产"
 
 #: inhouse/alerts/templates/alerts/_panel.html:151
 msgid "Select an asset"
-msgstr ""
+msgstr "选择一个资产"
 
 #: inhouse/alerts/templates/alerts/_panel.html:153
 msgid "Back to the rule"
-msgstr ""
+msgstr "返回规则"
 
 #: inhouse/alerts/templates/alerts/_panel.html:157
 #: inhouse/swapcore/templates/swap/_panel.html:179
 msgid "Search name, unit or asset ID"
-msgstr ""
+msgstr "搜索名称、单位或资产 ID"
 
 #: inhouse/alerts/templates/alerts/_panel.html:169
 msgid "Collection"
-msgstr ""
+msgstr "合集"
 
 #: inhouse/alerts/templates/alerts/_panel.html:171
 msgid "Choose a collection"
-msgstr ""
+msgstr "选择一个合集"
 
 #: inhouse/alerts/templates/alerts/_panel.html:176
 msgid "The collections on this page."
-msgstr ""
+msgstr "此页面上的合集。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:180
 msgid "When it"
-msgstr ""
+msgstr "当它"
 
 #: inhouse/alerts/templates/alerts/_panel.html:201
 msgid "Threshold"
-msgstr ""
+msgstr "阈值"
 
 #: inhouse/alerts/templates/alerts/_panel.html:206
 msgid "Threshold unit"
-msgstr ""
+msgstr "阈值单位"
 
 #: inhouse/alerts/templates/alerts/_panel.html:232
 msgid "Over"
-msgstr ""
+msgstr "在"
 
 #: inhouse/alerts/templates/alerts/_panel.html:246
 msgid "A new alert starts reporting once it has this much history."
-msgstr ""
+msgstr "新提醒在积累到这么多历史后开始报告。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:252
 msgid "Save changes"
-msgstr ""
+msgstr "保存更改"
 
 #: inhouse/alerts/templates/alerts/_panel.html:252
 msgid "Add alert"
-msgstr ""
+msgstr "添加提醒"
 
 #: inhouse/alerts/templates/alerts/_panel.html:260
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 #: inhouse/alerts/templates/alerts/_panel.html:265
 #, python-format
 msgid "That is all %(rules_allowed)s of your alerts."
-msgstr ""
+msgstr "你的 %(rules_allowed)s 个提醒已全部用完。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:267
 msgid "Upgrade for more"
-msgstr ""
+msgstr "升级以获得更多"
 
 #: inhouse/alerts/templates/alerts/_panel.html:280
 #, python-format
 msgid "%(rules_left)s of %(rules_allowed)s left"
-msgstr ""
+msgstr "剩余 %(rules_left)s / %(rules_allowed)s"
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:293
 msgid "the limit of your current plan."
-msgstr ""
+msgstr "你当前套餐的上限。"
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:297
@@ -250,33 +256,34 @@ msgid ""
 "<a href=\"%(subscriptions_url)s\" class=\"link\">a larger plan</a> keeps "
 "more."
 msgstr ""
+"<a href=\"%(subscriptions_url)s\" class=\"link\">更高的套餐</a>可保留更多。"
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:300
 msgid "the most any plan keeps."
-msgstr ""
+msgstr "所有套餐的最高上限。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:311
 #, python-format
 msgid "%(kept)s of %(counter)s portfolio page."
 msgid_plural "%(kept)s of %(counter)s portfolio pages."
-msgstr[0] ""
+msgstr[0] "%(kept)s / %(counter)s 个投资组合页面。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:326
 msgid "Change this alert"
-msgstr ""
+msgstr "更改此提醒"
 
 #: inhouse/alerts/templates/alerts/_panel.html:326
 msgid "Edit"
-msgstr ""
+msgstr "编辑"
 
 #: inhouse/alerts/templates/alerts/_panel.html:331
 msgid "Remove this alert"
-msgstr ""
+msgstr "删除此提醒"
 
 #: inhouse/alerts/templates/alerts/_panel.html:334
 msgid "No alerts yet."
-msgstr ""
+msgstr "还没有提醒。"
 
 #: inhouse/alerts/templates/alerts/_toolbar.html:11
 #: inhouse/alerts/templates/alerts/_toolbar.html:20
@@ -284,30 +291,30 @@ msgstr ""
 #: inhouse/alerts/templates/alerts/modal.html:19
 #: inhouse/pnl/templates/pnl/_table.html:142
 msgid "Alerts"
-msgstr ""
+msgstr "提醒"
 
 #: inhouse/alerts/templates/alerts/_toolbar.html:19
 #: inhouse/alerts/templates/alerts/_toolbar.html:25
 msgid "Alerts are available from the Asastatser tier"
-msgstr ""
+msgstr "从 Asastatser 等级起可使用提醒"
 
 #: inhouse/alerts/templates/alerts/modal.html:22
 msgid "Close"
-msgstr ""
+msgstr "关闭"
 
 #: inhouse/alerts/templates/alerts/modal.html:29
 msgid ""
 "Alerts are available from the <span class=\"text-primary\">Asastatser</span> "
 "tier."
-msgstr ""
+msgstr "从 <span class=\"text-primary\">Asastatser</span> 等级起可使用提醒。"
 
 #: inhouse/alerts/templates/alerts/modal.html:30
 msgid "See the plans"
-msgstr ""
+msgstr "查看套餐"
 
 #: inhouse/alerts/templates/alerts/modal.html:50
 msgid "On iPhone and iPad, alerts only arrive from the Home Screen."
-msgstr ""
+msgstr "在 iPhone 和 iPad 上，只有从主屏幕打开才能收到提醒。"
 
 #: inhouse/alerts/templates/alerts/modal.html:51
 #, python-format
@@ -315,20 +322,23 @@ msgid ""
 "Tap Share, then <em>Add to Home Screen</em>, and open %(WEBSITE_NAME)s from "
 "there. Rules you save now will be waiting."
 msgstr ""
+"点按“分享”，然后选择<em>添加到主屏幕</em>，再从那里打开 %(WEBSITE_NAME)s。你"
+"现在保存的规则会在那里等你。"
 
 #: inhouse/alerts/templates/alerts/modal.html:55
 msgid "This iOS is too old for web alerts."
-msgstr ""
+msgstr "此 iOS 版本太旧，无法接收网页提醒。"
 
 #: inhouse/alerts/templates/alerts/modal.html:56
 msgid ""
 "They need iOS 16.4 or later. Rules you save now will be kept, and will start "
 "arriving once the device is updated."
 msgstr ""
+"需要 iOS 16.4 或更高版本。你现在保存的规则会保留，设备更新后就会开始收到。"
 
 #: inhouse/alerts/templates/alerts/modal.html:60
 msgid "This browser cannot receive web alerts."
-msgstr ""
+msgstr "此浏览器无法接收网页提醒。"
 
 #: inhouse/alerts/templates/alerts/modal.html:61
 #, python-format
@@ -336,10 +346,12 @@ msgid ""
 "Rules you save now are kept on your account, so they will be here when you "
 "open %(WEBSITE_NAME)s in a browser that can."
 msgstr ""
+"你现在保存的规则会保存在账户中，当你在支持的浏览器中打开 %(WEBSITE_NAME)s 时"
+"它们就在那里。"
 
 #: inhouse/alerts/templates/alerts/modal.html:103
 msgid "No device is set to receive these."
-msgstr ""
+msgstr "没有设备设置为接收这些提醒。"
 
 #: inhouse/alerts/templates/alerts/modal.html:104
 #, python-format
@@ -350,10 +362,12 @@ msgid_plural ""
 "%(counter)s alerts saved, and nothing to send them to. They are held until a "
 "device is on, so nothing is lost - but nothing arrives either."
 msgstr[0] ""
+"已保存 %(counter)s 个提醒，但没有可发送的对象。在有设备开启之前它们会被保留，"
+"不会丢失 — 但也不会送达。"
 
 #: inhouse/alerts/templates/alerts/modal.html:109
 msgid "No browser is set to receive these."
-msgstr ""
+msgstr "没有浏览器设置为接收这些提醒。"
 
 #: inhouse/alerts/templates/alerts/modal.html:110
 #, python-format
@@ -364,50 +378,52 @@ msgid_plural ""
 "%(counter)s alerts saved, and nothing to send them to. They are held until a "
 "browser is on, so nothing is lost - but nothing arrives either."
 msgstr[0] ""
+"已保存 %(counter)s 个提醒，但没有可发送的对象。在有浏览器开启之前它们会被保"
+"留，不会丢失 — 但也不会送达。"
 
 #: inhouse/alerts/templates/alerts/modal.html:119
 msgid "Notify this device"
-msgstr ""
+msgstr "通知此设备"
 
 #: inhouse/alerts/templates/alerts/modal.html:119
 msgid "Notify this browser"
-msgstr ""
+msgstr "通知此浏览器"
 
 #: inhouse/alerts/templates/alerts/modal.html:123
 #, python-format
 msgid "%(counter)s browser"
 msgid_plural "%(counter)s browsers"
-msgstr[0] ""
+msgstr[0] "%(counter)s 个浏览器"
 
 #: inhouse/alerts/templates/alerts/modal.html:124
 #, python-format
 msgid "%(counter)s phone"
 msgid_plural "%(counter)s phones"
-msgstr[0] ""
+msgstr[0] "%(counter)s 部手机"
 
 #: inhouse/alerts/templates/alerts/modal.html:125
 #, python-format
 msgid "Alerts go to %(browsers)s and %(phones)s on your account."
-msgstr ""
+msgstr "提醒会发送到你账户中的 %(browsers)s 和 %(phones)s。"
 
 #: inhouse/alerts/templates/alerts/modal.html:125
 #, python-format
 msgid "Alerts go to %(devices)s on your account."
-msgstr ""
+msgstr "提醒会发送到你账户中的 %(devices)s。"
 
 #: inhouse/alerts/templates/alerts/modal.html:130
 msgid "This deployment cannot send notifications."
-msgstr ""
+msgstr "此部署无法发送通知。"
 
 #: inhouse/alerts/templates/alerts/modal.html:131
 msgid "Rules are saved and will be delivered once it is configured."
-msgstr ""
+msgstr "规则已保存，配置完成后将会送达。"
 
 #: inhouse/alerts/templates/alerts/modal.html:151
 msgid ""
 "Alerts are not switched on for this site yet: rules are saved, but nothing "
 "is sent."
-msgstr ""
+msgstr "本站尚未开启提醒：规则已保存，但不会发送任何内容。"
 
 #: inhouse/asastats/templates/asastats/index.html:2
 #: inhouse/folks/templates/folks/index.html:2
@@ -415,7 +431,7 @@ msgstr ""
 #: inhouse/hogswap/templates/hogswap/index.html:2
 #, python-format
 msgid "Swap (%(router)s)"
-msgstr ""
+msgstr "兑换（%(router)s）"
 
 #: inhouse/asastats/templates/asastats/index.html:18
 #: inhouse/folks/templates/folks/index.html:15
@@ -424,62 +440,63 @@ msgstr ""
 #: inhouse/swapcore/templates/swap/_swap_modal.html:16
 msgctxt "title"
 msgid "Swap"
-msgstr ""
+msgstr "兑换"
 
 #: inhouse/asastats/templates/asastats/index.html:37
 #: inhouse/folks/templates/folks/index.html:34
 #: inhouse/haystack/templates/haystack/index.html:33
 #: inhouse/hogswap/templates/hogswap/index.html:33
 msgid "Connect the wallet that owns an address on this page to swap from it."
-msgstr ""
+msgstr "连接拥有此页面上某个地址的钱包，即可从该地址兑换。"
 
 #: inhouse/asastats/views.py:162
 msgid "the router is unavailable"
-msgstr ""
+msgstr "路由不可用"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:19
 #: inhouse/dustsweep/templates/dustsweep/index.html:2
 #: inhouse/dustsweep/templates/dustsweep/index.html:17
 msgid "Dust Sweep"
-msgstr ""
+msgstr "Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:25
 msgid "What counts as dust"
-msgstr ""
+msgstr "多少算粉尘"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:35
 msgid "Close dust sweep"
-msgstr ""
+msgstr "关闭 Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:42
 msgid "Sweep holdings worth up to"
-msgstr ""
+msgstr "清扫价值不超过以下金额的持仓"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:51
 msgid "Custom dust threshold in ALGO"
-msgstr ""
+msgstr "自定义粉尘阈值（ALGO）"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:59
 msgid "Which holdings to show"
-msgstr ""
+msgstr "显示哪些持仓"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:61
 msgid "To sweep"
-msgstr ""
+msgstr "待清扫"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:63
 msgid "Everything"
-msgstr ""
+msgstr "全部"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:72
 msgid "Reading your holdings…"
-msgstr ""
+msgstr "正在读取你的持仓…"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:79
 msgid ""
 "Closing a holding returns the 0.1 ALGO it locks; leaving an app returns what "
 "its opt-in locks."
 msgstr ""
+"关闭一项持仓会退回其锁定的 0.1 ALGO；退出一个应用会退回其 opt-in 锁定的金额。"
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:21
 msgid ""
@@ -487,58 +504,60 @@ msgid ""
 "what a sweep recovers is that minimum balance rather than the tokens "
 "themselves."
 msgstr ""
+"关闭一项空的资产持仓会退回其锁定的 0.1&nbsp;ALGO。清扫取回的大部分是这笔最低"
+"余额，而不是代币本身。"
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:36
 msgid "Sweep this address"
-msgstr ""
+msgstr "清扫此地址"
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:46
 msgid "Connect the wallet that owns an address on this page to sweep it."
-msgstr ""
+msgstr "连接拥有此页面上某个地址的钱包，即可清扫该地址。"
 
 #: inhouse/dustsweep/views.py:148
 msgid "the sweep is unavailable"
-msgstr ""
+msgstr "清扫不可用"
 
 #: inhouse/historic/structs.py:181
 msgid "Fetch"
-msgstr ""
+msgstr "获取"
 
 #: inhouse/historic/structs.py:181
 msgid "Analysis"
-msgstr ""
+msgstr "分析"
 
 #: inhouse/historic/structs.py:181
 #: inhouse/historic/templates/historic/index.html:67
 #: inhouse/pnl/templates/pnl/_process.html:20
 msgid "Process"
-msgstr ""
+msgstr "处理"
 
 #: inhouse/historic/templates/historic/address_locked.html:7
 msgid "Address is currently locked for processing!"
-msgstr ""
+msgstr "该地址目前已被锁定处理中！"
 
 #: inhouse/historic/templates/historic/assets.html:25
 #: inhouse/historic/templates/historic/assets.html:107
 #, python-format
 msgid "Show in %(explorer)s"
-msgstr ""
+msgstr "在 %(explorer)s 中查看"
 
 #: inhouse/historic/templates/historic/assets.html:27
 msgid "Unit name"
-msgstr ""
+msgstr "单位名称"
 
 #: inhouse/historic/templates/historic/assets.html:30
 msgid "Total supply"
-msgstr ""
+msgstr "总供应量"
 
 #: inhouse/historic/templates/historic/assets.html:33
 msgid "Decimals"
-msgstr ""
+msgstr "小数位"
 
 #: inhouse/historic/templates/historic/assets.html:38
 msgid "Official URL"
-msgstr ""
+msgstr "官方网址"
 
 #: inhouse/historic/templates/historic/assets.html:61
 #: inhouse/historic/templates/historic/assets.html:65
@@ -547,161 +566,167 @@ msgstr ""
 #: inhouse/historic/templates/historic/assets.html:142
 #, python-format
 msgid "Go to %(name)s page"
-msgstr ""
+msgstr "前往 %(name)s 页面"
 
 #: inhouse/historic/templates/historic/assets.html:108
 #, python-format
 msgid "Title: %(title)s"
-msgstr ""
+msgstr "标题：%(title)s"
 
 #: inhouse/historic/templates/historic/assets.html:109
 #, python-format
 msgid "Rarity: %(rarity)s"
-msgstr ""
+msgstr "稀有度：%(rarity)s"
 
 #: inhouse/historic/templates/historic/assets.html:126
 msgid "Visit additional NFT's URL"
-msgstr ""
+msgstr "访问 NFT 的附加网址"
 
 #: inhouse/historic/templates/historic/assets.html:141
 msgid "Estimated value"
-msgstr ""
+msgstr "估值"
 
 #: inhouse/historic/templates/historic/assets.html:142
 msgid "Listed at"
-msgstr ""
+msgstr "挂单价"
 
 #: inhouse/historic/templates/historic/assets.html:148
 msgid "View original NFT through an IPFS gateway"
-msgstr ""
+msgstr "通过 IPFS 网关查看 NFT 原件"
 
 #: inhouse/historic/templates/historic/assets.html:250
 msgid "Total value:"
-msgstr ""
+msgstr "总价值："
 
 #: inhouse/historic/templates/historic/assets.html:260
 msgid "Balance"
-msgstr ""
+msgstr "余额"
 
 #: inhouse/historic/templates/historic/assets.html:264
 msgid "Staked"
-msgstr ""
+msgstr "已质押"
 
 #: inhouse/historic/templates/historic/assets.html:268
 msgid "Liquidity"
-msgstr ""
+msgstr "流动性"
 
 #: inhouse/historic/templates/historic/assets.html:272
 msgid "DeFi"
-msgstr ""
+msgstr "DeFi"
 
 #: inhouse/historic/templates/historic/assets.html:276
 msgid "NFT"
-msgstr ""
+msgstr "NFT"
 
 #: inhouse/historic/templates/historic/assets.html:307
 msgid "Click totals to show charts"
-msgstr ""
+msgstr "点击总计以显示图表"
 
 #: inhouse/historic/templates/historic/assets.html:312
 msgid "Filter"
-msgstr ""
+msgstr "筛选"
 
 #: inhouse/historic/templates/historic/index.html:2
 #: inhouse/historic/templates/historic/index.html:12
 msgid "Historic data"
-msgstr ""
+msgstr "历史数据"
 
 #: inhouse/historic/templates/historic/index.html:19
 msgid "Click to show/hide bundle's addresses"
-msgstr ""
+msgstr "点击显示/隐藏地址组的地址"
 
 #: inhouse/historic/templates/historic/index.html:24
 #, python-format
 msgid "Historic data for address %(addr)s"
-msgstr ""
+msgstr "地址 %(addr)s 的历史数据"
 
 #: inhouse/historic/templates/historic/index.html:34
 msgid "Bars"
-msgstr ""
+msgstr "柱状图"
 
 #: inhouse/historic/templates/historic/index.html:35
 msgid "Candles"
-msgstr ""
+msgstr "K 线"
 
 #: inhouse/historic/templates/historic/index.html:36
 #: inhouse/pnl/templates/pnl/_table.html:4
 msgid "Update"
-msgstr ""
+msgstr "更新"
 
 #: inhouse/historic/templates/historic/index.html:37
 #: inhouse/pnl/templates/pnl/index.html:12
 msgid "Settings"
-msgstr ""
+msgstr "设置"
 
 #: inhouse/historic/templates/historic/index.html:42
 #: inhouse/historic/templates/historic/index.html:51
 msgid "Reset chart"
-msgstr ""
+msgstr "重置图表"
 
 #: inhouse/historic/templates/historic/index.html:46
 #: inhouse/historic/templates/historic/index.html:55
 msgid ""
 "Zoom: pinch, or Ctrl + scroll. Move: drag with one finger, or Ctrl + drag."
-msgstr ""
+msgstr "缩放：双指捏合，或 Ctrl + 滚轮。移动：单指拖动，或 Ctrl + 拖动。"
 
 #: inhouse/historic/templates/historic/index.html:82
 msgid "Candlestick chart"
-msgstr ""
+msgstr "K 线图"
 
 #: inhouse/historic/templates/historic/index.html:83
 msgid ""
 "Click a candle with the left mouse button (tap on mobile) to retrieve data "
 "for timestamp related to <strong>low</strong> value."
 msgstr ""
+"用鼠标左键点击 K 线（移动设备上轻点），获取与<strong>最低</strong>值对应时刻"
+"的数据。"
 
 #: inhouse/historic/templates/historic/index.html:84
 msgid ""
 "Click a candle with the middle mouse button (long-press on mobile) to "
 "retrieve data for timestamp related to <strong>high</strong> value."
 msgstr ""
+"用鼠标中键点击 K 线（移动设备上长按），获取与<strong>最高</strong>值对应时刻"
+"的数据。"
 
 #: inhouse/historic/templates/historic/index.html:85
 msgid ""
 "Hold CTRL while clicking to retrieve data for timestamp related to "
 "<strong>open</strong>, respectively <strong>close</strong> value."
 msgstr ""
+"点击时按住 CTRL，分别获取与<strong>开盘</strong>值、<strong>收盘</strong>值对"
+"应时刻的数据。"
 
 #: inhouse/historic/templates/historic/index.html:89
 msgid "This is a BETA software"
-msgstr ""
+msgstr "这是测试版软件"
 
 #: inhouse/historic/templates/historic/index.html:90
 msgid "Changes and bug fixes are deployed on a daily basis."
-msgstr ""
+msgstr "更改和错误修复每天都会部署。"
 
 #: inhouse/historic/templates/historic/index.html:92
 msgid ""
 "After you get confirmation that bugs which have affected your data have been "
 "fixed, click below to start from scratch."
-msgstr ""
+msgstr "在确认影响你数据的错误已修复后，点击下方从头开始。"
 
 #: inhouse/historic/templates/historic/index.html:97
 msgid "Reset"
-msgstr ""
+msgstr "重置"
 
 #: inhouse/historic/templates/historic/index.html:110
 msgid "Show total value without NFTs"
-msgstr ""
+msgstr "显示不含 NFT 的总价值"
 
 #: inhouse/historic/templates/historic/index.html:112
 msgid "Total without NFTs"
-msgstr ""
+msgstr "不含 NFT 的总计"
 
 #: inhouse/historic/templates/historic/processing.html:18
 #, python-format
 msgid "%(address)s total"
-msgstr ""
+msgstr "%(address)s 总计"
 
 #: inhouse/historic/views.py:21
 #, python-format
@@ -709,41 +734,43 @@ msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
 "tier</a> allows you to evaluate historic data for up to %s address(es)."
 msgstr ""
+"你的<a href='/subscriptions/' target='_blank' rel='noopener'>订阅等级</a>允许"
+"你为最多 %s 个地址评估历史数据。"
 
 #: inhouse/historic/views.py:26
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
 "address(es)."
-msgstr ""
+msgstr "你的订阅等级允许你为最多 %s 个地址评估历史数据。"
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
-msgstr ""
+msgstr "无法加载此分组。关闭后重新打开即可重试。"
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group holds no NFTs on this page."
-msgstr ""
+msgstr "此分组在此页面上没有 NFT。"
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:11
 msgid "Some of this group's collections could not be loaded."
-msgstr ""
+msgstr "此分组的部分合集无法加载。"
 
 #: inhouse/pnl/display.py:32
 msgid "Deposit"
-msgstr ""
+msgstr "存入"
 
 #: inhouse/pnl/display.py:33
 msgid "Withdrawal"
-msgstr ""
+msgstr "提出"
 
 #: inhouse/pnl/display.py:34
 msgid "Swap"
-msgstr ""
+msgstr "兑换"
 
 #: inhouse/pnl/display.py:35
 msgid "Swap (no price)"
-msgstr ""
+msgstr "兑换（无价格）"
 
 #: inhouse/pnl/display.py:36 inhouse/pnl/templates/pnl/_row.html:9
 #: inhouse/pnl/templates/pnl/_table.html:27
@@ -751,130 +778,130 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:79
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Income"
-msgstr ""
+msgstr "收入"
 
 #: inhouse/pnl/display.py:37 inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Cost"
-msgstr ""
+msgstr "费用"
 
 #: inhouse/pnl/display.py:38
 msgid "Fee"
-msgstr ""
+msgstr "手续费"
 
 #: inhouse/pnl/display.py:39
 msgid "Liquidity added"
-msgstr ""
+msgstr "添加流动性"
 
 #: inhouse/pnl/display.py:40
 msgid "Liquidity removed"
-msgstr ""
+msgstr "移除流动性"
 
 #: inhouse/pnl/display.py:41
 msgid "Deposited in dApp"
-msgstr ""
+msgstr "存入 dApp"
 
 #: inhouse/pnl/display.py:42
 msgid "Withdrawn from dApp"
-msgstr ""
+msgstr "从 dApp 取出"
 
 #: inhouse/pnl/display.py:43
 msgid "To your other wallet"
-msgstr ""
+msgstr "转到你的其他钱包"
 
 #: inhouse/pnl/display.py:44
 msgid "From your other wallet"
-msgstr ""
+msgstr "来自你的其他钱包"
 
 #: inhouse/pnl/display.py:48
 msgid "Break-even"
-msgstr ""
+msgstr "盈亏平衡"
 
 #: inhouse/pnl/display.py:243 inhouse/pnl/display.py:291
 #, python-format
 msgid "LP token %(asset)s"
-msgstr ""
+msgstr "%(asset)s LP 代币"
 
 #: inhouse/pnl/display.py:351
 msgid "Holdings without a current price"
-msgstr ""
+msgstr "没有当前价格的持仓"
 
 #: inhouse/pnl/display.py:352
 msgid "Left out of value and unrealized; the amount is their cost."
-msgstr ""
+msgstr "不计入价值和未实现盈亏；金额为其成本。"
 
 #: inhouse/pnl/display.py:356
 msgid "LP token without a pool price"
-msgstr ""
+msgstr "没有池价格的 LP 代币"
 
 #: inhouse/pnl/display.py:358
 msgid "No current price"
-msgstr ""
+msgstr "没有当前价格"
 
 #: inhouse/pnl/display.py:365
 msgid "Sold beyond the known history"
-msgstr ""
+msgstr "卖出超出已知历史"
 
 #: inhouse/pnl/display.py:367
 msgid ""
 "Their cost is unknown, so these sales are left out of realized; the amount "
 "is what they fetched."
-msgstr ""
+msgstr "其成本未知，因此这些卖出不计入已实现盈亏；金额为其所得。"
 
 #: inhouse/pnl/display.py:373
 #, python-format
 msgid "%(quantity)s units"
-msgstr ""
+msgstr "%(quantity)s 个单位"
 
 #: inhouse/pnl/display.py:381
 msgid "Events without a price"
-msgstr ""
+msgstr "没有价格的事件"
 
 #: inhouse/pnl/display.py:382
 msgid "Each counts as zero; open the asset to see which."
-msgstr ""
+msgstr "每个都计为零；打开代币即可查看是哪些。"
 
 #: inhouse/pnl/display.py:386
 #, python-format
 msgid "%(count)s event"
 msgid_plural "%(count)s events"
-msgstr[0] ""
+msgstr[0] "%(count)s 个事件"
 
 #: inhouse/pnl/models.py:65
 msgid "Comma (,)"
-msgstr ""
+msgstr "逗号（,）"
 
 #: inhouse/pnl/models.py:66
 msgid "Semicolon (;)"
-msgstr ""
+msgstr "分号（;）"
 
 #: inhouse/pnl/models.py:67
 msgid "Tab"
-msgstr ""
+msgstr "制表符"
 
 #: inhouse/pnl/models.py:70
 msgid "Average cost"
-msgstr ""
+msgstr "平均成本"
 
 #: inhouse/pnl/models.py:71
 msgid "FIFO (first in, first out)"
-msgstr ""
+msgstr "FIFO（先进先出）"
 
 #: inhouse/pnl/models.py:72
 msgid "LIFO (last in, first out)"
-msgstr ""
+msgstr "LIFO（后进先出）"
 
 #: inhouse/pnl/models.py:73
 msgid "HIFO (highest cost out first)"
-msgstr ""
+msgstr "HIFO（成本最高者先出）"
 
 #: inhouse/pnl/models.py:75
 msgid "US Letter"
-msgstr ""
+msgstr "US Letter"
 
 #: inhouse/pnl/models.py:173
 msgid "Deposit cost"
-msgstr ""
+msgstr "存入成本"
 
 #: inhouse/pnl/models.py:173 inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:14
@@ -883,34 +910,34 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:128
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Value"
-msgstr ""
+msgstr "价值"
 
 #: inhouse/pnl/models.py:173
 msgid "Wallet"
-msgstr ""
+msgstr "钱包"
 
 #: inhouse/pnl/templates/pnl/_alert.html:2
 #, python-format
 msgid "Alert set: %(direction)s %(threshold)s %(unit)s."
-msgstr ""
+msgstr "已创建提醒：%(direction)s %(threshold)s %(unit)s。"
 
 #: inhouse/pnl/templates/pnl/_alert.html:2
 msgid "Manage alerts"
-msgstr ""
+msgstr "管理提醒"
 
 #: inhouse/pnl/templates/pnl/_asset.html:3
 msgid "Back to the table"
-msgstr ""
+msgstr "返回表格"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:11
 msgid "Date"
-msgstr ""
+msgstr "日期"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:12
 msgid "Event"
-msgstr ""
+msgstr "事件"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:13
@@ -919,7 +946,7 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:76
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Quantity"
-msgstr ""
+msgstr "数量"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:16
@@ -929,117 +956,118 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:78
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Realized"
-msgstr ""
+msgstr "已实现"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:17
 msgid "Transaction"
-msgstr ""
+msgstr "交易"
 
 #: inhouse/pnl/templates/pnl/_asset.html:12
 msgid "no price"
-msgstr ""
+msgstr "无价格"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 #, python-format
 msgid "Set by you on %(date)s"
-msgstr ""
+msgstr "由你于 %(date)s 设定"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 #, python-format
 msgid "you paid %(amount)s %(currency)s"
-msgstr ""
+msgstr "你支付了 %(amount)s %(currency)s"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid ""
 "What you paid for this deposit in total, instead of its market value on "
 "arrival"
-msgstr ""
+msgstr "你为这笔存入总共支付的金额，取代其到达时的市场价值"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Set cost"
-msgstr ""
+msgstr "设定成本"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Change cost"
-msgstr ""
+msgstr "更改成本"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Paid in total"
-msgstr ""
+msgstr "总共支付"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Remove your cost"
-msgstr ""
+msgstr "移除你的成本"
 
 #: inhouse/pnl/templates/pnl/_asset.html:20
 msgid "No events."
-msgstr ""
+msgstr "没有事件。"
 
 #: inhouse/pnl/templates/pnl/_chart.html:4
 msgid "Profit and loss over time"
-msgstr ""
+msgstr "盈亏随时间变化"
 
 #: inhouse/pnl/templates/pnl/_chart.html:7
 #, python-format
 msgid "Cumulative profit and loss from %(start)s to %(end)s, now %(last)s"
-msgstr ""
+msgstr "从 %(start)s 到 %(end)s 的累计盈亏，现为 %(last)s"
 
 #: inhouse/pnl/templates/pnl/_chart.html:13
 #, python-format
 msgid "high %(high)s, low %(low)s"
-msgstr ""
+msgstr "最高 %(high)s，最低 %(low)s"
 
 #: inhouse/pnl/templates/pnl/_chart.html:14
 #, python-format
 msgid "Largest fall: %(amount)s, from %(start)s to %(end)s."
-msgstr ""
+msgstr "最大回撤：%(amount)s，从 %(start)s 到 %(end)s。"
 
 #: inhouse/pnl/templates/pnl/_chart.html:15
 msgid ""
 "Holdings without a price at a point count for nothing there, so the line can "
 "dip where prices are missing."
-msgstr ""
+msgstr "某一时刻没有价格的持仓在该点计为零，因此在缺少价格的地方曲线可能下降。"
 
 #: inhouse/pnl/templates/pnl/_chart_wait.html:2
 msgid "The profit and loss chart could not be loaded just now."
-msgstr ""
+msgstr "暂时无法加载盈亏图表。"
 
 #: inhouse/pnl/templates/pnl/_chart_wait.html:4
 msgid "Drawing profit and loss over time…"
-msgstr ""
+msgstr "正在绘制盈亏随时间的变化…"
 
 #: inhouse/pnl/templates/pnl/_evaluating.html:2
 msgid ""
 "Working out profit and loss for every asset. This runs in the background and "
 "can take a minute or two for large bundles."
-msgstr ""
+msgstr "正在计算每个代币的盈亏。此过程在后台运行，大型地址组可能需要一两分钟。"
 
 #: inhouse/pnl/templates/pnl/_override_form.html:3
 #: inhouse/pnl/templates/pnl/index.html:16
 msgid "Currency"
-msgstr ""
+msgstr "货币"
 
 #: inhouse/pnl/templates/pnl/_override_form.html:3
 #: inhouse/pnl/templates/pnl/_settings_form.html:41
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: inhouse/pnl/templates/pnl/_pricing.html:2
 msgid ""
 "Pricing every transaction at the time it happened. This runs in the "
 "background and can take a few minutes the first time."
 msgstr ""
+"正在按每笔交易发生时的价格为其定价。此过程在后台运行，第一次可能需要几分钟。"
 
 #: inhouse/pnl/templates/pnl/_pricing.html:4
 #, python-format
 msgid "All %(total)s assets priced, finishing"
-msgstr ""
+msgstr "全部 %(total)s 个代币已定价；正在完成"
 
 #: inhouse/pnl/templates/pnl/_pricing.html:4
 #, python-format
 msgid "%(done)s of %(total)s assets priced"
-msgstr ""
+msgstr "已为 %(done)s / %(total)s 个代币定价"
 
 #: inhouse/pnl/templates/pnl/_process.html:5
 #, python-format
@@ -1050,145 +1078,153 @@ msgid_plural ""
 "Your tier allows profit and loss for %(counter)s addresses across all "
 "bundles, and %(used)s are in use. Remove a bundle to make room:"
 msgstr[0] ""
+"你的等级允许在所有地址组中为 %(counter)s 个地址计算盈亏，已使用 %(used)s 个。"
+"删除一个地址组以腾出空间："
 
 #: inhouse/pnl/templates/pnl/_process.html:13
 #: inhouse/pnl/templates/pnl/_wallets.html:9
 msgid "Remove"
-msgstr ""
+msgstr "移除"
 
 #: inhouse/pnl/templates/pnl/_process.html:18
 msgid ""
 "Profit and loss needs every transaction of these addresses processed once."
-msgstr ""
+msgstr "盈亏需要对这些地址的每笔交易处理一次。"
 
 #: inhouse/pnl/templates/pnl/_process.html:18
 msgid "Profit and loss needs every transaction of this address processed once."
-msgstr ""
+msgstr "盈亏需要对此地址的每笔交易处理一次。"
 
 #: inhouse/pnl/templates/pnl/_progress.html:3
 msgid ""
 "Processing every transaction. The first run for an address can take from "
 "minutes to hours; you can leave this page and come back."
 msgstr ""
+"正在处理每笔交易。地址第一次处理可能需要几分钟到几小时；你可以离开此页面稍后"
+"再回来。"
 
 #: inhouse/pnl/templates/pnl/_progress.html:6
 msgid "Bundle"
-msgstr ""
+msgstr "地址组"
 
 #: inhouse/pnl/templates/pnl/_removed.html:1
 #, python-format
 msgid "Removed %(bundle)s."
-msgstr ""
+msgstr "已移除 %(bundle)s。"
 
 #: inhouse/pnl/templates/pnl/_report.html:4
 msgid "Download PDF report"
-msgstr ""
+msgstr "下载 PDF 报告"
 
 #: inhouse/pnl/templates/pnl/_report.html:5
 msgid "Ready, with every asset in full."
-msgstr ""
+msgstr "已就绪，包含每个代币的完整内容。"
 
 #: inhouse/pnl/templates/pnl/_report.html:5
 msgid "Ready."
-msgstr ""
+msgstr "已就绪。"
 
 #: inhouse/pnl/templates/pnl/_report.html:8
 msgid "Checking the PDF report…"
-msgstr ""
+msgstr "正在检查 PDF 报告…"
 
 #: inhouse/pnl/templates/pnl/_report.html:10
 msgid ""
 "Preparing the PDF report with every asset in full. A large bundle can take a "
 "few minutes; you can leave this page and prepare it again later."
 msgstr ""
+"正在准备包含每个代币完整内容的 PDF 报告。大型地址组可能需要几分钟；你可以离开"
+"此页面，稍后再重新准备。"
 
 #: inhouse/pnl/templates/pnl/_report.html:10
 msgid ""
 "Preparing the PDF report. A large bundle can take a few minutes; you can "
 "leave this page and prepare it again later."
 msgstr ""
+"正在准备 PDF 报告。大型地址组可能需要几分钟；你可以离开此页面，稍后再重新准"
+"备。"
 
 #: inhouse/pnl/templates/pnl/_report.html:13
 msgid "Prepare PDF report"
-msgstr ""
+msgstr "准备 PDF 报告"
 
 #: inhouse/pnl/templates/pnl/_report.html:14
 msgid "Every asset in full, also those sold out or without a price"
-msgstr ""
+msgstr "每个代币的完整内容，包括已全部卖出或无价格的代币"
 
 #: inhouse/pnl/templates/pnl/_report.html:16
 msgid "The report could not be prepared just now; try again in a moment."
-msgstr ""
+msgstr "暂时无法准备报告；请稍后重试。"
 
 #: inhouse/pnl/templates/pnl/_report.html:16
 msgid ""
 "The figures are being updated; prepare the report once the new ones show."
-msgstr ""
+msgstr "数据正在刷新；新数据出现后再准备报告。"
 
 #: inhouse/pnl/templates/pnl/_report_badge.html:2
 msgid "PDF ready"
-msgstr ""
+msgstr "PDF 已就绪"
 
 #: inhouse/pnl/templates/pnl/_report_badge.html:2
 msgid "Preparing PDF"
-msgstr ""
+msgstr "正在准备 PDF"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid ""
 "Sold beyond the known history, or an acquisition, income or cost without a "
 "price"
-msgstr ""
+msgstr "卖出超出已知历史，或有无价格的获取、收入或费用"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "incomplete"
-msgstr ""
+msgstr "不完整"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "no market"
-msgstr ""
+msgstr "无市场"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 #, python-format
 msgid "Selling the whole holding would fetch less than 80%% of its spot value"
-msgstr ""
+msgstr "卖出全部持仓所得将低于其现货价值的 80%%"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "illiquid"
-msgstr ""
+msgstr "流动性差"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid ""
 "NFT valued at its ASA Stats appraisal, capped by your lowest active listing"
-msgstr ""
+msgstr "NFT 按 ASA Stats 估值定价，以你最低的有效挂单价为上限"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "appraised"
-msgstr ""
+msgstr "估值"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 #, python-format
 msgid "Valued at the value you set: %(amount)s %(currency)s per unit"
-msgstr ""
+msgstr "按你设定的价值定价：每单位 %(amount)s %(currency)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "set by you"
-msgstr ""
+msgstr "由你设定"
 
 #: inhouse/pnl/templates/pnl/_row.html:4
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Avg cost"
-msgstr ""
+msgstr "平均成本"
 
 #: inhouse/pnl/templates/pnl/_row.html:5
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Price"
-msgstr ""
+msgstr "价格"
 
 #: inhouse/pnl/templates/pnl/_row.html:7
 #: inhouse/pnl/templates/pnl/_table.html:26
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Unrealized"
-msgstr ""
+msgstr "未实现"
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
@@ -1196,22 +1232,24 @@ msgid ""
 "Rewards paid by the farms and staking this asset was in, in %(paid_in)s: "
 "open those assets for the reward events. Already counted as their income."
 msgstr ""
+"该代币所在的农场和质押支付的奖励，以 %(paid_in)s 计：打开这些代币即可查看奖励"
+"事件。它们已计为这些代币的收入。"
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 msgid ""
 "Rewards paid by the farms and staking this asset was in. Already counted as "
 "their income."
-msgstr ""
+msgstr "该代币所在的农场和质押支付的奖励。它们已计为这些代币的收入。"
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
 msgid "farm yield %(income)s, %(unpriced)s without a price"
-msgstr ""
+msgstr "农场收益 %(income)s，%(unpriced)s 无价格"
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
 msgid "farm yield %(income)s"
-msgstr ""
+msgstr "农场收益 %(income)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:10
 #: inhouse/pnl/templates/pnl/_table.html:110
@@ -1219,114 +1257,114 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:115
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Return"
-msgstr ""
+msgstr "回报"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 #: inhouse/pnl/templates/pnl/_table.html:141
 msgid "vs holding"
-msgstr ""
+msgstr "相对持有"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 msgid "Fees earned since adding liquidity, and the rest: price divergence"
-msgstr ""
+msgstr "添加流动性以来赚取的手续费，其余部分为价格偏离"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 #, python-format
 msgid "fees %(fees)s · divergence %(divergence)s"
-msgstr ""
+msgstr "手续费 %(fees)s · 偏离 %(divergence)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:13
 msgid "Price alert from your average cost"
-msgstr ""
+msgstr "基于你的平均成本设置价格提醒"
 
 #: inhouse/pnl/templates/pnl/_row.html:13
 msgid "Alert"
-msgstr ""
+msgstr "提醒"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid ""
 "Your own value for one whole unit, used while the asset has no market price"
-msgstr ""
+msgstr "你为一个完整单位设定的价值，在代币没有市场价格时使用"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Set value"
-msgstr ""
+msgstr "设定价值"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Your value"
-msgstr ""
+msgstr "你的价值"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Per unit"
-msgstr ""
+msgstr "每单位"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Remove your value"
-msgstr ""
+msgstr "移除你的价值"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Show this asset in the table again"
-msgstr ""
+msgstr "在表格中重新显示此代币"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Hide this asset from the table; it still counts in the totals"
-msgstr ""
+msgstr "在表格中隐藏此代币；它仍计入总计"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Show again"
-msgstr ""
+msgstr "取消隐藏"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Hide"
-msgstr ""
+msgstr "隐藏"
 
 #: inhouse/pnl/templates/pnl/_row_hidden.html:4
 #, python-format
 msgid "%(label)s is hidden; it still counts in the totals."
-msgstr ""
+msgstr "%(label)s 已隐藏；它仍计入总计。"
 
 #: inhouse/pnl/templates/pnl/_row_hidden.html:7
 msgid "Undo"
-msgstr ""
+msgstr "撤销"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:5
 #: inhouse/pnl/templates/pnl/_table.html:30
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:77
 msgid "Cost basis"
-msgstr ""
+msgstr "成本基础"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:6
 msgid "Method"
-msgstr ""
+msgstr "方法"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:15
 msgid "NFTs"
-msgstr ""
+msgstr "NFT"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:17
 msgid "Value held NFTs at their ASA Stats appraisal"
-msgstr ""
+msgstr "按 ASA Stats 估值为你持有的 NFT 定价"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:22
 msgid "PDF report"
-msgstr ""
+msgstr "PDF 报告"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:23
 msgid "Page size"
-msgstr ""
+msgstr "纸张大小"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:32
 msgid "CSV export"
-msgstr ""
+msgstr "CSV 导出"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:33
 msgid "Separator"
-msgstr ""
+msgstr "分隔符"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:42
 msgid "Saved."
-msgstr ""
+msgstr "已保存。"
 
 #: inhouse/pnl/templates/pnl/_table.html:3
 #, python-format
@@ -1334,6 +1372,8 @@ msgid ""
 "The figures below are from transactions processed <time "
 "datetime=\"%(processed_iso)s\" data-local-time>%(processed_at)s</time>."
 msgstr ""
+"以下数据来自于 <time datetime=\"%(processed_iso)s\" data-local-"
+"time>%(processed_at)s</time> 处理的交易。"
 
 #: inhouse/pnl/templates/pnl/_table.html:3
 #, python-format
@@ -1341,75 +1381,77 @@ msgid ""
 "Transactions processed <time datetime=\"%(processed_iso)s\" data-local-"
 "time>%(processed_at)s</time>."
 msgstr ""
+"交易处理于 <time datetime=\"%(processed_iso)s\" data-local-"
+"time>%(processed_at)s</time>。"
 
 #: inhouse/pnl/templates/pnl/_table.html:4
 msgid ""
 "Process new transactions; these figures stay until the new ones are ready"
-msgstr ""
+msgstr "处理新交易；在新数据就绪前这些数据保持不变"
 
 #: inhouse/pnl/templates/pnl/_table.html:13
 #, python-format
 msgid "Value %(start)s → %(end)s, money added or withdrawn %(flows)s."
-msgstr ""
+msgstr "价值 %(start)s → %(end)s，资金流入或流出 %(flows)s。"
 
 #: inhouse/pnl/templates/pnl/_table.html:14
 #, python-format
 msgid "%(counter)s holding without a price at one end of the period."
 msgid_plural "%(counter)s holdings without a price at one end of the period."
-msgstr[0] ""
+msgstr[0] "%(counter)s 项持仓在期间的某一端没有价格。"
 
 #: inhouse/pnl/templates/pnl/_table.html:19
 msgid "Total profit and loss"
-msgstr ""
+msgstr "总盈亏"
 
 #: inhouse/pnl/templates/pnl/_table.html:21
 msgid ""
 "Profit and loss against the cost of everything acquired, each swap counting "
 "again"
-msgstr ""
+msgstr "相对于所有获取成本的盈亏，每次兑换都重新计入"
 
 #: inhouse/pnl/templates/pnl/_table.html:21
 #, python-format
 msgid "%(return)s of all purchases"
-msgstr ""
+msgstr "占全部买入的 %(return)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:22
 msgid ""
 "Profit and loss against what was brought in from outside this bundle, at its "
 "value on arrival, minus what was sent out"
-msgstr ""
+msgstr "相对于从此地址组外部按到达时价值流入、减去流出部分的盈亏"
 
 #: inhouse/pnl/templates/pnl/_table.html:22
 #, python-format
 msgid "%(return)s of %(brought_in)s net brought in"
-msgstr ""
+msgstr "占净流入 %(brought_in)s 的 %(return)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:22
 #, python-format
 msgid "Net brought in %(brought_in)s"
-msgstr ""
+msgstr "净流入 %(brought_in)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:28
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:80
 msgid "Costs and fees"
-msgstr ""
+msgstr "费用和手续费"
 
 #: inhouse/pnl/templates/pnl/_table.html:29
 msgid "Current value"
-msgstr ""
+msgstr "当前价值"
 
 #: inhouse/pnl/templates/pnl/_table.html:38
 #, python-format
 msgid "%(counter)s asset sold beyond the known history."
 msgid_plural "%(counter)s assets sold beyond the known history."
-msgstr[0] ""
+msgstr[0] "%(counter)s 个代币卖出超出已知历史。"
 
 #: inhouse/pnl/templates/pnl/_table.html:39
 #, python-format
 msgid "%(counter)s event without a price."
 msgid_plural "%(counter)s events without a price."
-msgstr[0] ""
+msgstr[0] "%(counter)s 个事件没有价格。"
 
 #: inhouse/pnl/templates/pnl/_table.html:40
 #, python-format
@@ -1420,29 +1462,30 @@ msgid_plural ""
 "%(counter)s holdings without a current price (cost %(cost)s), left out of "
 "value and unrealized."
 msgstr[0] ""
+"%(counter)s 项持仓没有当前价格（成本 %(cost)s），不计入价值和未实现盈亏。"
 
 #: inhouse/pnl/templates/pnl/_table.html:41
 msgid "Rows marked <span class=\"pnl-badge\">incomplete</span> are affected."
-msgstr ""
+msgstr "标记为 <span class=\"pnl-badge\">不完整</span> 的行受到影响。"
 
 #: inhouse/pnl/templates/pnl/_table.html:45
 msgid "Show the affected assets"
-msgstr ""
+msgstr "显示受影响的代币"
 
 #: inhouse/pnl/templates/pnl/_table.html:54
 msgid "Issue"
-msgstr ""
+msgstr "问题"
 
 #: inhouse/pnl/templates/pnl/_table.html:55
 #: inhouse/swapcore/templates/swap/_panel.html:58
 msgid "Amount"
-msgstr ""
+msgstr "金额"
 
 #: inhouse/pnl/templates/pnl/_table.html:60
 #: inhouse/pnl/templates/pnl/_table.html:85
 #, python-format
 msgid "And %(more)s more, smaller."
-msgstr ""
+msgstr "还有 %(more)s 项较小的。"
 
 #: inhouse/pnl/templates/pnl/_table.html:65
 #, python-format
@@ -1453,6 +1496,8 @@ msgid_plural ""
 "%(counter)s of your own figures are not used: the asset now has a market "
 "price or is no longer held, or the deposit is no longer found."
 msgstr[0] ""
+"你自己的数据中有 %(counter)s 项未被使用：该代币现在已有市场价格或已不再持有，"
+"或找不到该存入。"
 
 #: inhouse/pnl/templates/pnl/_table.html:68
 #, python-format
@@ -1463,6 +1508,8 @@ msgid_plural ""
 "What changed when the history was processed again: %(counter)s assets, "
 "realized %(realized)s, cost basis %(cost)s"
 msgstr[0] ""
+"重新处理历史后的变化：%(counter)s 个代币，已实现 %(realized)s，成本基础 "
+"%(cost)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:69
 #, python-format
@@ -1471,12 +1518,15 @@ msgid ""
 "time>%(since)s</time>, classified or priced differently this time. Market "
 "moves and new transactions are not counted here."
 msgstr ""
+"<time datetime=\"%(since_iso)s\" data-local-time>%(since)s</time> 之前的交"
+"易，本次分类或定价有所不同。市场变动和新交易不计入此处。"
 
 #: inhouse/pnl/templates/pnl/_table.html:89
 msgid ""
 "Holdings valued at what selling each would fetch from its pools now (MVE); "
 "ALGO and LP tokens at spot."
 msgstr ""
+"持仓按现在在各自池中卖出可得的金额估值（MVE）；ALGO 和 LP 代币按现货价格。"
 
 #: inhouse/pnl/templates/pnl/_table.html:92
 #, python-format
@@ -1489,12 +1539,14 @@ msgid_plural ""
 "illiquid\">illiquid</span> would fetch less than 80%% of their spot value if "
 "sold."
 msgstr[0] ""
+"%(counter)s 项标记为 <span class=\"pnl-badge pnl-badge-illiquid\">流动性差</"
+"span> 的持仓若卖出，所得将低于其现货价值的 80%%。"
 
 #: inhouse/pnl/templates/pnl/_table.html:95
 msgid ""
 "NFTs are not valued, as chosen in Settings: they count as held without a "
 "current price."
-msgstr ""
+msgstr "根据设置中的选择，NFT 不估值：它们计为没有当前价格的持仓。"
 
 #: inhouse/pnl/templates/pnl/_table.html:98
 #, python-format
@@ -1503,6 +1555,9 @@ msgid ""
 "muted\">appraised</span>, at their ASA Stats appraisal capped by your lowest "
 "active listing. The chart has no NFT values over time and leaves them out."
 msgstr ""
+"价值中有 %(value)s 是标记为 <span class=\"pnl-badge pnl-badge-muted\">估值</"
+"span> 的 NFT，按 ASA Stats 估值并以你最低的有效挂单价为上限。图表没有 NFT 随"
+"时间变化的价值，因此不包含它们。"
 
 #: inhouse/pnl/templates/pnl/_table.html:101
 #, python-format
@@ -1513,32 +1568,34 @@ msgid_plural ""
 "%(counter)s assets never had a market price, usually unsolicited tokens; "
 "they are listed last and count for nothing."
 msgstr[0] ""
+"%(counter)s 个代币从未有过市场价格，通常是未经请求的代币；它们排在最后且不计"
+"入。"
 
 #: inhouse/pnl/templates/pnl/_table.html:103
 msgid "How these figures are made"
-msgstr ""
+msgstr "这些数据如何计算"
 
 #: inhouse/pnl/templates/pnl/_table.html:108
 msgid "Winners and losers"
-msgstr ""
+msgstr "盈利与亏损榜"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Gained most"
-msgstr ""
+msgstr "盈利最多"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 #: inhouse/pnl/templates/pnl/_table.html:114
 #: inhouse/pnl/templates/pnl/_table.html:115
 msgid "Total"
-msgstr ""
+msgstr "总计"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Lost most"
-msgstr ""
+msgstr "亏损最多"
 
 #: inhouse/pnl/templates/pnl/_table.html:122
 msgid "Concentration"
-msgstr ""
+msgstr "集中度"
 
 #: inhouse/pnl/templates/pnl/_table.html:123
 #, python-format
@@ -1546,90 +1603,95 @@ msgid ""
 "The %(counter)s largest holding makes up %(share)s of the current value."
 msgid_plural ""
 "The %(counter)s largest holdings make up %(share)s of the current value."
-msgstr[0] ""
+msgstr[0] "最大的 %(counter)s 项持仓占当前价值的 %(share)s。"
 
 #: inhouse/pnl/templates/pnl/_table.html:125
 msgid "Holding"
-msgstr ""
+msgstr "持仓"
 
 #: inhouse/pnl/templates/pnl/_table.html:125
 #: inhouse/pnl/templates/pnl/_table.html:128
 msgid "Share"
-msgstr ""
+msgstr "占比"
 
 #: inhouse/pnl/templates/pnl/_table.html:141
 msgid "LP position now, against holding the tokens it was made of"
-msgstr ""
+msgstr "LP 头寸现在的价值，相对于持有其组成代币"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s held without a current price"
 msgid_plural "Show %(counter)s held without a current price"
-msgstr[0] ""
+msgstr[0] "显示 %(counter)s 项没有当前价格的"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s sold out or without a market"
 msgid_plural "Show %(counter)s sold out or without a market"
-msgstr[0] ""
+msgstr[0] "显示 %(counter)s 项已卖出或无市场的"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s hidden by you"
 msgid_plural "Show %(counter)s hidden by you"
-msgstr[0] ""
+msgstr[0] "显示 %(counter)s 项你隐藏的"
 
 #: inhouse/pnl/templates/pnl/_table.html:156
 msgid "Assets you hide still count in the totals."
-msgstr ""
+msgstr "你隐藏的代币仍计入总计。"
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "First in, first out: a sale uses the cost of the oldest units still held; "
 "Avg cost is that of the units held now."
 msgstr ""
+"先进先出：卖出时使用仍持有的最早单位的成本；平均成本是现在所持单位的成本。"
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "Last in, first out: a sale uses the cost of the newest units still held; Avg "
 "cost is that of the units held now."
 msgstr ""
+"后进先出：卖出时使用仍持有的最新单位的成本；平均成本是现在所持单位的成本。"
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "Highest cost out first: a sale uses the units held that cost the most per "
 "unit; Avg cost is that of the units held now."
 msgstr ""
+"成本最高者先出：卖出时使用单位成本最高的单位；平均成本是现在所持单位的成本。"
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid "Average cost per asset."
-msgstr ""
+msgstr "每个代币的平均成本。"
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "Transfers between this bundle's addresses are not sales; sending to other "
 "addresses removes holdings at cost. Not tax advice."
 msgstr ""
+"此地址组内地址之间的转账不算卖出；发送到其他地址会按成本移出持仓。这不是税务"
+"建议。"
 
 #: inhouse/pnl/templates/pnl/_unavailable.html:2
 msgid "Profit and loss could not be loaded just now."
-msgstr ""
+msgstr "暂时无法加载盈亏。"
 
 #: inhouse/pnl/templates/pnl/_unavailable.html:3
 msgid "Retry"
-msgstr ""
+msgstr "重试"
 
 #: inhouse/pnl/templates/pnl/_updating.html:3
 msgid ""
 "Update requested: waiting for its turn to process new transactions. The "
 "figures below stay until it is done."
-msgstr ""
+msgstr "已请求刷新：正在排队等待处理新交易。完成前以下数据保持不变。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:4
 msgid ""
 "Updating: processing new transactions. The figures below stay until it is "
 "done."
-msgstr ""
+msgstr "刷新中：正在处理新交易。完成前以下数据保持不变。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:5
 #, python-format
@@ -1637,112 +1699,118 @@ msgid ""
 "Updating: pricing new transactions (%(done)s of %(total)s assets). The "
 "figures below stay until it is done."
 msgstr ""
+"刷新中：正在为新交易定价（%(done)s / %(total)s 个代币）。完成前以下数据保持不"
+"变。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:5
 msgid ""
 "Updating: pricing new transactions. The figures below stay until it is done."
-msgstr ""
+msgstr "刷新中：正在为新交易定价。完成前以下数据保持不变。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:6
 msgid "Updating: working out the new figures."
-msgstr ""
+msgstr "刷新中：正在计算新数据。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:7
 msgid "Updating; its progress cannot be read right now."
-msgstr ""
+msgstr "刷新中；暂时无法读取进度。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:8
 msgid "The update has not started yet. Reload the page later to check again."
-msgstr ""
+msgstr "刷新尚未开始。请稍后重新加载页面再查看。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:9
 msgid "New figures are ready."
-msgstr ""
+msgstr "新数据已就绪。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:9
 msgid "Show them"
-msgstr ""
+msgstr "显示新数据"
 
 #: inhouse/pnl/templates/pnl/_valuing.html:2
 msgid ""
 "Working out what selling each holding would fetch from its pools now. This "
 "runs in the background and can take a few minutes."
 msgstr ""
+"正在计算现在在各自池中卖出每项持仓可得的金额。此过程在后台运行，可能需要几分"
+"钟。"
 
 #: inhouse/pnl/templates/pnl/_wallets.html:3
 msgid "Your other wallets"
-msgstr ""
+msgstr "你的其他钱包"
 
 #: inhouse/pnl/templates/pnl/_wallets.html:4
 msgid ""
 "Units you send to one of these wallets and later bring back keep the cost "
 "they left with, instead of taking their market value on return."
 msgstr ""
+"你发送到这些钱包之一后又取回的单位，会保留离开时的成本，而不是按返回时的市场"
+"价值计。"
 
 #: inhouse/pnl/templates/pnl/_wallets.html:14
 msgid "Address"
-msgstr ""
+msgstr "地址"
 
 #: inhouse/pnl/templates/pnl/_wallets.html:15
 msgid "Add"
-msgstr ""
+msgstr "添加"
 
 #: inhouse/pnl/templates/pnl/index.html:2
 #: inhouse/pnl/templates/pnl/index.html:5
 #: inhouse/pnl/templates/pnl/index.html:10
 msgid "Profit and loss"
-msgstr ""
+msgstr "盈亏"
 
 #: inhouse/pnl/templates/pnl/index.html:9
 msgid "Tabs"
-msgstr ""
+msgstr "标签页"
 
 #: inhouse/pnl/templates/pnl/index.html:11
 msgid "Download"
-msgstr ""
+msgstr "下载"
 
 #: inhouse/pnl/templates/pnl/index.html:21
 msgid "Period"
-msgstr ""
+msgstr "时间段"
 
 #: inhouse/pnl/templates/pnl/index.html:27
 msgid "Valuation"
-msgstr ""
+msgstr "估值方式"
 
 #: inhouse/pnl/templates/pnl/index.html:29
 msgid "What selling each holding would fetch from its pools now"
-msgstr ""
+msgstr "现在在各自池中卖出每项持仓可得的金额"
 
 #: inhouse/pnl/templates/pnl/index.html:29
 msgid "Current market price"
-msgstr ""
+msgstr "当前市场价格"
 
 #: inhouse/pnl/templates/pnl/index.html:37
 msgid "Download CSV"
-msgstr ""
+msgstr "下载 CSV"
 
 #: inhouse/pnl/templates/pnl/index.html:37
 msgid "Download events CSV"
-msgstr ""
+msgstr "下载事件 CSV"
 
 #: inhouse/pnl/templates/pnl/index.html:45
 #: inhouse/pnl/templates/pnl/index.html:47
 msgid "Start from scratch"
-msgstr ""
+msgstr "从头开始"
 
 #: inhouse/pnl/templates/pnl/index.html:46
 msgid ""
 "After a fix that affected your data, start from scratch to process every "
 "transaction again."
-msgstr ""
+msgstr "在影响你数据的修复之后，从头开始以重新处理每笔交易。"
 
 #: inhouse/pnl/templates/pnl/index.html:47
 msgid "Delete this bundle's processed data and start from scratch?"
-msgstr ""
+msgstr "删除此地址组已处理的数据并从头开始？"
 
 #: inhouse/pnl/templates/pnl/index.html:53
 msgid "Loading…"
-msgstr ""
+msgstr "加载中…"
 
 #: inhouse/pnl/views.py:54
 #, python-format
@@ -1750,167 +1818,171 @@ msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
 "tier</a> allows profit and loss for up to %s address(es)."
 msgstr ""
+"你的<a href='/subscriptions/' target='_blank' rel='noopener'>订阅等级</a>允许"
+"计算盈亏的最大地址数为：%s。"
 
 #: inhouse/pnl/views.py:59
 #, python-format
 msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr ""
+msgstr "你的订阅等级允许计算盈亏的最大地址数为：%s。"
 
 #: inhouse/pnl/views.py:62
 msgid "All time"
-msgstr ""
+msgstr "全部时间"
 
 #: inhouse/pnl/views.py:63
 msgid "This year"
-msgstr ""
+msgstr "今年"
 
 #: inhouse/pnl/views.py:64
 msgid "30 days"
-msgstr ""
+msgstr "30 天"
 
 #: inhouse/pnl/views.py:68
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
-msgstr ""
+msgstr "未订阅时，可为一个已关联到你账户的地址计算盈亏。"
 
 #: inhouse/pnl/views.py:81
 msgid "That PDF report is no longer available; prepare it again below."
-msgstr ""
+msgstr "该 PDF 报告已不可用；请在下方重新准备。"
 
 #: inhouse/pnl/views.py:83
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
-msgstr ""
+msgstr "盈亏仍在计算中；表格出现后再下载 CSV。"
 
 #: inhouse/pnl/views.py:86
 msgid "The events are still being prepared; download them again in a minute."
-msgstr ""
+msgstr "事件仍在准备中；请一分钟后再下载。"
 
 #: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
 #, python-format
 msgid "At most %(limit)s per bundle."
-msgstr ""
+msgstr "每个地址组最多 %(limit)s 个。"
 
 #: inhouse/pnl/views.py:1039
 msgid "That is not an Algorand address."
-msgstr ""
+msgstr "这不是 Algorand 地址。"
 
 #: inhouse/pnl/views.py:1041
 msgid "That address is already in this bundle."
-msgstr ""
+msgstr "该地址已在此地址组中。"
 
 #: inhouse/swapcore/templates/swap/_assets.html:26
 #, python-format
 msgid "No assets match \"%(query)s\"."
-msgstr ""
+msgstr "没有与“%(query)s”匹配的资产。"
 
 #: inhouse/swapcore/templates/swap/_panel.html:32
 msgid "You pay"
-msgstr ""
+msgstr "你支付"
 
 #: inhouse/swapcore/templates/swap/_panel.html:33
 msgid "You pay (estimated)"
-msgstr ""
+msgstr "你支付（预估）"
 
 #: inhouse/swapcore/templates/swap/_panel.html:53
 msgid "Available"
-msgstr ""
+msgstr "可用"
 
 #: inhouse/swapcore/templates/swap/_panel.html:60
 msgid "Asset to pay with"
-msgstr ""
+msgstr "用于支付的资产"
 
 #: inhouse/swapcore/templates/swap/_panel.html:81
 msgid "Select"
-msgstr ""
+msgstr "选择"
 
 #: inhouse/swapcore/templates/swap/_panel.html:92
 msgid "Max"
-msgstr ""
+msgstr "最大"
 
 #: inhouse/swapcore/templates/swap/_panel.html:98
 msgid "Swap the two assets"
-msgstr ""
+msgstr "交换两种资产"
 
 #: inhouse/swapcore/templates/swap/_panel.html:108
 msgid "You receive (estimated)"
-msgstr ""
+msgstr "你收到（预估）"
 
 #: inhouse/swapcore/templates/swap/_panel.html:109
 msgid "You receive"
-msgstr ""
+msgstr "你收到"
 
 #: inhouse/swapcore/templates/swap/_panel.html:120
 msgid "Amount you receive"
-msgstr ""
+msgstr "你收到的数量"
 
 #: inhouse/swapcore/templates/swap/_panel.html:128
 msgid "Select token"
-msgstr ""
+msgstr "选择代币"
 
 #: inhouse/swapcore/templates/swap/_panel.html:146
 msgid ""
 "You don't hold this asset yet. Opting in locks 0.1 ALGO of your balance and "
 "needs one extra approval, in the same signing step."
 msgstr ""
+"你尚未持有此资产。选择加入会锁定你余额中的 0.1 ALGO，并需要在同一签名步骤中额"
+"外批准一次。"
 
 #: inhouse/swapcore/templates/swap/_panel.html:155
 msgid ""
 "Quotes are free to look at. Connect the wallet holding this address when "
 "you're ready to sign."
-msgstr ""
+msgstr "查看报价免费。准备签名时，请连接持有此地址的钱包。"
 
 #: inhouse/swapcore/templates/swap/_panel.html:160
 msgctxt "button"
 msgid "Swap"
-msgstr ""
+msgstr "兑换"
 
 #: inhouse/swapcore/templates/swap/_panel.html:166
 msgid "Select a token"
-msgstr ""
+msgstr "选择一个代币"
 
 #: inhouse/swapcore/templates/swap/_panel.html:168
 msgid "Back to swap"
-msgstr ""
+msgstr "返回兑换"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:24
 msgid "Maximum slippage"
-msgstr ""
+msgstr "最大滑点"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:34
 msgid "Close swap"
-msgstr ""
+msgstr "关闭兑换"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:41
 msgid "Max slippage"
-msgstr ""
+msgstr "最大滑点"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:47
 msgid "Custom"
-msgstr ""
+msgstr "自定义"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:47
 msgid "Custom slippage percent"
-msgstr ""
+msgstr "自定义滑点百分比"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:53
 msgid "Which amount you fix"
-msgstr ""
+msgstr "固定哪个数量"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:54
 msgid "Sell an amount"
-msgstr ""
+msgstr "卖出指定数量"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:55
 msgid "Buy an amount"
-msgstr ""
+msgstr "买入指定数量"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:64
 msgid "smart router"
-msgstr ""
+msgstr "智能路由"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:66
 msgid "Change default router"
-msgstr ""
+msgstr "更改默认路由"

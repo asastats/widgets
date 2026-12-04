@@ -6,13 +6,13 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 20:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -23,39 +23,39 @@ msgstr ""
 
 #: inhouse/alerts/forms.py:42
 msgid "1 hour"
-msgstr ""
+msgstr "1 година"
 
 #: inhouse/alerts/forms.py:43
 msgid "6 hours"
-msgstr ""
+msgstr "6 годин"
 
 #: inhouse/alerts/forms.py:44
 msgid "24 hours"
-msgstr ""
+msgstr "24 години"
 
 #: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
 msgid "7 days"
-msgstr ""
+msgstr "7 днів"
 
 #: inhouse/alerts/forms.py:118
 msgid "A threshold has to be more than zero."
-msgstr ""
+msgstr "Поріг має бути більшим за нуль."
 
 #: inhouse/alerts/forms.py:153
 msgid "Choose an asset to watch."
-msgstr ""
+msgstr "Вибери актив для відстеження."
 
 #: inhouse/alerts/forms.py:162
 msgid "Choose a period."
-msgstr ""
+msgstr "Вибери період."
 
 #: inhouse/alerts/forms.py:165
 msgid "A percentage move cannot be more than 100."
-msgstr ""
+msgstr "Зміна у відсотках не може перевищувати 100."
 
 #: inhouse/alerts/forms.py:171
 msgid "Choose a collection to watch."
-msgstr ""
+msgstr "Вибери колекцію для відстеження."
 
 #: inhouse/alerts/forms.py:212
 #, python-format
@@ -66,94 +66,106 @@ msgid_plural ""
 "Portfolio alerts cover %(allowed)s pages on your plan, and you are watching "
 "that many."
 msgstr[0] ""
+"Алерти портфеля у твоєму плані охоплюють %(allowed)s сторінку, і ти вже "
+"стежиш за стількома."
 msgstr[1] ""
+"Алерти портфеля у твоєму плані охоплюють %(allowed)s сторінки, і ти вже "
+"стежиш за стількома."
 msgstr[2] ""
+"Алерти портфеля у твоєму плані охоплюють %(allowed)s сторінок, і ти вже "
+"стежиш за стількома."
 msgstr[3] ""
+"Алерти портфеля у твоєму плані охоплюють %(allowed)s сторінки, і ти вже "
+"стежиш за стількома."
 
 #: inhouse/alerts/forms.py:219
 msgid "Remove one to watch another."
-msgstr ""
+msgstr "Видали одну, щоб стежити за іншою."
 
 #: inhouse/alerts/forms.py:221
 msgid "Remove one, or upgrade to watch more."
-msgstr ""
+msgstr "Видали одну або підвищ рівень, щоб стежити за більшою кількістю."
 
 #: inhouse/alerts/forms.py:268
 msgid "Alerts are available from the Asastatser tier."
-msgstr ""
+msgstr "Алерти доступні з рівня Asastatser."
 
 #: inhouse/alerts/forms.py:275
 msgid ""
 "That alert watches a portfolio, which is available from the Asastatser tier. "
 "Asset price alerts are included with your plan."
 msgstr ""
+"Цей алерт стежить за портфелем, що доступно з рівня Asastatser. Цінові "
+"алерти активів входять у твій план."
 
 #: inhouse/alerts/forms.py:289
 #, python-format
 msgid "That is all %(allowed)s of your alerts."
-msgstr ""
+msgstr "Це всі твої %(allowed)s алерти."
 
 #: inhouse/alerts/forms.py:292 inhouse/alerts/templates/alerts/_panel.html:269
 msgid "Remove one to make room for another."
-msgstr ""
+msgstr "Видали один, щоб звільнити місце для іншого."
 
 #: inhouse/alerts/forms.py:294
 msgid "Remove one, or upgrade for more."
-msgstr ""
+msgstr "Видали один або підвищ рівень, щоб мати більше."
 
 #: inhouse/alerts/models.py:37
 msgid "Asset price"
-msgstr ""
+msgstr "Ціна активу"
 
 #: inhouse/alerts/models.py:38
 msgid "Asset price, percentage move"
-msgstr ""
+msgstr "Ціна активу, зміна у відсотках"
 
 #: inhouse/alerts/models.py:41
 msgid "Asset's pooled liquidity, percentage move"
-msgstr ""
+msgstr "Ліквідність активу в пулах, зміна у відсотках"
 
 #: inhouse/alerts/models.py:43
 msgid "How much of an asset I hold"
-msgstr ""
+msgstr "Скільки активу я маю"
 
 #: inhouse/alerts/models.py:44
 msgid "What my holding of an asset is worth"
-msgstr ""
+msgstr "Скільки коштує мій актив"
 
 #: inhouse/alerts/models.py:45
 msgid "Portfolio total"
-msgstr ""
+msgstr "Підсумок портфеля"
 
 #: inhouse/alerts/models.py:46
 msgid "Portfolio total, percentage move"
-msgstr ""
+msgstr "Підсумок портфеля, зміна у відсотках"
 
 #: inhouse/alerts/models.py:47
 msgid "Value sent out of the portfolio in one block"
-msgstr ""
+msgstr "Вартість, виведена з портфеля за один блок"
 
 #: inhouse/alerts/models.py:48
 msgid "NFT collection floor"
-msgstr ""
+msgstr "Мінімальна ціна колекції NFT"
 
 #: inhouse/alerts/models.py:54
 msgid "Rises above"
-msgstr ""
+msgstr "Піднімається вище"
 
 #: inhouse/alerts/models.py:55
 msgid "Falls below"
-msgstr ""
+msgstr "Опускається нижче"
 
 #: inhouse/alerts/templates/alerts/_panel.html:74
 msgid "Watch"
-msgstr ""
+msgstr "Стежити"
 
 #: inhouse/alerts/templates/alerts/_panel.html:93
 msgid ""
 "Portfolio alerts &mdash; your total, a holding, what a holding is worth "
 "&mdash; come with Asastatser."
 msgstr ""
+"Алерти портфеля &mdash; твій підсумок, актив, вартість активу &mdash; "
+"входять в Asastatser."
 
 #: inhouse/alerts/templates/alerts/_panel.html:94
 #, python-format
@@ -162,92 +174,94 @@ msgid ""
 "&mdash; come with <a href=\"%(subscriptions_url)s\" "
 "class=\"link\">Asastatser</a>."
 msgstr ""
+"Алерти портфеля &mdash; твій підсумок, актив, вартість активу &mdash; "
+"входять в <a href=\"%(subscriptions_url)s\" class=\"link\">Asastatser</a>."
 
 #: inhouse/alerts/templates/alerts/_panel.html:119
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Asset"
-msgstr ""
+msgstr "Актив"
 
 #: inhouse/alerts/templates/alerts/_panel.html:136
 msgid "Choose asset"
-msgstr ""
+msgstr "Вибрати актив"
 
 #: inhouse/alerts/templates/alerts/_panel.html:151
 msgid "Select an asset"
-msgstr ""
+msgstr "Вибери актив"
 
 #: inhouse/alerts/templates/alerts/_panel.html:153
 msgid "Back to the rule"
-msgstr ""
+msgstr "Назад до правила"
 
 #: inhouse/alerts/templates/alerts/_panel.html:157
 #: inhouse/swapcore/templates/swap/_panel.html:179
 msgid "Search name, unit or asset ID"
-msgstr ""
+msgstr "Пошук за назвою, одиницею або ID"
 
 #: inhouse/alerts/templates/alerts/_panel.html:169
 msgid "Collection"
-msgstr ""
+msgstr "Колекція"
 
 #: inhouse/alerts/templates/alerts/_panel.html:171
 msgid "Choose a collection"
-msgstr ""
+msgstr "Вибери колекцію"
 
 #: inhouse/alerts/templates/alerts/_panel.html:176
 msgid "The collections on this page."
-msgstr ""
+msgstr "Колекції на цій сторінці."
 
 #: inhouse/alerts/templates/alerts/_panel.html:180
 msgid "When it"
-msgstr ""
+msgstr "Коли він"
 
 #: inhouse/alerts/templates/alerts/_panel.html:201
 msgid "Threshold"
-msgstr ""
+msgstr "Поріг"
 
 #: inhouse/alerts/templates/alerts/_panel.html:206
 msgid "Threshold unit"
-msgstr ""
+msgstr "Одиниця порогу"
 
 #: inhouse/alerts/templates/alerts/_panel.html:232
 msgid "Over"
-msgstr ""
+msgstr "За"
 
 #: inhouse/alerts/templates/alerts/_panel.html:246
 msgid "A new alert starts reporting once it has this much history."
-msgstr ""
+msgstr "Новий алерт починає повідомляти, щойно матиме таку історію."
 
 #: inhouse/alerts/templates/alerts/_panel.html:252
 msgid "Save changes"
-msgstr ""
+msgstr "Зберегти зміни"
 
 #: inhouse/alerts/templates/alerts/_panel.html:252
 msgid "Add alert"
-msgstr ""
+msgstr "Додати алерт"
 
 #: inhouse/alerts/templates/alerts/_panel.html:260
 msgid "Cancel"
-msgstr ""
+msgstr "Скасувати"
 
 #: inhouse/alerts/templates/alerts/_panel.html:265
 #, python-format
 msgid "That is all %(rules_allowed)s of your alerts."
-msgstr ""
+msgstr "Це всі твої %(rules_allowed)s алерти."
 
 #: inhouse/alerts/templates/alerts/_panel.html:267
 msgid "Upgrade for more"
-msgstr ""
+msgstr "Підвищ рівень, щоб мати більше"
 
 #: inhouse/alerts/templates/alerts/_panel.html:280
 #, python-format
 msgid "%(rules_left)s of %(rules_allowed)s left"
-msgstr ""
+msgstr "Залишилося %(rules_left)s з %(rules_allowed)s"
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:293
 msgid "the limit of your current plan."
-msgstr ""
+msgstr "ліміт твого поточного плану."
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:297
@@ -256,36 +270,38 @@ msgid ""
 "<a href=\"%(subscriptions_url)s\" class=\"link\">a larger plan</a> keeps "
 "more."
 msgstr ""
+"<a href=\"%(subscriptions_url)s\" class=\"link\">більший план</a> дозволяє "
+"більше."
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:300
 msgid "the most any plan keeps."
-msgstr ""
+msgstr "максимум будь-якого плану."
 
 #: inhouse/alerts/templates/alerts/_panel.html:311
 #, python-format
 msgid "%(kept)s of %(counter)s portfolio page."
 msgid_plural "%(kept)s of %(counter)s portfolio pages."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(kept)s з %(counter)s сторінки портфеля."
+msgstr[1] "%(kept)s з %(counter)s сторінок портфеля."
+msgstr[2] "%(kept)s з %(counter)s сторінок портфеля."
+msgstr[3] "%(kept)s з %(counter)s сторінки портфеля."
 
 #: inhouse/alerts/templates/alerts/_panel.html:326
 msgid "Change this alert"
-msgstr ""
+msgstr "Змінити цей алерт"
 
 #: inhouse/alerts/templates/alerts/_panel.html:326
 msgid "Edit"
-msgstr ""
+msgstr "Редагувати"
 
 #: inhouse/alerts/templates/alerts/_panel.html:331
 msgid "Remove this alert"
-msgstr ""
+msgstr "Видалити цей алерт"
 
 #: inhouse/alerts/templates/alerts/_panel.html:334
 msgid "No alerts yet."
-msgstr ""
+msgstr "Алертів поки немає."
 
 #: inhouse/alerts/templates/alerts/_toolbar.html:11
 #: inhouse/alerts/templates/alerts/_toolbar.html:20
@@ -293,30 +309,31 @@ msgstr ""
 #: inhouse/alerts/templates/alerts/modal.html:19
 #: inhouse/pnl/templates/pnl/_table.html:142
 msgid "Alerts"
-msgstr ""
+msgstr "Алерти"
 
 #: inhouse/alerts/templates/alerts/_toolbar.html:19
 #: inhouse/alerts/templates/alerts/_toolbar.html:25
 msgid "Alerts are available from the Asastatser tier"
-msgstr ""
+msgstr "Алерти доступні з рівня Asastatser"
 
 #: inhouse/alerts/templates/alerts/modal.html:22
 msgid "Close"
-msgstr ""
+msgstr "Закрити"
 
 #: inhouse/alerts/templates/alerts/modal.html:29
 msgid ""
 "Alerts are available from the <span class=\"text-primary\">Asastatser</span> "
 "tier."
 msgstr ""
+"Алерти доступні з рівня <span class=\"text-primary\">Asastatser</span>."
 
 #: inhouse/alerts/templates/alerts/modal.html:30
 msgid "See the plans"
-msgstr ""
+msgstr "Переглянути плани"
 
 #: inhouse/alerts/templates/alerts/modal.html:50
 msgid "On iPhone and iPad, alerts only arrive from the Home Screen."
-msgstr ""
+msgstr "На iPhone та iPad алерти надходять лише з головного екрана."
 
 #: inhouse/alerts/templates/alerts/modal.html:51
 #, python-format
@@ -324,20 +341,24 @@ msgid ""
 "Tap Share, then <em>Add to Home Screen</em>, and open %(WEBSITE_NAME)s from "
 "there. Rules you save now will be waiting."
 msgstr ""
+"Торкнися «Поділитися», потім <em>На початковий екран</em>, і відкривай "
+"%(WEBSITE_NAME)s звідти. Правила, які ти збережеш зараз, на тебе чекатимуть."
 
 #: inhouse/alerts/templates/alerts/modal.html:55
 msgid "This iOS is too old for web alerts."
-msgstr ""
+msgstr "Ця версія iOS застара для вебалертів."
 
 #: inhouse/alerts/templates/alerts/modal.html:56
 msgid ""
 "They need iOS 16.4 or later. Rules you save now will be kept, and will start "
 "arriving once the device is updated."
 msgstr ""
+"Потрібна iOS 16.4 або новіша. Правила, які ти збережеш зараз, залишаться й "
+"почнуть надходити після оновлення пристрою."
 
 #: inhouse/alerts/templates/alerts/modal.html:60
 msgid "This browser cannot receive web alerts."
-msgstr ""
+msgstr "Цей браузер не може отримувати вебалерти."
 
 #: inhouse/alerts/templates/alerts/modal.html:61
 #, python-format
@@ -345,10 +366,12 @@ msgid ""
 "Rules you save now are kept on your account, so they will be here when you "
 "open %(WEBSITE_NAME)s in a browser that can."
 msgstr ""
+"Правила, які ти збережеш зараз, зберігаються в обліковому записі, тож будуть "
+"на місці, коли ти відкриєш %(WEBSITE_NAME)s у браузері, що це підтримує."
 
 #: inhouse/alerts/templates/alerts/modal.html:103
 msgid "No device is set to receive these."
-msgstr ""
+msgstr "Жоден пристрій не налаштовано на їх отримання."
 
 #: inhouse/alerts/templates/alerts/modal.html:104
 #, python-format
@@ -359,13 +382,21 @@ msgid_plural ""
 "%(counter)s alerts saved, and nothing to send them to. They are held until a "
 "device is on, so nothing is lost - but nothing arrives either."
 msgstr[0] ""
+"Збережено %(counter)s алерт, але надсилати його нікуди. Він чекає, доки "
+"ввімкнеться пристрій, тож нічого не втрачено, але й нічого не надходить."
 msgstr[1] ""
+"Збережено %(counter)s алерти, але надсилати їх нікуди. Вони чекають, доки "
+"ввімкнеться пристрій, тож нічого не втрачено, але й нічого не надходить."
 msgstr[2] ""
+"Збережено %(counter)s алертів, але надсилати їх нікуди. Вони чекають, доки "
+"ввімкнеться пристрій, тож нічого не втрачено, але й нічого не надходить."
 msgstr[3] ""
+"Збережено %(counter)s алерту, але надсилати їх нікуди. Вони чекають, доки "
+"ввімкнеться пристрій, тож нічого не втрачено, але й нічого не надходить."
 
 #: inhouse/alerts/templates/alerts/modal.html:109
 msgid "No browser is set to receive these."
-msgstr ""
+msgstr "Жоден браузер не налаштовано на їх отримання."
 
 #: inhouse/alerts/templates/alerts/modal.html:110
 #, python-format
@@ -376,59 +407,70 @@ msgid_plural ""
 "%(counter)s alerts saved, and nothing to send them to. They are held until a "
 "browser is on, so nothing is lost - but nothing arrives either."
 msgstr[0] ""
+"Збережено %(counter)s алерт, але надсилати його нікуди. Він чекає, доки "
+"ввімкнеться браузер, тож нічого не втрачено, але й нічого не надходить."
 msgstr[1] ""
+"Збережено %(counter)s алерти, але надсилати їх нікуди. Вони чекають, доки "
+"ввімкнеться браузер, тож нічого не втрачено, але й нічого не надходить."
 msgstr[2] ""
+"Збережено %(counter)s алертів, але надсилати їх нікуди. Вони чекають, доки "
+"ввімкнеться браузер, тож нічого не втрачено, але й нічого не надходить."
 msgstr[3] ""
+"Збережено %(counter)s алерту, але надсилати їх нікуди. Вони чекають, доки "
+"ввімкнеться браузер, тож нічого не втрачено, але й нічого не надходить."
 
 #: inhouse/alerts/templates/alerts/modal.html:119
 msgid "Notify this device"
-msgstr ""
+msgstr "Сповіщати цей пристрій"
 
 #: inhouse/alerts/templates/alerts/modal.html:119
 msgid "Notify this browser"
-msgstr ""
+msgstr "Сповіщати цей браузер"
 
 #: inhouse/alerts/templates/alerts/modal.html:123
 #, python-format
 msgid "%(counter)s browser"
 msgid_plural "%(counter)s browsers"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(counter)s браузер"
+msgstr[1] "%(counter)s браузери"
+msgstr[2] "%(counter)s браузерів"
+msgstr[3] "%(counter)s браузера"
 
 #: inhouse/alerts/templates/alerts/modal.html:124
 #, python-format
 msgid "%(counter)s phone"
 msgid_plural "%(counter)s phones"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(counter)s телефон"
+msgstr[1] "%(counter)s телефони"
+msgstr[2] "%(counter)s телефонів"
+msgstr[3] "%(counter)s телефона"
 
 #: inhouse/alerts/templates/alerts/modal.html:125
 #, python-format
 msgid "Alerts go to %(browsers)s and %(phones)s on your account."
 msgstr ""
+"Алерти надходять на %(browsers)s і %(phones)s у твоєму обліковому записі."
 
 #: inhouse/alerts/templates/alerts/modal.html:125
 #, python-format
 msgid "Alerts go to %(devices)s on your account."
-msgstr ""
+msgstr "Алерти надходять на %(devices)s у твоєму обліковому записі."
 
 #: inhouse/alerts/templates/alerts/modal.html:130
 msgid "This deployment cannot send notifications."
-msgstr ""
+msgstr "Ця інсталяція не може надсилати сповіщення."
 
 #: inhouse/alerts/templates/alerts/modal.html:131
 msgid "Rules are saved and will be delivered once it is configured."
-msgstr ""
+msgstr "Правила збережено, їх буде доставлено після налаштування."
 
 #: inhouse/alerts/templates/alerts/modal.html:151
 msgid ""
 "Alerts are not switched on for this site yet: rules are saved, but nothing "
 "is sent."
 msgstr ""
+"Алерти на цьому сайті ще не ввімкнено: правила збережено, але нічого не "
+"надсилається."
 
 #: inhouse/asastats/templates/asastats/index.html:2
 #: inhouse/folks/templates/folks/index.html:2
@@ -436,7 +478,7 @@ msgstr ""
 #: inhouse/hogswap/templates/hogswap/index.html:2
 #, python-format
 msgid "Swap (%(router)s)"
-msgstr ""
+msgstr "Обміняти (%(router)s)"
 
 #: inhouse/asastats/templates/asastats/index.html:18
 #: inhouse/folks/templates/folks/index.html:15
@@ -445,7 +487,7 @@ msgstr ""
 #: inhouse/swapcore/templates/swap/_swap_modal.html:16
 msgctxt "title"
 msgid "Swap"
-msgstr ""
+msgstr "Обміняти"
 
 #: inhouse/asastats/templates/asastats/index.html:37
 #: inhouse/folks/templates/folks/index.html:34
@@ -453,54 +495,58 @@ msgstr ""
 #: inhouse/hogswap/templates/hogswap/index.html:33
 msgid "Connect the wallet that owns an address on this page to swap from it."
 msgstr ""
+"Підключи гаманець, якому належить адреса на цій сторінці, щоб обмінювати з "
+"неї."
 
 #: inhouse/asastats/views.py:162
 msgid "the router is unavailable"
-msgstr ""
+msgstr "маршрутизатор недоступний"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:19
 #: inhouse/dustsweep/templates/dustsweep/index.html:2
 #: inhouse/dustsweep/templates/dustsweep/index.html:17
 msgid "Dust Sweep"
-msgstr ""
+msgstr "Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:25
 msgid "What counts as dust"
-msgstr ""
+msgstr "Що вважати пилом"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:35
 msgid "Close dust sweep"
-msgstr ""
+msgstr "Закрити Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:42
 msgid "Sweep holdings worth up to"
-msgstr ""
+msgstr "Прибрати активи вартістю до"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:51
 msgid "Custom dust threshold in ALGO"
-msgstr ""
+msgstr "Власний поріг пилу в ALGO"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:59
 msgid "Which holdings to show"
-msgstr ""
+msgstr "Які активи показувати"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:61
 msgid "To sweep"
-msgstr ""
+msgstr "До прибирання"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:63
 msgid "Everything"
-msgstr ""
+msgstr "Усе"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:72
 msgid "Reading your holdings…"
-msgstr ""
+msgstr "Зчитування твоїх активів…"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:79
 msgid ""
 "Closing a holding returns the 0.1 ALGO it locks; leaving an app returns what "
 "its opt-in locks."
 msgstr ""
+"Закриття активу повертає 0,1 ALGO, які він блокує; вихід із застосунку "
+"повертає те, що блокує його opt-in."
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:21
 msgid ""
@@ -508,58 +554,61 @@ msgid ""
 "what a sweep recovers is that minimum balance rather than the tokens "
 "themselves."
 msgstr ""
+"Закриття порожнього активу повертає 0,1&nbsp;ALGO, які він блокує. Більшість "
+"того, що повертає прибирання, — це мінімальний баланс, а не самі токени."
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:36
 msgid "Sweep this address"
-msgstr ""
+msgstr "Прибрати цю адресу"
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:46
 msgid "Connect the wallet that owns an address on this page to sweep it."
 msgstr ""
+"Підключи гаманець, якому належить адреса на цій сторінці, щоб її прибрати."
 
 #: inhouse/dustsweep/views.py:148
 msgid "the sweep is unavailable"
-msgstr ""
+msgstr "прибирання недоступне"
 
 #: inhouse/historic/structs.py:181
 msgid "Fetch"
-msgstr ""
+msgstr "Отримати"
 
 #: inhouse/historic/structs.py:181
 msgid "Analysis"
-msgstr ""
+msgstr "Аналіз"
 
 #: inhouse/historic/structs.py:181
 #: inhouse/historic/templates/historic/index.html:67
 #: inhouse/pnl/templates/pnl/_process.html:20
 msgid "Process"
-msgstr ""
+msgstr "Обробити"
 
 #: inhouse/historic/templates/historic/address_locked.html:7
 msgid "Address is currently locked for processing!"
-msgstr ""
+msgstr "Адресу зараз заблоковано для обробки!"
 
 #: inhouse/historic/templates/historic/assets.html:25
 #: inhouse/historic/templates/historic/assets.html:107
 #, python-format
 msgid "Show in %(explorer)s"
-msgstr ""
+msgstr "Переглянути в %(explorer)s"
 
 #: inhouse/historic/templates/historic/assets.html:27
 msgid "Unit name"
-msgstr ""
+msgstr "Назва одиниці"
 
 #: inhouse/historic/templates/historic/assets.html:30
 msgid "Total supply"
-msgstr ""
+msgstr "Загальна пропозиція"
 
 #: inhouse/historic/templates/historic/assets.html:33
 msgid "Decimals"
-msgstr ""
+msgstr "Десяткові знаки"
 
 #: inhouse/historic/templates/historic/assets.html:38
 msgid "Official URL"
-msgstr ""
+msgstr "Офіційна URL-адреса"
 
 #: inhouse/historic/templates/historic/assets.html:61
 #: inhouse/historic/templates/historic/assets.html:65
@@ -568,161 +617,173 @@ msgstr ""
 #: inhouse/historic/templates/historic/assets.html:142
 #, python-format
 msgid "Go to %(name)s page"
-msgstr ""
+msgstr "Перейти на сторінку %(name)s"
 
 #: inhouse/historic/templates/historic/assets.html:108
 #, python-format
 msgid "Title: %(title)s"
-msgstr ""
+msgstr "Назва: %(title)s"
 
 #: inhouse/historic/templates/historic/assets.html:109
 #, python-format
 msgid "Rarity: %(rarity)s"
-msgstr ""
+msgstr "Рідкісність: %(rarity)s"
 
 #: inhouse/historic/templates/historic/assets.html:126
 msgid "Visit additional NFT's URL"
-msgstr ""
+msgstr "Відвідати додаткову URL-адресу NFT"
 
 #: inhouse/historic/templates/historic/assets.html:141
 msgid "Estimated value"
-msgstr ""
+msgstr "Оціночна вартість"
 
 #: inhouse/historic/templates/historic/assets.html:142
 msgid "Listed at"
-msgstr ""
+msgstr "Виставлено за"
 
 #: inhouse/historic/templates/historic/assets.html:148
 msgid "View original NFT through an IPFS gateway"
-msgstr ""
+msgstr "Переглянути оригінал NFT через шлюз IPFS"
 
 #: inhouse/historic/templates/historic/assets.html:250
 msgid "Total value:"
-msgstr ""
+msgstr "Загальна вартість:"
 
 #: inhouse/historic/templates/historic/assets.html:260
 msgid "Balance"
-msgstr ""
+msgstr "Баланс"
 
 #: inhouse/historic/templates/historic/assets.html:264
 msgid "Staked"
-msgstr ""
+msgstr "У стейкінгу"
 
 #: inhouse/historic/templates/historic/assets.html:268
 msgid "Liquidity"
-msgstr ""
+msgstr "Ліквідність"
 
 #: inhouse/historic/templates/historic/assets.html:272
 msgid "DeFi"
-msgstr ""
+msgstr "DeFi"
 
 #: inhouse/historic/templates/historic/assets.html:276
 msgid "NFT"
-msgstr ""
+msgstr "NFT"
 
 #: inhouse/historic/templates/historic/assets.html:307
 msgid "Click totals to show charts"
-msgstr ""
+msgstr "Натисни на підсумки, щоб показати графіки"
 
 #: inhouse/historic/templates/historic/assets.html:312
 msgid "Filter"
-msgstr ""
+msgstr "Фільтр"
 
 #: inhouse/historic/templates/historic/index.html:2
 #: inhouse/historic/templates/historic/index.html:12
 msgid "Historic data"
-msgstr ""
+msgstr "Історичні дані"
 
 #: inhouse/historic/templates/historic/index.html:19
 msgid "Click to show/hide bundle's addresses"
-msgstr ""
+msgstr "Натисни, щоб показати/приховати адреси групи"
 
 #: inhouse/historic/templates/historic/index.html:24
 #, python-format
 msgid "Historic data for address %(addr)s"
-msgstr ""
+msgstr "Історичні дані адреси %(addr)s"
 
 #: inhouse/historic/templates/historic/index.html:34
 msgid "Bars"
-msgstr ""
+msgstr "Стовпці"
 
 #: inhouse/historic/templates/historic/index.html:35
 msgid "Candles"
-msgstr ""
+msgstr "Свічки"
 
 #: inhouse/historic/templates/historic/index.html:36
 #: inhouse/pnl/templates/pnl/_table.html:4
 msgid "Update"
-msgstr ""
+msgstr "Оновити"
 
 #: inhouse/historic/templates/historic/index.html:37
 #: inhouse/pnl/templates/pnl/index.html:12
 msgid "Settings"
-msgstr ""
+msgstr "Налаштування"
 
 #: inhouse/historic/templates/historic/index.html:42
 #: inhouse/historic/templates/historic/index.html:51
 msgid "Reset chart"
-msgstr ""
+msgstr "Скинути графік"
 
 #: inhouse/historic/templates/historic/index.html:46
 #: inhouse/historic/templates/historic/index.html:55
 msgid ""
 "Zoom: pinch, or Ctrl + scroll. Move: drag with one finger, or Ctrl + drag."
 msgstr ""
+"Масштаб: зведи пальці або Ctrl + прокрутка. Переміщення: тягни одним пальцем "
+"або Ctrl + перетягування."
 
 #: inhouse/historic/templates/historic/index.html:82
 msgid "Candlestick chart"
-msgstr ""
+msgstr "Свічковий графік"
 
 #: inhouse/historic/templates/historic/index.html:83
 msgid ""
 "Click a candle with the left mouse button (tap on mobile) to retrieve data "
 "for timestamp related to <strong>low</strong> value."
 msgstr ""
+"Натисни на свічку лівою кнопкою миші (торкнися на мобільному), щоб отримати "
+"дані для моменту, пов'язаного з <strong>мінімальним</strong> значенням."
 
 #: inhouse/historic/templates/historic/index.html:84
 msgid ""
 "Click a candle with the middle mouse button (long-press on mobile) to "
 "retrieve data for timestamp related to <strong>high</strong> value."
 msgstr ""
+"Натисни на свічку середньою кнопкою миші (довге натискання на мобільному), "
+"щоб отримати дані для моменту, пов'язаного з <strong>максимальним</strong> "
+"значенням."
 
 #: inhouse/historic/templates/historic/index.html:85
 msgid ""
 "Hold CTRL while clicking to retrieve data for timestamp related to "
 "<strong>open</strong>, respectively <strong>close</strong> value."
 msgstr ""
+"Утримуй CTRL під час натискання, щоб отримати дані для моменту, пов'язаного "
+"зі значенням <strong>відкриття</strong>, відповідно <strong>закриття</"
+"strong>."
 
 #: inhouse/historic/templates/historic/index.html:89
 msgid "This is a BETA software"
-msgstr ""
+msgstr "Це бета-версія програми"
 
 #: inhouse/historic/templates/historic/index.html:90
 msgid "Changes and bug fixes are deployed on a daily basis."
-msgstr ""
+msgstr "Зміни й виправлення помилок розгортаються щодня."
 
 #: inhouse/historic/templates/historic/index.html:92
 msgid ""
 "After you get confirmation that bugs which have affected your data have been "
 "fixed, click below to start from scratch."
 msgstr ""
+"Коли отримаєш підтвердження, що помилки, які вплинули на твої дані, "
+"виправлено, натисни нижче, щоб почати з нуля."
 
 #: inhouse/historic/templates/historic/index.html:97
 msgid "Reset"
-msgstr ""
+msgstr "Скинути"
 
 #: inhouse/historic/templates/historic/index.html:110
 msgid "Show total value without NFTs"
-msgstr ""
+msgstr "Показати загальну вартість без NFT"
 
 #: inhouse/historic/templates/historic/index.html:112
 msgid "Total without NFTs"
-msgstr ""
+msgstr "Разом без NFT"
 
 #: inhouse/historic/templates/historic/processing.html:18
 #, python-format
 msgid "%(address)s total"
-msgstr ""
+msgstr "Підсумок %(address)s"
 
 #: inhouse/historic/views.py:21
 #, python-format
@@ -730,41 +791,45 @@ msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
 "tier</a> allows you to evaluate historic data for up to %s address(es)."
 msgstr ""
+"Твій <a href='/subscriptions/' target='_blank' rel='noopener'>рівень "
+"підписки</a> дозволяє оцінювати історичні дані до %s адрес(и)."
 
 #: inhouse/historic/views.py:26
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
 "address(es)."
-msgstr ""
+msgstr "Твій рівень підписки дозволяє оцінювати історичні дані до %s адрес(и)."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
 msgstr ""
+"Не вдалося завантажити цю групу. Закрий і відкрий її знову, щоб повторити "
+"спробу."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group holds no NFTs on this page."
-msgstr ""
+msgstr "У цій групі немає NFT на цій сторінці."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:11
 msgid "Some of this group's collections could not be loaded."
-msgstr ""
+msgstr "Деякі колекції цієї групи не вдалося завантажити."
 
 #: inhouse/pnl/display.py:32
 msgid "Deposit"
-msgstr ""
+msgstr "Депозит"
 
 #: inhouse/pnl/display.py:33
 msgid "Withdrawal"
-msgstr ""
+msgstr "Виведення"
 
 #: inhouse/pnl/display.py:34
 msgid "Swap"
-msgstr ""
+msgstr "Обмін"
 
 #: inhouse/pnl/display.py:35
 msgid "Swap (no price)"
-msgstr ""
+msgstr "Обмін (без ціни)"
 
 #: inhouse/pnl/display.py:36 inhouse/pnl/templates/pnl/_row.html:9
 #: inhouse/pnl/templates/pnl/_table.html:27
@@ -772,133 +837,135 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:79
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Income"
-msgstr ""
+msgstr "Дохід"
 
 #: inhouse/pnl/display.py:37 inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Cost"
-msgstr ""
+msgstr "Витрата"
 
 #: inhouse/pnl/display.py:38
 msgid "Fee"
-msgstr ""
+msgstr "Комісія"
 
 #: inhouse/pnl/display.py:39
 msgid "Liquidity added"
-msgstr ""
+msgstr "Додано ліквідність"
 
 #: inhouse/pnl/display.py:40
 msgid "Liquidity removed"
-msgstr ""
+msgstr "Вилучено ліквідність"
 
 #: inhouse/pnl/display.py:41
 msgid "Deposited in dApp"
-msgstr ""
+msgstr "Депоновано в dApp"
 
 #: inhouse/pnl/display.py:42
 msgid "Withdrawn from dApp"
-msgstr ""
+msgstr "Виведено з dApp"
 
 #: inhouse/pnl/display.py:43
 msgid "To your other wallet"
-msgstr ""
+msgstr "На твій інший гаманець"
 
 #: inhouse/pnl/display.py:44
 msgid "From your other wallet"
-msgstr ""
+msgstr "З твого іншого гаманця"
 
 #: inhouse/pnl/display.py:48
 msgid "Break-even"
-msgstr ""
+msgstr "Беззбитковість"
 
 #: inhouse/pnl/display.py:243 inhouse/pnl/display.py:291
 #, python-format
 msgid "LP token %(asset)s"
-msgstr ""
+msgstr "LP-токен %(asset)s"
 
 #: inhouse/pnl/display.py:351
 msgid "Holdings without a current price"
-msgstr ""
+msgstr "Активи без поточної ціни"
 
 #: inhouse/pnl/display.py:352
 msgid "Left out of value and unrealized; the amount is their cost."
-msgstr ""
+msgstr "Не входять у вартість і нереалізоване; сума — їхня собівартість."
 
 #: inhouse/pnl/display.py:356
 msgid "LP token without a pool price"
-msgstr ""
+msgstr "LP-токен без ціни пулу"
 
 #: inhouse/pnl/display.py:358
 msgid "No current price"
-msgstr ""
+msgstr "Немає поточної ціни"
 
 #: inhouse/pnl/display.py:365
 msgid "Sold beyond the known history"
-msgstr ""
+msgstr "Продано понад відому історію"
 
 #: inhouse/pnl/display.py:367
 msgid ""
 "Their cost is unknown, so these sales are left out of realized; the amount "
 "is what they fetched."
 msgstr ""
+"Їхня собівартість невідома, тож ці продажі не входять у реалізоване; сума — "
+"те, що вони дали."
 
 #: inhouse/pnl/display.py:373
 #, python-format
 msgid "%(quantity)s units"
-msgstr ""
+msgstr "%(quantity)s од."
 
 #: inhouse/pnl/display.py:381
 msgid "Events without a price"
-msgstr ""
+msgstr "Події без ціни"
 
 #: inhouse/pnl/display.py:382
 msgid "Each counts as zero; open the asset to see which."
-msgstr ""
+msgstr "Кожна рахується як нуль; відкрий токен, щоб побачити які."
 
 #: inhouse/pnl/display.py:386
 #, python-format
 msgid "%(count)s event"
 msgid_plural "%(count)s events"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(count)s подія"
+msgstr[1] "%(count)s події"
+msgstr[2] "%(count)s подій"
+msgstr[3] "%(count)s події"
 
 #: inhouse/pnl/models.py:65
 msgid "Comma (,)"
-msgstr ""
+msgstr "Кома (,)"
 
 #: inhouse/pnl/models.py:66
 msgid "Semicolon (;)"
-msgstr ""
+msgstr "Крапка з комою (;)"
 
 #: inhouse/pnl/models.py:67
 msgid "Tab"
-msgstr ""
+msgstr "Табуляція"
 
 #: inhouse/pnl/models.py:70
 msgid "Average cost"
-msgstr ""
+msgstr "Середня собівартість"
 
 #: inhouse/pnl/models.py:71
 msgid "FIFO (first in, first out)"
-msgstr ""
+msgstr "FIFO (перший прийшов, перший пішов)"
 
 #: inhouse/pnl/models.py:72
 msgid "LIFO (last in, first out)"
-msgstr ""
+msgstr "LIFO (останній прийшов, перший пішов)"
 
 #: inhouse/pnl/models.py:73
 msgid "HIFO (highest cost out first)"
-msgstr ""
+msgstr "HIFO (найдорожчий іде першим)"
 
 #: inhouse/pnl/models.py:75
 msgid "US Letter"
-msgstr ""
+msgstr "US Letter"
 
 #: inhouse/pnl/models.py:173
 msgid "Deposit cost"
-msgstr ""
+msgstr "Собівартість депозиту"
 
 #: inhouse/pnl/models.py:173 inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:14
@@ -907,34 +974,34 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:128
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Value"
-msgstr ""
+msgstr "Вартість"
 
 #: inhouse/pnl/models.py:173
 msgid "Wallet"
-msgstr ""
+msgstr "Гаманець"
 
 #: inhouse/pnl/templates/pnl/_alert.html:2
 #, python-format
 msgid "Alert set: %(direction)s %(threshold)s %(unit)s."
-msgstr ""
+msgstr "Алерт створено: %(direction)s %(threshold)s %(unit)s."
 
 #: inhouse/pnl/templates/pnl/_alert.html:2
 msgid "Manage alerts"
-msgstr ""
+msgstr "Керувати алертами"
 
 #: inhouse/pnl/templates/pnl/_asset.html:3
 msgid "Back to the table"
-msgstr ""
+msgstr "Назад до таблиці"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:11
 msgid "Date"
-msgstr ""
+msgstr "Дата"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:12
 msgid "Event"
-msgstr ""
+msgstr "Подія"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:13
@@ -943,7 +1010,7 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:76
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Quantity"
-msgstr ""
+msgstr "Кількість"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:16
@@ -953,117 +1020,125 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:78
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Realized"
-msgstr ""
+msgstr "Реалізовано"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:17
 msgid "Transaction"
-msgstr ""
+msgstr "Транзакція"
 
 #: inhouse/pnl/templates/pnl/_asset.html:12
 msgid "no price"
-msgstr ""
+msgstr "без ціни"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 #, python-format
 msgid "Set by you on %(date)s"
-msgstr ""
+msgstr "Встановлено тобою %(date)s"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 #, python-format
 msgid "you paid %(amount)s %(currency)s"
-msgstr ""
+msgstr "ти заплатив %(amount)s %(currency)s"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid ""
 "What you paid for this deposit in total, instead of its market value on "
 "arrival"
 msgstr ""
+"Скільки ти загалом заплатив за цей депозит, замість його ринкової вартості "
+"на момент надходження"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Set cost"
-msgstr ""
+msgstr "Встановити собівартість"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Change cost"
-msgstr ""
+msgstr "Змінити собівартість"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Paid in total"
-msgstr ""
+msgstr "Сплачено загалом"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Remove your cost"
-msgstr ""
+msgstr "Видалити свою собівартість"
 
 #: inhouse/pnl/templates/pnl/_asset.html:20
 msgid "No events."
-msgstr ""
+msgstr "Подій немає."
 
 #: inhouse/pnl/templates/pnl/_chart.html:4
 msgid "Profit and loss over time"
-msgstr ""
+msgstr "Прибуток і збиток у часі"
 
 #: inhouse/pnl/templates/pnl/_chart.html:7
 #, python-format
 msgid "Cumulative profit and loss from %(start)s to %(end)s, now %(last)s"
-msgstr ""
+msgstr "Накопичений прибуток і збиток з %(start)s по %(end)s, зараз %(last)s"
 
 #: inhouse/pnl/templates/pnl/_chart.html:13
 #, python-format
 msgid "high %(high)s, low %(low)s"
-msgstr ""
+msgstr "максимум %(high)s, мінімум %(low)s"
 
 #: inhouse/pnl/templates/pnl/_chart.html:14
 #, python-format
 msgid "Largest fall: %(amount)s, from %(start)s to %(end)s."
-msgstr ""
+msgstr "Найбільше падіння: %(amount)s, з %(start)s по %(end)s."
 
 #: inhouse/pnl/templates/pnl/_chart.html:15
 msgid ""
 "Holdings without a price at a point count for nothing there, so the line can "
 "dip where prices are missing."
 msgstr ""
+"Активи без ціни в певний момент у цій точці нічого не важать, тож лінія може "
+"опускатися там, де бракує цін."
 
 #: inhouse/pnl/templates/pnl/_chart_wait.html:2
 msgid "The profit and loss chart could not be loaded just now."
-msgstr ""
+msgstr "Зараз не вдалося завантажити графік прибутку і збитку."
 
 #: inhouse/pnl/templates/pnl/_chart_wait.html:4
 msgid "Drawing profit and loss over time…"
-msgstr ""
+msgstr "Побудова прибутку і збитку в часі…"
 
 #: inhouse/pnl/templates/pnl/_evaluating.html:2
 msgid ""
 "Working out profit and loss for every asset. This runs in the background and "
 "can take a minute or two for large bundles."
 msgstr ""
+"Розрахунок прибутку і збитку кожного токена. Це виконується у фоні й для "
+"великих груп може тривати хвилину-дві."
 
 #: inhouse/pnl/templates/pnl/_override_form.html:3
 #: inhouse/pnl/templates/pnl/index.html:16
 msgid "Currency"
-msgstr ""
+msgstr "Валюта"
 
 #: inhouse/pnl/templates/pnl/_override_form.html:3
 #: inhouse/pnl/templates/pnl/_settings_form.html:41
 msgid "Save"
-msgstr ""
+msgstr "Зберегти"
 
 #: inhouse/pnl/templates/pnl/_pricing.html:2
 msgid ""
 "Pricing every transaction at the time it happened. This runs in the "
 "background and can take a few minutes the first time."
 msgstr ""
+"Оцінювання кожної транзакції на момент, коли вона відбулася. Це виконується "
+"у фоні й першого разу може тривати кілька хвилин."
 
 #: inhouse/pnl/templates/pnl/_pricing.html:4
 #, python-format
 msgid "All %(total)s assets priced, finishing"
-msgstr ""
+msgstr "Усі %(total)s токенів оцінено; завершення"
 
 #: inhouse/pnl/templates/pnl/_pricing.html:4
 #, python-format
 msgid "%(done)s of %(total)s assets priced"
-msgstr ""
+msgstr "Оцінено %(done)s з %(total)s токенів"
 
 #: inhouse/pnl/templates/pnl/_process.html:5
 #, python-format
@@ -1074,148 +1149,168 @@ msgid_plural ""
 "Your tier allows profit and loss for %(counter)s addresses across all "
 "bundles, and %(used)s are in use. Remove a bundle to make room:"
 msgstr[0] ""
+"Твій рівень дозволяє прибуток і збиток для %(counter)s адреси в усіх групах, "
+"і %(used)s використовуються. Видали групу, щоб звільнити місце:"
 msgstr[1] ""
+"Твій рівень дозволяє прибуток і збиток для %(counter)s адрес в усіх групах, "
+"і %(used)s використовуються. Видали групу, щоб звільнити місце:"
 msgstr[2] ""
+"Твій рівень дозволяє прибуток і збиток для %(counter)s адрес в усіх групах, "
+"і %(used)s використовуються. Видали групу, щоб звільнити місце:"
 msgstr[3] ""
+"Твій рівень дозволяє прибуток і збиток для %(counter)s адреси в усіх групах, "
+"і %(used)s використовуються. Видали групу, щоб звільнити місце:"
 
 #: inhouse/pnl/templates/pnl/_process.html:13
 #: inhouse/pnl/templates/pnl/_wallets.html:9
 msgid "Remove"
-msgstr ""
+msgstr "Видалити"
 
 #: inhouse/pnl/templates/pnl/_process.html:18
 msgid ""
 "Profit and loss needs every transaction of these addresses processed once."
 msgstr ""
+"Прибуток і збиток потребують одноразової обробки кожної транзакції цих адрес."
 
 #: inhouse/pnl/templates/pnl/_process.html:18
 msgid "Profit and loss needs every transaction of this address processed once."
 msgstr ""
+"Прибуток і збиток потребують одноразової обробки кожної транзакції цієї "
+"адреси."
 
 #: inhouse/pnl/templates/pnl/_progress.html:3
 msgid ""
 "Processing every transaction. The first run for an address can take from "
 "minutes to hours; you can leave this page and come back."
 msgstr ""
+"Обробка кожної транзакції. Першого разу для адреси це може тривати від "
+"хвилин до годин; можеш покинути сторінку й повернутися."
 
 #: inhouse/pnl/templates/pnl/_progress.html:6
 msgid "Bundle"
-msgstr ""
+msgstr "Група"
 
 #: inhouse/pnl/templates/pnl/_removed.html:1
 #, python-format
 msgid "Removed %(bundle)s."
-msgstr ""
+msgstr "%(bundle)s видалено."
 
 #: inhouse/pnl/templates/pnl/_report.html:4
 msgid "Download PDF report"
-msgstr ""
+msgstr "Завантажити PDF-звіт"
 
 #: inhouse/pnl/templates/pnl/_report.html:5
 msgid "Ready, with every asset in full."
-msgstr ""
+msgstr "Готово, з кожним токеном повністю."
 
 #: inhouse/pnl/templates/pnl/_report.html:5
 msgid "Ready."
-msgstr ""
+msgstr "Готово."
 
 #: inhouse/pnl/templates/pnl/_report.html:8
 msgid "Checking the PDF report…"
-msgstr ""
+msgstr "Перевірка PDF-звіту…"
 
 #: inhouse/pnl/templates/pnl/_report.html:10
 msgid ""
 "Preparing the PDF report with every asset in full. A large bundle can take a "
 "few minutes; you can leave this page and prepare it again later."
 msgstr ""
+"Підготовка PDF-звіту з кожним токеном повністю. Велика група може зайняти "
+"кілька хвилин; можеш покинути сторінку й підготувати його знову пізніше."
 
 #: inhouse/pnl/templates/pnl/_report.html:10
 msgid ""
 "Preparing the PDF report. A large bundle can take a few minutes; you can "
 "leave this page and prepare it again later."
 msgstr ""
+"Підготовка PDF-звіту. Велика група може зайняти кілька хвилин; можеш "
+"покинути сторінку й підготувати його знову пізніше."
 
 #: inhouse/pnl/templates/pnl/_report.html:13
 msgid "Prepare PDF report"
-msgstr ""
+msgstr "Підготувати PDF-звіт"
 
 #: inhouse/pnl/templates/pnl/_report.html:14
 msgid "Every asset in full, also those sold out or without a price"
-msgstr ""
+msgstr "Кожен токен повністю, зокрема повністю продані чи без ціни"
 
 #: inhouse/pnl/templates/pnl/_report.html:16
 msgid "The report could not be prepared just now; try again in a moment."
-msgstr ""
+msgstr "Зараз не вдалося підготувати звіт; спробуй ще раз за мить."
 
 #: inhouse/pnl/templates/pnl/_report.html:16
 msgid ""
 "The figures are being updated; prepare the report once the new ones show."
-msgstr ""
+msgstr "Цифри оновлюються; підготуй звіт, коли з'являться нові."
 
 #: inhouse/pnl/templates/pnl/_report_badge.html:2
 msgid "PDF ready"
-msgstr ""
+msgstr "PDF готовий"
 
 #: inhouse/pnl/templates/pnl/_report_badge.html:2
 msgid "Preparing PDF"
-msgstr ""
+msgstr "Підготовка PDF"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid ""
 "Sold beyond the known history, or an acquisition, income or cost without a "
 "price"
-msgstr ""
+msgstr "Продано понад відому історію або придбання, дохід чи витрата без ціни"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "incomplete"
-msgstr ""
+msgstr "неповний"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "no market"
-msgstr ""
+msgstr "без ринку"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 #, python-format
 msgid "Selling the whole holding would fetch less than 80%% of its spot value"
-msgstr ""
+msgstr "Продаж усього активу дав би менше 80%% його спотової вартості"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "illiquid"
-msgstr ""
+msgstr "неліквідний"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid ""
 "NFT valued at its ASA Stats appraisal, capped by your lowest active listing"
 msgstr ""
+"NFT оцінено за оцінкою ASA Stats, обмеженою твоїм найнижчим активним "
+"оголошенням"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "appraised"
-msgstr ""
+msgstr "оцінено"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 #, python-format
 msgid "Valued at the value you set: %(amount)s %(currency)s per unit"
 msgstr ""
+"Оцінено за встановленою тобою вартістю: %(amount)s %(currency)s за одиницю"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "set by you"
-msgstr ""
+msgstr "встановлено тобою"
 
 #: inhouse/pnl/templates/pnl/_row.html:4
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Avg cost"
-msgstr ""
+msgstr "Середня собівартість"
 
 #: inhouse/pnl/templates/pnl/_row.html:5
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Price"
-msgstr ""
+msgstr "Ціна"
 
 #: inhouse/pnl/templates/pnl/_row.html:7
 #: inhouse/pnl/templates/pnl/_table.html:26
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Unrealized"
-msgstr ""
+msgstr "Нереалізоване"
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
@@ -1223,22 +1318,27 @@ msgid ""
 "Rewards paid by the farms and staking this asset was in, in %(paid_in)s: "
 "open those assets for the reward events. Already counted as their income."
 msgstr ""
+"Винагороди, виплачені фермами й стейкінгом, де був цей токен, у %(paid_in)s: "
+"відкрий ці токени, щоб побачити події винагород. Вони вже враховані як їхній "
+"дохід."
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 msgid ""
 "Rewards paid by the farms and staking this asset was in. Already counted as "
 "their income."
 msgstr ""
+"Винагороди, виплачені фермами й стейкінгом, де був цей токен. Вони вже "
+"враховані як їхній дохід."
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
 msgid "farm yield %(income)s, %(unpriced)s without a price"
-msgstr ""
+msgstr "дохід ферм %(income)s, %(unpriced)s без ціни"
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
 msgid "farm yield %(income)s"
-msgstr ""
+msgstr "дохід ферм %(income)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:10
 #: inhouse/pnl/templates/pnl/_table.html:110
@@ -1246,114 +1346,117 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:115
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Return"
-msgstr ""
+msgstr "Дохідність"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 #: inhouse/pnl/templates/pnl/_table.html:141
 msgid "vs holding"
-msgstr ""
+msgstr "проти утримання"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 msgid "Fees earned since adding liquidity, and the rest: price divergence"
 msgstr ""
+"Комісії, зароблені від додавання ліквідності, а решта — розбіжність цін"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 #, python-format
 msgid "fees %(fees)s · divergence %(divergence)s"
-msgstr ""
+msgstr "комісії %(fees)s · розбіжність %(divergence)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:13
 msgid "Price alert from your average cost"
-msgstr ""
+msgstr "Ціновий алерт від твоєї середньої собівартості"
 
 #: inhouse/pnl/templates/pnl/_row.html:13
 msgid "Alert"
-msgstr ""
+msgstr "Алерт"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid ""
 "Your own value for one whole unit, used while the asset has no market price"
 msgstr ""
+"Твоя власна вартість цілої одиниці, що використовується, поки токен не має "
+"ринкової ціни"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Set value"
-msgstr ""
+msgstr "Встановити вартість"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Your value"
-msgstr ""
+msgstr "Твоя вартість"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Per unit"
-msgstr ""
+msgstr "За одиницю"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Remove your value"
-msgstr ""
+msgstr "Видалити свою вартість"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Show this asset in the table again"
-msgstr ""
+msgstr "Знову показати цей токен у таблиці"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Hide this asset from the table; it still counts in the totals"
-msgstr ""
+msgstr "Приховати цей токен з таблиці; він і далі враховується в підсумках"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Show again"
-msgstr ""
+msgstr "Показати"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Hide"
-msgstr ""
+msgstr "Приховати"
 
 #: inhouse/pnl/templates/pnl/_row_hidden.html:4
 #, python-format
 msgid "%(label)s is hidden; it still counts in the totals."
-msgstr ""
+msgstr "%(label)s приховано; він і далі враховується в підсумках."
 
 #: inhouse/pnl/templates/pnl/_row_hidden.html:7
 msgid "Undo"
-msgstr ""
+msgstr "Скасувати"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:5
 #: inhouse/pnl/templates/pnl/_table.html:30
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:77
 msgid "Cost basis"
-msgstr ""
+msgstr "Собівартість"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:6
 msgid "Method"
-msgstr ""
+msgstr "Метод"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:15
 msgid "NFTs"
-msgstr ""
+msgstr "NFT"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:17
 msgid "Value held NFTs at their ASA Stats appraisal"
-msgstr ""
+msgstr "Оцінювати NFT, які ти маєш, за оцінкою ASA Stats"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:22
 msgid "PDF report"
-msgstr ""
+msgstr "PDF-звіт"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:23
 msgid "Page size"
-msgstr ""
+msgstr "Розмір сторінки"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:32
 msgid "CSV export"
-msgstr ""
+msgstr "Експорт CSV"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:33
 msgid "Separator"
-msgstr ""
+msgstr "Роздільник"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:42
 msgid "Saved."
-msgstr ""
+msgstr "Збережено."
 
 #: inhouse/pnl/templates/pnl/_table.html:3
 #, python-format
@@ -1361,6 +1464,8 @@ msgid ""
 "The figures below are from transactions processed <time "
 "datetime=\"%(processed_iso)s\" data-local-time>%(processed_at)s</time>."
 msgstr ""
+"Цифри нижче отримано з транзакцій, оброблених <time "
+"datetime=\"%(processed_iso)s\" data-local-time>%(processed_at)s</time>."
 
 #: inhouse/pnl/templates/pnl/_table.html:3
 #, python-format
@@ -1368,84 +1473,91 @@ msgid ""
 "Transactions processed <time datetime=\"%(processed_iso)s\" data-local-"
 "time>%(processed_at)s</time>."
 msgstr ""
+"Транзакції оброблено <time datetime=\"%(processed_iso)s\" data-local-"
+"time>%(processed_at)s</time>."
 
 #: inhouse/pnl/templates/pnl/_table.html:4
 msgid ""
 "Process new transactions; these figures stay until the new ones are ready"
 msgstr ""
+"Обробити нові транзакції; ці цифри залишаються, доки не будуть готові нові"
 
 #: inhouse/pnl/templates/pnl/_table.html:13
 #, python-format
 msgid "Value %(start)s → %(end)s, money added or withdrawn %(flows)s."
-msgstr ""
+msgstr "Вартість %(start)s → %(end)s, додано чи виведено гроші %(flows)s."
 
 #: inhouse/pnl/templates/pnl/_table.html:14
 #, python-format
 msgid "%(counter)s holding without a price at one end of the period."
 msgid_plural "%(counter)s holdings without a price at one end of the period."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(counter)s актив без ціни на одному з кінців періоду."
+msgstr[1] "%(counter)s активи без ціни на одному з кінців періоду."
+msgstr[2] "%(counter)s активів без ціни на одному з кінців періоду."
+msgstr[3] "%(counter)s активу без ціни на одному з кінців періоду."
 
 #: inhouse/pnl/templates/pnl/_table.html:19
 msgid "Total profit and loss"
-msgstr ""
+msgstr "Загальний прибуток і збиток"
 
 #: inhouse/pnl/templates/pnl/_table.html:21
 msgid ""
 "Profit and loss against the cost of everything acquired, each swap counting "
 "again"
 msgstr ""
+"Прибуток і збиток відносно собівартості всього придбаного, з повторним "
+"урахуванням кожного обміну"
 
 #: inhouse/pnl/templates/pnl/_table.html:21
 #, python-format
 msgid "%(return)s of all purchases"
-msgstr ""
+msgstr "%(return)s від усіх купівель"
 
 #: inhouse/pnl/templates/pnl/_table.html:22
 msgid ""
 "Profit and loss against what was brought in from outside this bundle, at its "
 "value on arrival, minus what was sent out"
 msgstr ""
+"Прибуток і збиток відносно того, що надійшло ззовні цієї групи за вартістю "
+"на момент надходження, мінус те, що вийшло"
 
 #: inhouse/pnl/templates/pnl/_table.html:22
 #, python-format
 msgid "%(return)s of %(brought_in)s net brought in"
-msgstr ""
+msgstr "%(return)s від %(brought_in)s чистого надходження"
 
 #: inhouse/pnl/templates/pnl/_table.html:22
 #, python-format
 msgid "Net brought in %(brought_in)s"
-msgstr ""
+msgstr "Чисте надходження %(brought_in)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:28
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:80
 msgid "Costs and fees"
-msgstr ""
+msgstr "Витрати й комісії"
 
 #: inhouse/pnl/templates/pnl/_table.html:29
 msgid "Current value"
-msgstr ""
+msgstr "Поточна вартість"
 
 #: inhouse/pnl/templates/pnl/_table.html:38
 #, python-format
 msgid "%(counter)s asset sold beyond the known history."
 msgid_plural "%(counter)s assets sold beyond the known history."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(counter)s токен продано понад відому історію."
+msgstr[1] "%(counter)s токени продано понад відому історію."
+msgstr[2] "%(counter)s токенів продано понад відому історію."
+msgstr[3] "%(counter)s токена продано понад відому історію."
 
 #: inhouse/pnl/templates/pnl/_table.html:39
 #, python-format
 msgid "%(counter)s event without a price."
 msgid_plural "%(counter)s events without a price."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(counter)s подія без ціни."
+msgstr[1] "%(counter)s події без ціни."
+msgstr[2] "%(counter)s подій без ціни."
+msgstr[3] "%(counter)s події без ціни."
 
 #: inhouse/pnl/templates/pnl/_table.html:40
 #, python-format
@@ -1456,32 +1568,41 @@ msgid_plural ""
 "%(counter)s holdings without a current price (cost %(cost)s), left out of "
 "value and unrealized."
 msgstr[0] ""
+"%(counter)s актив без поточної ціни (собівартість %(cost)s), не входить у "
+"вартість і нереалізоване."
 msgstr[1] ""
+"%(counter)s активи без поточної ціни (собівартість %(cost)s), не входять у "
+"вартість і нереалізоване."
 msgstr[2] ""
+"%(counter)s активів без поточної ціни (собівартість %(cost)s), не входять у "
+"вартість і нереалізоване."
 msgstr[3] ""
+"%(counter)s активу без поточної ціни (собівартість %(cost)s), не входять у "
+"вартість і нереалізоване."
 
 #: inhouse/pnl/templates/pnl/_table.html:41
 msgid "Rows marked <span class=\"pnl-badge\">incomplete</span> are affected."
 msgstr ""
+"Це стосується рядків, позначених <span class=\"pnl-badge\">неповний</span>."
 
 #: inhouse/pnl/templates/pnl/_table.html:45
 msgid "Show the affected assets"
-msgstr ""
+msgstr "Показати зачеплені токени"
 
 #: inhouse/pnl/templates/pnl/_table.html:54
 msgid "Issue"
-msgstr ""
+msgstr "Проблема"
 
 #: inhouse/pnl/templates/pnl/_table.html:55
 #: inhouse/swapcore/templates/swap/_panel.html:58
 msgid "Amount"
-msgstr ""
+msgstr "Сума"
 
 #: inhouse/pnl/templates/pnl/_table.html:60
 #: inhouse/pnl/templates/pnl/_table.html:85
 #, python-format
 msgid "And %(more)s more, smaller."
-msgstr ""
+msgstr "І ще %(more)s, менших."
 
 #: inhouse/pnl/templates/pnl/_table.html:65
 #, python-format
@@ -1492,9 +1613,17 @@ msgid_plural ""
 "%(counter)s of your own figures are not used: the asset now has a market "
 "price or is no longer held, or the deposit is no longer found."
 msgstr[0] ""
+"%(counter)s з твоїх власних цифр не використовується: токен тепер має "
+"ринкову ціну чи вже не утримується, або депозит більше не знайдено."
 msgstr[1] ""
+"%(counter)s з твоїх власних цифр не використовуються: токен тепер має "
+"ринкову ціну чи вже не утримується, або депозит більше не знайдено."
 msgstr[2] ""
+"%(counter)s з твоїх власних цифр не використовуються: токен тепер має "
+"ринкову ціну чи вже не утримується, або депозит більше не знайдено."
 msgstr[3] ""
+"%(counter)s з твоїх власних цифр не використовуються: токен тепер має "
+"ринкову ціну чи вже не утримується, або депозит більше не знайдено."
 
 #: inhouse/pnl/templates/pnl/_table.html:68
 #, python-format
@@ -1505,9 +1634,17 @@ msgid_plural ""
 "What changed when the history was processed again: %(counter)s assets, "
 "realized %(realized)s, cost basis %(cost)s"
 msgstr[0] ""
+"Що змінила повторна обробка історії: %(counter)s токен, реалізовано "
+"%(realized)s, собівартість %(cost)s"
 msgstr[1] ""
+"Що змінила повторна обробка історії: %(counter)s токени, реалізовано "
+"%(realized)s, собівартість %(cost)s"
 msgstr[2] ""
+"Що змінила повторна обробка історії: %(counter)s токенів, реалізовано "
+"%(realized)s, собівартість %(cost)s"
 msgstr[3] ""
+"Що змінила повторна обробка історії: %(counter)s токена, реалізовано "
+"%(realized)s, собівартість %(cost)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:69
 #, python-format
@@ -1516,12 +1653,17 @@ msgid ""
 "time>%(since)s</time>, classified or priced differently this time. Market "
 "moves and new transactions are not counted here."
 msgstr ""
+"Транзакції до <time datetime=\"%(since_iso)s\" data-local-time>%(since)s</"
+"time>, цього разу класифіковані чи оцінені інакше. Рухи ринку й нові "
+"транзакції тут не враховуються."
 
 #: inhouse/pnl/templates/pnl/_table.html:89
 msgid ""
 "Holdings valued at what selling each would fetch from its pools now (MVE); "
 "ALGO and LP tokens at spot."
 msgstr ""
+"Активи оцінено за тим, що зараз дав би продаж кожного в його пулах (MVE); "
+"ALGO і LP-токени — за спотовою ціною."
 
 #: inhouse/pnl/templates/pnl/_table.html:92
 #, python-format
@@ -1534,15 +1676,29 @@ msgid_plural ""
 "illiquid\">illiquid</span> would fetch less than 80%% of their spot value if "
 "sold."
 msgstr[0] ""
+"%(counter)s актив із позначкою <span class=\"pnl-badge pnl-badge-"
+"illiquid\">неліквідний</span> у разі продажу дав би менше 80%% своєї "
+"спотової вартості."
 msgstr[1] ""
+"%(counter)s активи з позначкою <span class=\"pnl-badge pnl-badge-"
+"illiquid\">неліквідний</span> у разі продажу дали б менше 80%% своєї "
+"спотової вартості."
 msgstr[2] ""
+"%(counter)s активів із позначкою <span class=\"pnl-badge pnl-badge-"
+"illiquid\">неліквідний</span> у разі продажу дали б менше 80%% своєї "
+"спотової вартості."
 msgstr[3] ""
+"%(counter)s активу з позначкою <span class=\"pnl-badge pnl-badge-"
+"illiquid\">неліквідний</span> у разі продажу дали б менше 80%% своєї "
+"спотової вартості."
 
 #: inhouse/pnl/templates/pnl/_table.html:95
 msgid ""
 "NFTs are not valued, as chosen in Settings: they count as held without a "
 "current price."
 msgstr ""
+"NFT не оцінюються відповідно до вибору в налаштуваннях: вони рахуються як "
+"активи без поточної ціни."
 
 #: inhouse/pnl/templates/pnl/_table.html:98
 #, python-format
@@ -1551,6 +1707,9 @@ msgid ""
 "muted\">appraised</span>, at their ASA Stats appraisal capped by your lowest "
 "active listing. The chart has no NFT values over time and leaves them out."
 msgstr ""
+"%(value)s вартості — це NFT із позначкою <span class=\"pnl-badge pnl-badge-"
+"muted\">оцінено</span>, за оцінкою ASA Stats, обмеженою твоїм найнижчим "
+"активним оголошенням. Графік не має вартості NFT у часі й пропускає їх."
 
 #: inhouse/pnl/templates/pnl/_table.html:101
 #, python-format
@@ -1561,35 +1720,43 @@ msgid_plural ""
 "%(counter)s assets never had a market price, usually unsolicited tokens; "
 "they are listed last and count for nothing."
 msgstr[0] ""
+"%(counter)s токен ніколи не мав ринкової ціни, зазвичай це непроханий токен; "
+"він показаний останнім і не враховується."
 msgstr[1] ""
+"%(counter)s токени ніколи не мали ринкової ціни, зазвичай це непрохані "
+"токени; вони показані останніми й не враховуються."
 msgstr[2] ""
+"%(counter)s токенів ніколи не мали ринкової ціни, зазвичай це непрохані "
+"токени; вони показані останніми й не враховуються."
 msgstr[3] ""
+"%(counter)s токена ніколи не мали ринкової ціни, зазвичай це непрохані "
+"токени; вони показані останніми й не враховуються."
 
 #: inhouse/pnl/templates/pnl/_table.html:103
 msgid "How these figures are made"
-msgstr ""
+msgstr "Як розраховуються ці цифри"
 
 #: inhouse/pnl/templates/pnl/_table.html:108
 msgid "Winners and losers"
-msgstr ""
+msgstr "Переможці й аутсайдери"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Gained most"
-msgstr ""
+msgstr "Найбільший прибуток"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 #: inhouse/pnl/templates/pnl/_table.html:114
 #: inhouse/pnl/templates/pnl/_table.html:115
 msgid "Total"
-msgstr ""
+msgstr "Разом"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Lost most"
-msgstr ""
+msgstr "Найбільший збиток"
 
 #: inhouse/pnl/templates/pnl/_table.html:122
 msgid "Concentration"
-msgstr ""
+msgstr "Концентрація"
 
 #: inhouse/pnl/templates/pnl/_table.html:123
 #, python-format
@@ -1597,102 +1764,120 @@ msgid ""
 "The %(counter)s largest holding makes up %(share)s of the current value."
 msgid_plural ""
 "The %(counter)s largest holdings make up %(share)s of the current value."
-msgstr[0] ""
+msgstr[0] "Найбільший %(counter)s актив становить %(share)s поточної вартості."
 msgstr[1] ""
+"Найбільші %(counter)s активи становлять %(share)s поточної вартості."
 msgstr[2] ""
+"Найбільші %(counter)s активів становлять %(share)s поточної вартості."
 msgstr[3] ""
+"Найбільші %(counter)s активу становлять %(share)s поточної вартості."
 
 #: inhouse/pnl/templates/pnl/_table.html:125
 msgid "Holding"
-msgstr ""
+msgstr "Актив"
 
 #: inhouse/pnl/templates/pnl/_table.html:125
 #: inhouse/pnl/templates/pnl/_table.html:128
 msgid "Share"
-msgstr ""
+msgstr "Частка"
 
 #: inhouse/pnl/templates/pnl/_table.html:141
 msgid "LP position now, against holding the tokens it was made of"
 msgstr ""
+"LP-позиція зараз порівняно з утриманням токенів, з яких вона складається"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s held without a current price"
 msgid_plural "Show %(counter)s held without a current price"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Показати %(counter)s без поточної ціни"
+msgstr[1] "Показати %(counter)s без поточної ціни"
+msgstr[2] "Показати %(counter)s без поточної ціни"
+msgstr[3] "Показати %(counter)s без поточної ціни"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s sold out or without a market"
 msgid_plural "Show %(counter)s sold out or without a market"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Показати %(counter)s проданий або без ринку"
+msgstr[1] "Показати %(counter)s продані або без ринку"
+msgstr[2] "Показати %(counter)s проданих або без ринку"
+msgstr[3] "Показати %(counter)s проданого або без ринку"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s hidden by you"
 msgid_plural "Show %(counter)s hidden by you"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Показати %(counter)s прихований тобою"
+msgstr[1] "Показати %(counter)s приховані тобою"
+msgstr[2] "Показати %(counter)s прихованих тобою"
+msgstr[3] "Показати %(counter)s прихованого тобою"
 
 #: inhouse/pnl/templates/pnl/_table.html:156
 msgid "Assets you hide still count in the totals."
-msgstr ""
+msgstr "Токени, які ти приховуєш, і далі враховуються в підсумках."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "First in, first out: a sale uses the cost of the oldest units still held; "
 "Avg cost is that of the units held now."
 msgstr ""
+"Перший прийшов — перший пішов: продаж використовує собівартість найстаріших "
+"одиниць, що ще утримуються; середня собівартість — собівартість одиниць, які "
+"є зараз."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "Last in, first out: a sale uses the cost of the newest units still held; Avg "
 "cost is that of the units held now."
 msgstr ""
+"Останній прийшов — перший пішов: продаж використовує собівартість найновіших "
+"одиниць, що ще утримуються; середня собівартість — собівартість одиниць, які "
+"є зараз."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "Highest cost out first: a sale uses the units held that cost the most per "
 "unit; Avg cost is that of the units held now."
 msgstr ""
+"Найдорожчий іде першим: продаж використовує одиниці, що коштували найбільше "
+"за одиницю; середня собівартість — собівартість одиниць, які є зараз."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid "Average cost per asset."
-msgstr ""
+msgstr "Середня собівартість за токен."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "Transfers between this bundle's addresses are not sales; sending to other "
 "addresses removes holdings at cost. Not tax advice."
 msgstr ""
+"Перекази між адресами цієї групи не є продажами; надсилання на інші адреси "
+"виводить активи за собівартістю. Це не податкова порада."
 
 #: inhouse/pnl/templates/pnl/_unavailable.html:2
 msgid "Profit and loss could not be loaded just now."
-msgstr ""
+msgstr "Зараз не вдалося завантажити прибуток і збиток."
 
 #: inhouse/pnl/templates/pnl/_unavailable.html:3
 msgid "Retry"
-msgstr ""
+msgstr "Спробувати ще раз"
 
 #: inhouse/pnl/templates/pnl/_updating.html:3
 msgid ""
 "Update requested: waiting for its turn to process new transactions. The "
 "figures below stay until it is done."
 msgstr ""
+"Оновлення запитано: очікування черги на обробку нових транзакцій. Цифри "
+"нижче залишаються, доки воно не завершиться."
 
 #: inhouse/pnl/templates/pnl/_updating.html:4
 msgid ""
 "Updating: processing new transactions. The figures below stay until it is "
 "done."
 msgstr ""
+"Оновлення: обробка нових транзакцій. Цифри нижче залишаються, доки воно не "
+"завершиться."
 
 #: inhouse/pnl/templates/pnl/_updating.html:5
 #, python-format
@@ -1700,112 +1885,125 @@ msgid ""
 "Updating: pricing new transactions (%(done)s of %(total)s assets). The "
 "figures below stay until it is done."
 msgstr ""
+"Оновлення: оцінювання нових транзакцій (%(done)s з %(total)s токенів). Цифри "
+"нижче залишаються, доки воно не завершиться."
 
 #: inhouse/pnl/templates/pnl/_updating.html:5
 msgid ""
 "Updating: pricing new transactions. The figures below stay until it is done."
 msgstr ""
+"Оновлення: оцінювання нових транзакцій. Цифри нижче залишаються, доки воно "
+"не завершиться."
 
 #: inhouse/pnl/templates/pnl/_updating.html:6
 msgid "Updating: working out the new figures."
-msgstr ""
+msgstr "Оновлення: розрахунок нових цифр."
 
 #: inhouse/pnl/templates/pnl/_updating.html:7
 msgid "Updating; its progress cannot be read right now."
-msgstr ""
+msgstr "Оновлення; його перебіг зараз неможливо зчитати."
 
 #: inhouse/pnl/templates/pnl/_updating.html:8
 msgid "The update has not started yet. Reload the page later to check again."
 msgstr ""
+"Оновлення ще не почалося. Перезавантаж сторінку пізніше, щоб перевірити "
+"знову."
 
 #: inhouse/pnl/templates/pnl/_updating.html:9
 msgid "New figures are ready."
-msgstr ""
+msgstr "Нові цифри готові."
 
 #: inhouse/pnl/templates/pnl/_updating.html:9
 msgid "Show them"
-msgstr ""
+msgstr "Показати їх"
 
 #: inhouse/pnl/templates/pnl/_valuing.html:2
 msgid ""
 "Working out what selling each holding would fetch from its pools now. This "
 "runs in the background and can take a few minutes."
 msgstr ""
+"Розрахунок того, що зараз дав би продаж кожного активу в його пулах. Це "
+"виконується у фоні й може тривати кілька хвилин."
 
 #: inhouse/pnl/templates/pnl/_wallets.html:3
 msgid "Your other wallets"
-msgstr ""
+msgstr "Твої інші гаманці"
 
 #: inhouse/pnl/templates/pnl/_wallets.html:4
 msgid ""
 "Units you send to one of these wallets and later bring back keep the cost "
 "they left with, instead of taking their market value on return."
 msgstr ""
+"Одиниці, які ти надсилаєш на один із цих гаманців і потім повертаєш, "
+"зберігають собівартість, з якою пішли, замість того, щоб брати ринкову "
+"вартість при поверненні."
 
 #: inhouse/pnl/templates/pnl/_wallets.html:14
 msgid "Address"
-msgstr ""
+msgstr "Адреса"
 
 #: inhouse/pnl/templates/pnl/_wallets.html:15
 msgid "Add"
-msgstr ""
+msgstr "Додати"
 
 #: inhouse/pnl/templates/pnl/index.html:2
 #: inhouse/pnl/templates/pnl/index.html:5
 #: inhouse/pnl/templates/pnl/index.html:10
 msgid "Profit and loss"
-msgstr ""
+msgstr "Прибуток і збиток"
 
 #: inhouse/pnl/templates/pnl/index.html:9
 msgid "Tabs"
-msgstr ""
+msgstr "Вкладки"
 
 #: inhouse/pnl/templates/pnl/index.html:11
 msgid "Download"
-msgstr ""
+msgstr "Завантажити"
 
 #: inhouse/pnl/templates/pnl/index.html:21
 msgid "Period"
-msgstr ""
+msgstr "Період"
 
 #: inhouse/pnl/templates/pnl/index.html:27
 msgid "Valuation"
-msgstr ""
+msgstr "Оцінка"
 
 #: inhouse/pnl/templates/pnl/index.html:29
 msgid "What selling each holding would fetch from its pools now"
-msgstr ""
+msgstr "Що зараз дав би продаж кожного активу в його пулах"
 
 #: inhouse/pnl/templates/pnl/index.html:29
 msgid "Current market price"
-msgstr ""
+msgstr "Поточна ринкова ціна"
 
 #: inhouse/pnl/templates/pnl/index.html:37
 msgid "Download CSV"
-msgstr ""
+msgstr "Завантажити CSV"
 
 #: inhouse/pnl/templates/pnl/index.html:37
 msgid "Download events CSV"
-msgstr ""
+msgstr "Завантажити CSV подій"
 
 #: inhouse/pnl/templates/pnl/index.html:45
 #: inhouse/pnl/templates/pnl/index.html:47
 msgid "Start from scratch"
-msgstr ""
+msgstr "Почати з нуля"
 
 #: inhouse/pnl/templates/pnl/index.html:46
 msgid ""
 "After a fix that affected your data, start from scratch to process every "
 "transaction again."
 msgstr ""
+"Після виправлення, що вплинуло на твої дані, почни з нуля, щоб повторно "
+"обробити кожну транзакцію."
 
 #: inhouse/pnl/templates/pnl/index.html:47
 msgid "Delete this bundle's processed data and start from scratch?"
-msgstr ""
+msgstr "Видалити оброблені дані цієї групи й почати з нуля?"
 
 #: inhouse/pnl/templates/pnl/index.html:53
 msgid "Loading…"
-msgstr ""
+msgstr "Завантаження…"
 
 #: inhouse/pnl/views.py:54
 #, python-format
@@ -1813,167 +2011,178 @@ msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
 "tier</a> allows profit and loss for up to %s address(es)."
 msgstr ""
+"Твій <a href='/subscriptions/' target='_blank' rel='noopener'>рівень "
+"підписки</a> дозволяє прибуток і збиток для максимальної кількості адрес: %s."
 
 #: inhouse/pnl/views.py:59
 #, python-format
 msgid "Your subscription tier allows profit and loss for up to %s address(es)."
 msgstr ""
+"Твій рівень підписки дозволяє прибуток і збиток для максимальної кількості "
+"адрес: %s."
 
 #: inhouse/pnl/views.py:62
 msgid "All time"
-msgstr ""
+msgstr "Увесь час"
 
 #: inhouse/pnl/views.py:63
 msgid "This year"
-msgstr ""
+msgstr "Цей рік"
 
 #: inhouse/pnl/views.py:64
 msgid "30 days"
-msgstr ""
+msgstr "30 днів"
 
 #: inhouse/pnl/views.py:68
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
 msgstr ""
+"Без підписки прибуток і збиток доступні для однієї адреси, яку ти прив'язав "
+"до облікового запису."
 
 #: inhouse/pnl/views.py:81
 msgid "That PDF report is no longer available; prepare it again below."
-msgstr ""
+msgstr "Цей PDF-звіт більше недоступний; підготуй його знову нижче."
 
 #: inhouse/pnl/views.py:83
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
 msgstr ""
+"Прибуток і збиток ще розраховуються; завантаж CSV, коли з'явиться таблиця."
 
 #: inhouse/pnl/views.py:86
 msgid "The events are still being prepared; download them again in a minute."
-msgstr ""
+msgstr "Події ще готуються; завантаж їх знову за хвилину."
 
 #: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
 #, python-format
 msgid "At most %(limit)s per bundle."
-msgstr ""
+msgstr "Не більше %(limit)s на групу."
 
 #: inhouse/pnl/views.py:1039
 msgid "That is not an Algorand address."
-msgstr ""
+msgstr "Це не адреса Algorand."
 
 #: inhouse/pnl/views.py:1041
 msgid "That address is already in this bundle."
-msgstr ""
+msgstr "Ця адреса вже в цій групі."
 
 #: inhouse/swapcore/templates/swap/_assets.html:26
 #, python-format
 msgid "No assets match \"%(query)s\"."
-msgstr ""
+msgstr "Немає активів, що відповідають «%(query)s»."
 
 #: inhouse/swapcore/templates/swap/_panel.html:32
 msgid "You pay"
-msgstr ""
+msgstr "Ти платиш"
 
 #: inhouse/swapcore/templates/swap/_panel.html:33
 msgid "You pay (estimated)"
-msgstr ""
+msgstr "Ти платиш (приблизно)"
 
 #: inhouse/swapcore/templates/swap/_panel.html:53
 msgid "Available"
-msgstr ""
+msgstr "Доступно"
 
 #: inhouse/swapcore/templates/swap/_panel.html:60
 msgid "Asset to pay with"
-msgstr ""
+msgstr "Актив для оплати"
 
 #: inhouse/swapcore/templates/swap/_panel.html:81
 msgid "Select"
-msgstr ""
+msgstr "Вибрати"
 
 #: inhouse/swapcore/templates/swap/_panel.html:92
 msgid "Max"
-msgstr ""
+msgstr "Макс."
 
 #: inhouse/swapcore/templates/swap/_panel.html:98
 msgid "Swap the two assets"
-msgstr ""
+msgstr "Поміняти активи місцями"
 
 #: inhouse/swapcore/templates/swap/_panel.html:108
 msgid "You receive (estimated)"
-msgstr ""
+msgstr "Ти отримуєш (приблизно)"
 
 #: inhouse/swapcore/templates/swap/_panel.html:109
 msgid "You receive"
-msgstr ""
+msgstr "Ти отримуєш"
 
 #: inhouse/swapcore/templates/swap/_panel.html:120
 msgid "Amount you receive"
-msgstr ""
+msgstr "Сума, яку ти отримуєш"
 
 #: inhouse/swapcore/templates/swap/_panel.html:128
 msgid "Select token"
-msgstr ""
+msgstr "Вибрати токен"
 
 #: inhouse/swapcore/templates/swap/_panel.html:146
 msgid ""
 "You don't hold this asset yet. Opting in locks 0.1 ALGO of your balance and "
 "needs one extra approval, in the same signing step."
 msgstr ""
+"У тебе ще немає цього активу. Opt-in блокує 0,1 ALGO твого балансу й "
+"потребує одного додаткового підтвердження на тому самому кроці підпису."
 
 #: inhouse/swapcore/templates/swap/_panel.html:155
 msgid ""
 "Quotes are free to look at. Connect the wallet holding this address when "
 "you're ready to sign."
 msgstr ""
+"Переглядати котирування безкоштовно. Коли будеш готовий підписати, підключи "
+"гаманець, що має цю адресу."
 
 #: inhouse/swapcore/templates/swap/_panel.html:160
 msgctxt "button"
 msgid "Swap"
-msgstr ""
+msgstr "Обміняти"
 
 #: inhouse/swapcore/templates/swap/_panel.html:166
 msgid "Select a token"
-msgstr ""
+msgstr "Вибери токен"
 
 #: inhouse/swapcore/templates/swap/_panel.html:168
 msgid "Back to swap"
-msgstr ""
+msgstr "Назад до обміну"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:24
 msgid "Maximum slippage"
-msgstr ""
+msgstr "Максимальне прослизання"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:34
 msgid "Close swap"
-msgstr ""
+msgstr "Закрити обмін"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:41
 msgid "Max slippage"
-msgstr ""
+msgstr "Макс. прослизання"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:47
 msgid "Custom"
-msgstr ""
+msgstr "Власне"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:47
 msgid "Custom slippage percent"
-msgstr ""
+msgstr "Власний відсоток прослизання"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:53
 msgid "Which amount you fix"
-msgstr ""
+msgstr "Яку суму фіксуєш"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:54
 msgid "Sell an amount"
-msgstr ""
+msgstr "Продати суму"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:55
 msgid "Buy an amount"
-msgstr ""
+msgstr "Купити суму"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:64
 msgid "smart router"
-msgstr ""
+msgstr "розумний маршрутизатор"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:66
 msgid "Change default router"
-msgstr ""
+msgstr "Змінити стандартний маршрутизатор"

@@ -6,13 +6,13 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 19:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -23,121 +23,121 @@ msgstr ""
 
 #: inhouse/alerts/static/alerts/alerts.js:218
 msgid "This device is on"
-msgstr ""
+msgstr "Цей пристрій увімкнено"
 
 #: inhouse/alerts/static/alerts/alerts.js:218
 msgid "This browser is on"
-msgstr ""
+msgstr "Цей браузер увімкнено"
 
 #: inhouse/alerts/static/alerts/alerts.js:230
 #: inhouse/alerts/static/alerts/alerts.js:235
 msgid "The alerts worker did not start."
-msgstr ""
+msgstr "Обробник алертів не запустився."
 
 #: inhouse/alerts/static/alerts/alerts.js:261
 #: inhouse/alerts/static/alerts/alerts.js:303
 msgid "Could not enable notifications."
-msgstr ""
+msgstr "Не вдалося ввімкнути сповіщення."
 
 #: inhouse/alerts/static/alerts/alerts.js:267
 msgid "Not available in this browser."
-msgstr ""
+msgstr "Недоступно в цьому браузері."
 
 #: inhouse/alerts/static/alerts/alerts.js:274
 msgid "Notifications are blocked in this browser's settings."
-msgstr ""
+msgstr "Сповіщення заблоковано в налаштуваннях цього браузера."
 
 #: inhouse/alerts/static/alerts/alerts.js:298
 msgid "The server refused the subscription."
-msgstr ""
+msgstr "Сервер відхилив підписку."
 
 #: inhouse/alerts/static/alerts/alerts.js:300
 msgid "This browser is on."
-msgstr ""
+msgstr "Цей браузер увімкнено."
 
 #: inhouse/alerts/static/alerts/alerts.js:541
 msgid "Now %(figure)s"
-msgstr ""
+msgstr "Зараз %(figure)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:929
 msgctxt "sweep badge"
 msgid "Close"
-msgstr ""
+msgstr "Закрити"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:936
 msgctxt "sweep badge"
 msgid "Forfeit"
-msgstr ""
+msgstr "Віддати"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:943
 msgctxt "sweep badge"
 msgid "Convert"
-msgstr ""
+msgstr "Обміняти"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:950
 msgctxt "sweep badge"
 msgid "Unpriced"
-msgstr ""
+msgstr "Без ціни"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:969
 msgctxt "sweep badge"
 msgid "Keep"
-msgstr ""
+msgstr "Залишити"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:975
 msgctxt "sweep badge"
 msgid "In use"
-msgstr ""
+msgstr "Використовується"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1042
 msgid "to an unnamed address"
-msgstr ""
+msgstr "на адресу без назви"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1045
 msgid "to %(address)s"
-msgstr ""
+msgstr "на %(address)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1051
 msgid "stays in this account"
-msgstr ""
+msgstr "залишається на цьому обліковому записі"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1114
 msgctxt "sweep badge"
 msgid "Close out"
-msgstr ""
+msgstr "Вийти"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1120
 msgctxt "sweep badge"
 msgid "Clear state"
-msgstr ""
+msgstr "Очистити стан"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
 msgid "Deleted app"
-msgstr ""
+msgstr "Видалений застосунок"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
 msgid "Unknown app"
-msgstr ""
+msgstr "Невідомий застосунок"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1453
 msgid "You recover"
-msgstr ""
+msgstr "Ти повертаєш"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1454
 msgid "Network fees"
-msgstr ""
+msgstr "Мережеві комісії"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1455
 msgid "Signatures"
-msgstr ""
+msgstr "Підписи"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1456
 msgid "Holdings"
-msgstr ""
+msgstr "Активи"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1458
 msgid "Apps"
-msgstr ""
+msgstr "Застосунки"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1490
 msgid ""
@@ -145,38 +145,42 @@ msgid ""
 msgid_plural ""
 "Nothing to sweep. %(count)s holdings could not be valued and were left alone."
 msgstr[0] ""
+"Нічого прибирати. %(count)s актив не вдалося оцінити, і його залишено як є."
 msgstr[1] ""
+"Нічого прибирати. %(count)s активи не вдалося оцінити, і їх залишено як є."
 msgstr[2] ""
+"Нічого прибирати. %(count)s активів не вдалося оцінити, і їх залишено як є."
 msgstr[3] ""
+"Нічого прибирати. %(count)s активу не вдалося оцінити, і їх залишено як є."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1497
 msgid "Nothing to sweep."
-msgstr ""
+msgstr "Нічого прибирати."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1502
 msgid "%(count)s signature to recover about %(algo)s ALGO"
 msgid_plural "%(count)s signatures to recover about %(algo)s ALGO"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%(count)s підпис, щоб повернути близько %(algo)s ALGO"
+msgstr[1] "%(count)s підписи, щоб повернути близько %(algo)s ALGO"
+msgstr[2] "%(count)s підписів, щоб повернути близько %(algo)s ALGO"
+msgstr[3] "%(count)s підпису, щоб повернути близько %(algo)s ALGO"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1518
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1745
 msgid "Nothing to sweep"
-msgstr ""
+msgstr "Нічого прибирати"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1522
 msgid "Sign the next group"
-msgstr ""
+msgstr "Підписати наступну групу"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1540
 msgid "Signature %(current)s of %(total)s"
-msgstr ""
+msgstr "Підпис %(current)s з %(total)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1735
 msgid "Reading your holdings…"
-msgstr ""
+msgstr "Зчитування твоїх активів…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1799
 msgid ""
@@ -184,369 +188,382 @@ msgid ""
 "empty holdings are offered - nothing that still holds a balance will be "
 "touched. %(reason)s"
 msgstr ""
+"Не вдалося звірити твої активи з портфелем цієї адреси, тож пропонуються "
+"лише порожні активи — нічого, що ще має баланс, не буде зачеплено. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1809
 msgid ""
 "Conversions are unavailable right now, so only close-outs are offered. "
 "%(reason)s"
-msgstr ""
+msgstr "Обміни зараз недоступні, тож пропонуються лише закриття. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1817
 msgid "App opt-ins cannot be left right now. %(reason)s"
-msgstr ""
+msgstr "Вийти з opt-in застосунків зараз неможливо. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1830
 msgid "Kept, because the app refused to be left: %(apps)s."
-msgstr ""
+msgstr "Залишено, бо застосунок не дозволив вийти: %(apps)s."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
 msgid "This address holds no assets."
-msgstr ""
+msgstr "Ця адреса не має активів."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr ""
+msgstr "Тут немає пилу."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"
-msgstr ""
+msgstr "Opt-in застосунків"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2018
 msgid "Connect your wallet to sign this group."
-msgstr ""
+msgstr "Підключи гаманець, щоб підписати цю групу."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2025
 msgid "Check your wallet…"
-msgstr ""
+msgstr "Перевір гаманець…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2035
 msgid "Signed. Submitted as %(txid)s."
-msgstr ""
+msgstr "Підписано. Надіслано як %(txid)s."
 
 #: inhouse/historic/static/historic/historic.js:218
 msgid "Loading portfolio for %(when)s"
-msgstr ""
+msgstr "Завантаження портфеля на %(when)s"
 
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
-msgstr ""
+msgstr "Завантаження портфеля…"
 
 #: inhouse/historic/static/historic/historic.js:882
 msgid "Are you sure you want to delete all the existing data?"
-msgstr ""
+msgstr "Ти справді хочеш видалити всі наявні дані?"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:412
 msgid "%(count)s new"
-msgstr ""
+msgstr "%(count)s нових"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:527
 msgid "Refresh this page in real time"
-msgstr ""
+msgstr "Оновлювати цю сторінку в реальному часі"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:528
 msgid ""
 "Reload this page about once a minute, waiting for a pause if you are reading"
 msgstr ""
+"Перезавантажувати цю сторінку приблизно раз на хвилину, чекаючи паузи, якщо "
+"ти читаєш"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:611
 msgid "%(time)s left"
-msgstr ""
+msgstr "Залишилося %(time)s"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:623
 msgid "under a minute"
-msgstr ""
+msgstr "менше хвилини"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:627
 msgid "%(minutes)s min"
-msgstr ""
+msgstr "%(minutes)s хв"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:632
 msgid "%(hours)sh %(minutes)sm"
-msgstr ""
+msgstr "%(hours)s год %(minutes)s хв"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:633
 msgid "%(hours)sh"
-msgstr ""
+msgstr "%(hours)s год"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:90
 msgid "all of %(collection)s"
-msgstr ""
+msgstr "уся колекція %(collection)s"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:110
 msgid "A group needs a name."
-msgstr ""
+msgstr "Групі потрібна назва."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:115
 msgid "You can keep %(count)s groups on a page."
-msgstr ""
+msgstr "На сторінці можна мати %(count)s груп."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:128
 msgid "This NFT is already in %(group)s with all of %(collection)s."
-msgstr ""
+msgstr "Цей NFT уже в групі %(group)s разом з усією колекцією %(collection)s."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:134
 msgid "A page can hold %(count)s grouped NFTs."
-msgstr ""
+msgstr "Сторінка може містити %(count)s згрупованих NFT."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:138
 msgid "A group can draw from %(count)s collections."
-msgstr ""
+msgstr "Група може брати з %(count)s колекцій."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:221
 msgid "New group…"
-msgstr ""
+msgstr "Нова група…"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:235
 msgid "Add the whole collection to a group"
-msgstr ""
+msgstr "Додати всю колекцію до групи"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:242
 msgid "Add to a group"
-msgstr ""
+msgstr "Додати до групи"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:260
 msgid "Loading…"
-msgstr ""
+msgstr "Завантаження…"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:278
 msgid "Remove from group"
-msgstr ""
+msgstr "Вилучити з групи"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:286
 msgid "This group could not be loaded. Close and open it again to retry."
 msgstr ""
+"Не вдалося завантажити цю групу. Закрий і відкрий її знову, щоб повторити "
+"спробу."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
 msgid "My groups"
-msgstr ""
+msgstr "Мої групи"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
 msgid "My groups (kept in this browser)"
-msgstr ""
+msgstr "Мої групи (зберігаються в цьому браузері)"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:321
 msgid "Delete group"
-msgstr ""
+msgstr "Видалити групу"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:338
 msgid "Name of the new group:"
-msgstr ""
+msgstr "Назва нової групи:"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:363
 msgid "Delete the group %(group)s? Its NFTs stay where they are."
-msgstr ""
+msgstr "Видалити групу %(group)s? Її NFT залишаться там, де є."
 
 #: inhouse/swapcore/static/swap/swap.js:887
 msgid "Fetching best route…"
-msgstr ""
+msgstr "Пошук найкращого маршруту…"
 
 #: inhouse/swapcore/static/swap/swap.js:888
 msgid "Finding the best route"
-msgstr ""
+msgstr "Пошук найкращого маршруту"
 
 #: inhouse/swapcore/static/swap/swap.js:894
 msgid "No route available for this swap. Try a different amount or asset."
 msgstr ""
+"Для цього обміну немає доступного маршруту. Спробуй іншу суму чи актив."
 
 #: inhouse/swapcore/static/swap/swap.js:898
 msgid "No route available"
-msgstr ""
+msgstr "Немає доступного маршруту"
 
 #: inhouse/swapcore/static/swap/swap.js:915
 msgid "Could not fetch a quote: %(reason)s"
-msgstr ""
+msgstr "Не вдалося отримати котирування: %(reason)s"
 
 #: inhouse/swapcore/static/swap/swap.js:919
 msgid "Quote unavailable"
-msgstr ""
+msgstr "Котирування недоступне"
 
 #: inhouse/swapcore/static/swap/swap.js:929
 msgid "Not enough %(unit)s"
-msgstr ""
+msgstr "Недостатньо %(unit)s"
 
 #: inhouse/swapcore/static/swap/swap.js:930
 msgid "Not enough to cover this"
-msgstr ""
+msgstr "Недостатньо, щоб покрити це"
 
 #: inhouse/swapcore/static/swap/swap.js:940
 msgid "Connect the wallet for this address to swap."
-msgstr ""
+msgstr "Підключи гаманець цієї адреси, щоб обмінювати."
 
 #: inhouse/swapcore/static/swap/swap.js:950
 msgid "Re-checking balance…"
-msgstr ""
+msgstr "Повторна перевірка балансу…"
 
 #: inhouse/swapcore/static/swap/swap.js:951
 msgid "Re-checking balance"
-msgstr ""
+msgstr "Повторна перевірка балансу"
 
 #: inhouse/swapcore/static/swap/swap.js:960
 msgid "Insufficient balance — it may have changed."
-msgstr ""
+msgstr "Недостатній баланс — можливо, він змінився."
 
 #: inhouse/swapcore/static/swap/swap.js:967
 #: inhouse/swapcore/static/swap/swap.js:1018
 #: inhouse/swapcore/static/swap/swap.js:1031
 msgid "Awaiting signature…"
-msgstr ""
+msgstr "Очікування підпису…"
 
 #: inhouse/swapcore/static/swap/swap.js:968
 #: inhouse/swapcore/static/swap/swap.js:1015
 #: inhouse/swapcore/static/swap/swap.js:1019
 #: inhouse/swapcore/static/swap/swap.js:1033
 msgid "Check your wallet"
-msgstr ""
+msgstr "Перевір гаманець"
 
 #: inhouse/swapcore/static/swap/swap.js:984
 msgid "Building transaction…"
-msgstr ""
+msgstr "Формування транзакції…"
 
 #: inhouse/swapcore/static/swap/swap.js:985
 msgid "Building transaction"
-msgstr ""
+msgstr "Формування транзакції"
 
 #: inhouse/swapcore/static/swap/swap.js:1014
 msgid "Opting in — this is the first of two signatures…"
-msgstr ""
+msgstr "Opt-in — це перший із двох підписів…"
 
 #: inhouse/swapcore/static/swap/swap.js:1030
 msgid "Awaiting signature (may include opt-in)…"
-msgstr ""
+msgstr "Очікування підпису (може містити opt-in)…"
 
 #: inhouse/swapcore/static/swap/swap.js:1046
 msgid "Swap failed or cancelled: %(reason)s"
-msgstr ""
+msgstr "Обмін не вдався або скасований: %(reason)s"
 
 #: inhouse/swapcore/static/swap/swap.js:1049
 msgid "Try again"
-msgstr ""
+msgstr "Спробувати ще раз"
 
 #: inhouse/swapcore/static/swap/swap.js:1055
 msgid "Swap submitted"
-msgstr ""
+msgstr "Обмін надіслано"
 
 #: inhouse/swapcore/static/swap/swap.js:1194
 msgid "Quote ready"
-msgstr ""
+msgstr "Котирування готове"
 
 #: inhouse/swapcore/static/swap/swap.js:1217
 msgid "Maximum sent"
-msgstr ""
+msgstr "Максимум надіслано"
 
 #: inhouse/swapcore/static/swap/swap.js:1219
 msgid "Minimum received"
-msgstr ""
+msgstr "Мінімум отримано"
 
 #: inhouse/swapcore/static/swap/swap.js:1226
 msgid "Price impact"
-msgstr ""
+msgstr "Вплив на ціну"
 
 #: inhouse/swapcore/static/swap/swap.js:1230
 msgid "Network fee"
-msgstr ""
+msgstr "Мережева комісія"
 
 #: inhouse/swapcore/static/swap/swap.js:1232
 msgid "Route"
-msgstr ""
+msgstr "Маршрут"
 
 #: inhouse/swapcore/static/swap/swap.js:1247
 msgid "Best route across %(count)s venue"
 msgid_plural "Best route across %(count)s venues"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Найкращий маршрут через %(count)s платформу"
+msgstr[1] "Найкращий маршрут через %(count)s платформи"
+msgstr[2] "Найкращий маршрут через %(count)s платформ"
+msgstr[3] "Найкращий маршрут через %(count)s платформи"
 
 #: inhouse/swapcore/static/swap/swap.js:1275
 msgid "Need up to %(need)s but you have %(have)s."
-msgstr ""
+msgstr "Потрібно до %(need)s, але в тебе %(have)s."
 
 #: inhouse/swapcore/static/swap/swap.js:1276
 msgid "You only have %(have)s (tried to sell %(need)s)."
-msgstr ""
+msgstr "У тебе лише %(have)s (спроба продати %(need)s)."
 
 #: inhouse/swapcore/static/swap/swap.js:1343
 msgid "Select a token"
-msgstr ""
+msgstr "Вибери токен"
 
 #: inhouse/swapcore/static/swap/swap.js:1344
 msgid "Enter an amount"
-msgstr ""
+msgstr "Введи суму"
 
 #: inhouse/swapcore/static/swap/swap.js:1345
 msgid "Opt in and swap"
-msgstr ""
+msgstr "Opt-in і обмін"
 
 #: inhouse/swapcore/static/swap/swap.js:1345
 #: inhouse/swapcore/static/swap/swap.js:2229
 msgctxt "button"
 msgid "Swap"
-msgstr ""
+msgstr "Обміняти"
 
 #: inhouse/swapcore/static/swap/swap.js:1432
 msgid "Swap is not available for this address."
-msgstr ""
+msgstr "Обмін для цієї адреси недоступний."
 
 #: inhouse/swapcore/static/swap/swap.js:1623
 msgid "asset"
-msgstr ""
+msgstr "актив"
 
 #: inhouse/swapcore/static/swap/swap.js:1630
 msgid "Buying %(unit)s (#%(id)s) — type to change"
-msgstr ""
+msgstr "Купівля %(unit)s (#%(id)s) — введи, щоб змінити"
 
 #: inhouse/swapcore/static/swap/swap.js:1661
 #: inhouse/swapcore/static/swap/swap.js:2015
 msgid "Search name, unit or asset ID"
-msgstr ""
+msgstr "Пошук за назвою, одиницею або ID"
 
 #: inhouse/swapcore/static/swap/swap.js:1690
 msgid "Swap submitted: "
-msgstr ""
+msgstr "Обмін надіслано: "
 
 #: inhouse/swapcore/static/swap/swap.js:1804
 msgid "Connect wallet to swap"
-msgstr ""
+msgstr "Підключи гаманець, щоб обмінювати"
 
 #: inhouse/swapcore/static/swap/swap.js:1823
 msgid "Select"
-msgstr ""
+msgstr "Вибрати"
 
 #: inhouse/swapcore/static/swap/swap.js:1824
 msgid "Select token"
-msgstr ""
+msgstr "Вибрати токен"
 
 #: inhouse/swapcore/static/swap/swap.js:1858
 msgid "Swap the two assets"
-msgstr ""
+msgstr "Поміняти активи місцями"
 
 #: inhouse/swapcore/static/swap/swap.js:1859
 msgid "You can only swap into this direction from an asset you hold"
-msgstr ""
+msgstr "У цьому напрямку можна обмінювати лише з активу, який ти маєш"
 
 #: inhouse/swapcore/static/swap/swap.js:1929
 msgid "You hold nothing else to spend on this swap."
-msgstr ""
+msgstr "У тебе немає нічого іншого, щоб витратити на цей обмін."
 
 #: inhouse/swapcore/static/swap/swap.js:1946
 msgid "Select a token to pay with"
-msgstr ""
+msgstr "Вибери токен для оплати"
 
 #: inhouse/swapcore/static/swap/swap.js:1946
 msgid "Select a token to receive"
-msgstr ""
+msgstr "Вибери токен для отримання"
 
 #: inhouse/swapcore/static/swap/swap.js:2031
 msgid "At %(value)s% a swap can fill far below the price you were quoted."
 msgstr ""
+"За %(value)s% обмін може виконатися значно нижче за ціну, яку тобі "
+"котирували."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
 msgid ""
 "Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
 msgstr ""
+"Нижче 0,1% більшість обмінів не проходить до підтвердження, а комісію ти "
+"платиш однаково."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"
-msgstr ""
+msgstr "Приховати"
 
 #: inhouse/swapcore/static/swap/swap.js:2370
 msgid "You hold no other assets to spend on a buy."
-msgstr ""
+msgstr "У тебе немає інших активів, щоб витратити на купівлю."

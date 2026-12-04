@@ -1,0 +1,571 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ASA Stats\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && "
+"(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
+"n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
+
+#: inhouse/alerts/static/alerts/alerts.js:218
+msgid "This device is on"
+msgstr "To urządzenie jest włączone"
+
+#: inhouse/alerts/static/alerts/alerts.js:218
+msgid "This browser is on"
+msgstr "Ta przeglądarka jest włączona"
+
+#: inhouse/alerts/static/alerts/alerts.js:230
+#: inhouse/alerts/static/alerts/alerts.js:235
+msgid "The alerts worker did not start."
+msgstr "Worker alertów nie uruchomił się."
+
+#: inhouse/alerts/static/alerts/alerts.js:261
+#: inhouse/alerts/static/alerts/alerts.js:303
+msgid "Could not enable notifications."
+msgstr "Nie udało się włączyć powiadomień."
+
+#: inhouse/alerts/static/alerts/alerts.js:267
+msgid "Not available in this browser."
+msgstr "Niedostępne w tej przeglądarce."
+
+#: inhouse/alerts/static/alerts/alerts.js:274
+msgid "Notifications are blocked in this browser's settings."
+msgstr "Powiadomienia są zablokowane w ustawieniach tej przeglądarki."
+
+#: inhouse/alerts/static/alerts/alerts.js:298
+msgid "The server refused the subscription."
+msgstr "Serwer odrzucił subskrypcję."
+
+#: inhouse/alerts/static/alerts/alerts.js:300
+msgid "This browser is on."
+msgstr "Ta przeglądarka jest włączona."
+
+#: inhouse/alerts/static/alerts/alerts.js:541
+msgid "Now %(figure)s"
+msgstr "Teraz %(figure)s"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:929
+msgctxt "sweep badge"
+msgid "Close"
+msgstr "Zamknij"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:936
+msgctxt "sweep badge"
+msgid "Forfeit"
+msgstr "Oddaj"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:943
+msgctxt "sweep badge"
+msgid "Convert"
+msgstr "Zamień"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:950
+msgctxt "sweep badge"
+msgid "Unpriced"
+msgstr "Bez ceny"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:969
+msgctxt "sweep badge"
+msgid "Keep"
+msgstr "Zachowaj"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:975
+msgctxt "sweep badge"
+msgid "In use"
+msgstr "W użyciu"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1042
+msgid "to an unnamed address"
+msgstr "na adres bez nazwy"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1045
+msgid "to %(address)s"
+msgstr "na %(address)s"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1051
+msgid "stays in this account"
+msgstr "zostaje na tym koncie"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1114
+msgctxt "sweep badge"
+msgid "Close out"
+msgstr "Opuść"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1120
+msgctxt "sweep badge"
+msgid "Clear state"
+msgstr "Wyczyść stan"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
+msgid "Deleted app"
+msgstr "Usunięta aplikacja"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
+msgid "Unknown app"
+msgstr "Nieznana aplikacja"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1453
+msgid "You recover"
+msgstr "Odzyskasz"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1454
+msgid "Network fees"
+msgstr "Opłaty sieciowe"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1455
+msgid "Signatures"
+msgstr "Podpisy"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1456
+msgid "Holdings"
+msgstr "Pozycje"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1458
+msgid "Apps"
+msgstr "Aplikacje"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1490
+msgid ""
+"Nothing to sweep. %(count)s holding could not be valued and was left alone."
+msgid_plural ""
+"Nothing to sweep. %(count)s holdings could not be valued and were left alone."
+msgstr[0] ""
+"Nie ma czego czyścić. %(count)s pozycji nie udało się wycenić i została "
+"pominięta."
+msgstr[1] ""
+"Nie ma czego czyścić. %(count)s pozycji nie udało się wycenić i zostały "
+"pominięte."
+msgstr[2] ""
+"Nie ma czego czyścić. %(count)s pozycji nie udało się wycenić i zostały "
+"pominięte."
+msgstr[3] ""
+"Nie ma czego czyścić. %(count)s pozycji nie udało się wycenić i zostały "
+"pominięte."
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1497
+msgid "Nothing to sweep."
+msgstr "Nie ma czego czyścić."
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1502
+msgid "%(count)s signature to recover about %(algo)s ALGO"
+msgid_plural "%(count)s signatures to recover about %(algo)s ALGO"
+msgstr[0] "%(count)s podpis, aby odzyskać około %(algo)s ALGO"
+msgstr[1] "%(count)s podpisy, aby odzyskać około %(algo)s ALGO"
+msgstr[2] "%(count)s podpisów, aby odzyskać około %(algo)s ALGO"
+msgstr[3] "%(count)s podpisu, aby odzyskać około %(algo)s ALGO"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1518
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1745
+msgid "Nothing to sweep"
+msgstr "Nie ma czego czyścić"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1522
+msgid "Sign the next group"
+msgstr "Podpisz następną grupę"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1540
+msgid "Signature %(current)s of %(total)s"
+msgstr "Podpis %(current)s z %(total)s"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1735
+msgid "Reading your holdings…"
+msgstr "Odczytywanie twoich pozycji…"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1799
+msgid ""
+"Your holdings could not be checked against this address's portfolio, so only "
+"empty holdings are offered - nothing that still holds a balance will be "
+"touched. %(reason)s"
+msgstr ""
+"Nie udało się porównać twoich pozycji z portfolio tego adresu, więc "
+"oferowane są tylko puste pozycje - nic, co ma saldo, nie zostanie ruszone. "
+"%(reason)s"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1809
+msgid ""
+"Conversions are unavailable right now, so only close-outs are offered. "
+"%(reason)s"
+msgstr ""
+"Zamiany są teraz niedostępne, więc oferowane jest tylko zamykanie. %(reason)s"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1817
+msgid "App opt-ins cannot be left right now. %(reason)s"
+msgstr "Nie można teraz opuścić opt-inów aplikacji. %(reason)s"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1830
+msgid "Kept, because the app refused to be left: %(apps)s."
+msgstr "Zachowane, bo aplikacja odmówiła opuszczenia: %(apps)s."
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
+msgid "This address holds no assets."
+msgstr "Ten adres nie posiada żadnych tokenów."
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
+msgid "Nothing here is dust."
+msgstr "Nic tu nie jest pyłem."
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
+msgid "App opt-ins"
+msgstr "Opt-iny aplikacji"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:2018
+msgid "Connect your wallet to sign this group."
+msgstr "Połącz portfel, aby podpisać tę grupę."
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:2025
+msgid "Check your wallet…"
+msgstr "Sprawdź portfel…"
+
+#: inhouse/dustsweep/static/dustsweep/dustsweep.js:2035
+msgid "Signed. Submitted as %(txid)s."
+msgstr "Podpisano. Wysłano jako %(txid)s."
+
+#: inhouse/historic/static/historic/historic.js:218
+msgid "Loading portfolio for %(when)s"
+msgstr "Ładowanie portfolio dla %(when)s"
+
+#: inhouse/historic/static/historic/historic.js:219
+msgid "Loading portfolio…"
+msgstr "Ładowanie portfolio…"
+
+#: inhouse/historic/static/historic/historic.js:882
+msgid "Are you sure you want to delete all the existing data?"
+msgstr "Czy na pewno chcesz usunąć wszystkie istniejące dane?"
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:412
+msgid "%(count)s new"
+msgstr "%(count)s nowe"
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:527
+msgid "Refresh this page in real time"
+msgstr "Odświeżaj tę stronę w czasie rzeczywistym"
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:528
+msgid ""
+"Reload this page about once a minute, waiting for a pause if you are reading"
+msgstr ""
+"Przeładowuj tę stronę mniej więcej co minutę, czekając na przerwę, jeśli "
+"czytasz"
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:611
+msgid "%(time)s left"
+msgstr "Zostało %(time)s"
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:623
+msgid "under a minute"
+msgstr "mniej niż minuta"
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:627
+msgid "%(minutes)s min"
+msgstr "%(minutes)s min"
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:632
+msgid "%(hours)sh %(minutes)sm"
+msgstr "%(hours)s godz. %(minutes)s min"
+
+#: inhouse/liverefresh/static/liverefresh/liverefresh.js:633
+msgid "%(hours)sh"
+msgstr "%(hours)s godz."
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:90
+msgid "all of %(collection)s"
+msgstr "cała kolekcja %(collection)s"
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:110
+msgid "A group needs a name."
+msgstr "Grupa musi mieć nazwę."
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:115
+msgid "You can keep %(count)s groups on a page."
+msgstr "Na stronie możesz mieć %(count)s grup."
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:128
+msgid "This NFT is already in %(group)s with all of %(collection)s."
+msgstr "To NFT jest już w %(group)s razem z całą kolekcją %(collection)s."
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:134
+msgid "A page can hold %(count)s grouped NFTs."
+msgstr "Strona może zawierać %(count)s zgrupowanych NFT."
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:138
+msgid "A group can draw from %(count)s collections."
+msgstr "Grupa może czerpać z %(count)s kolekcji."
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:221
+msgid "New group…"
+msgstr "Nowa grupa…"
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:235
+msgid "Add the whole collection to a group"
+msgstr "Dodaj całą kolekcję do grupy"
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:242
+msgid "Add to a group"
+msgstr "Dodaj do grupy"
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:260
+msgid "Loading…"
+msgstr "Ładowanie…"
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:278
+msgid "Remove from group"
+msgstr "Usuń z grupy"
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:286
+msgid "This group could not be loaded. Close and open it again to retry."
+msgstr ""
+"Nie udało się załadować tej grupy. Zamknij ją i otwórz ponownie, aby "
+"spróbować jeszcze raz."
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
+msgid "My groups"
+msgstr "Moje grupy"
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
+msgid "My groups (kept in this browser)"
+msgstr "Moje grupy (zapisane w tej przeglądarce)"
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:321
+msgid "Delete group"
+msgstr "Usuń grupę"
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:338
+msgid "Name of the new group:"
+msgstr "Nazwa nowej grupy:"
+
+#: inhouse/nftgroups/static/nftgroups/nftgroups.js:363
+msgid "Delete the group %(group)s? Its NFTs stay where they are."
+msgstr "Usunąć grupę %(group)s? Jej NFT pozostaną na miejscu."
+
+#: inhouse/swapcore/static/swap/swap.js:887
+msgid "Fetching best route…"
+msgstr "Szukanie najlepszej trasy…"
+
+#: inhouse/swapcore/static/swap/swap.js:888
+msgid "Finding the best route"
+msgstr "Szukanie najlepszej trasy"
+
+#: inhouse/swapcore/static/swap/swap.js:894
+msgid "No route available for this swap. Try a different amount or asset."
+msgstr "Brak trasy dla tego swapu. Spróbuj innej kwoty lub tokena."
+
+#: inhouse/swapcore/static/swap/swap.js:898
+msgid "No route available"
+msgstr "Brak trasy"
+
+#: inhouse/swapcore/static/swap/swap.js:915
+msgid "Could not fetch a quote: %(reason)s"
+msgstr "Nie udało się pobrać wyceny: %(reason)s"
+
+#: inhouse/swapcore/static/swap/swap.js:919
+msgid "Quote unavailable"
+msgstr "Wycena niedostępna"
+
+#: inhouse/swapcore/static/swap/swap.js:929
+msgid "Not enough %(unit)s"
+msgstr "Za mało %(unit)s"
+
+#: inhouse/swapcore/static/swap/swap.js:930
+msgid "Not enough to cover this"
+msgstr "Za mało, aby to pokryć"
+
+#: inhouse/swapcore/static/swap/swap.js:940
+msgid "Connect the wallet for this address to swap."
+msgstr "Połącz portfel tego adresu, aby swapować."
+
+#: inhouse/swapcore/static/swap/swap.js:950
+msgid "Re-checking balance…"
+msgstr "Ponowne sprawdzanie salda…"
+
+#: inhouse/swapcore/static/swap/swap.js:951
+msgid "Re-checking balance"
+msgstr "Ponowne sprawdzanie salda"
+
+#: inhouse/swapcore/static/swap/swap.js:960
+msgid "Insufficient balance — it may have changed."
+msgstr "Niewystarczające saldo — mogło się zmienić."
+
+#: inhouse/swapcore/static/swap/swap.js:967
+#: inhouse/swapcore/static/swap/swap.js:1018
+#: inhouse/swapcore/static/swap/swap.js:1031
+msgid "Awaiting signature…"
+msgstr "Czekanie na podpis…"
+
+#: inhouse/swapcore/static/swap/swap.js:968
+#: inhouse/swapcore/static/swap/swap.js:1015
+#: inhouse/swapcore/static/swap/swap.js:1019
+#: inhouse/swapcore/static/swap/swap.js:1033
+msgid "Check your wallet"
+msgstr "Sprawdź portfel"
+
+#: inhouse/swapcore/static/swap/swap.js:984
+msgid "Building transaction…"
+msgstr "Budowanie transakcji…"
+
+#: inhouse/swapcore/static/swap/swap.js:985
+msgid "Building transaction"
+msgstr "Budowanie transakcji"
+
+#: inhouse/swapcore/static/swap/swap.js:1014
+msgid "Opting in — this is the first of two signatures…"
+msgstr "Opt-in — to pierwszy z dwóch podpisów…"
+
+#: inhouse/swapcore/static/swap/swap.js:1030
+msgid "Awaiting signature (may include opt-in)…"
+msgstr "Czekanie na podpis (może zawierać opt-in)…"
+
+#: inhouse/swapcore/static/swap/swap.js:1046
+msgid "Swap failed or cancelled: %(reason)s"
+msgstr "Swap nie powiódł się lub anulowany: %(reason)s"
+
+#: inhouse/swapcore/static/swap/swap.js:1049
+msgid "Try again"
+msgstr "Spróbuj ponownie"
+
+#: inhouse/swapcore/static/swap/swap.js:1055
+msgid "Swap submitted"
+msgstr "Swap wysłany"
+
+#: inhouse/swapcore/static/swap/swap.js:1194
+msgid "Quote ready"
+msgstr "Wycena gotowa"
+
+#: inhouse/swapcore/static/swap/swap.js:1217
+msgid "Maximum sent"
+msgstr "Maksymalnie wysłane"
+
+#: inhouse/swapcore/static/swap/swap.js:1219
+msgid "Minimum received"
+msgstr "Minimalnie otrzymane"
+
+#: inhouse/swapcore/static/swap/swap.js:1226
+msgid "Price impact"
+msgstr "Wpływ na cenę"
+
+#: inhouse/swapcore/static/swap/swap.js:1230
+msgid "Network fee"
+msgstr "Opłata sieciowa"
+
+#: inhouse/swapcore/static/swap/swap.js:1232
+msgid "Route"
+msgstr "Trasa"
+
+#: inhouse/swapcore/static/swap/swap.js:1247
+msgid "Best route across %(count)s venue"
+msgid_plural "Best route across %(count)s venues"
+msgstr[0] "Najlepsza trasa przez %(count)s platformę"
+msgstr[1] "Najlepsza trasa przez %(count)s platformy"
+msgstr[2] "Najlepsza trasa przez %(count)s platform"
+msgstr[3] "Najlepsza trasa przez %(count)s platformy"
+
+#: inhouse/swapcore/static/swap/swap.js:1275
+msgid "Need up to %(need)s but you have %(have)s."
+msgstr "Potrzeba do %(need)s, a masz %(have)s."
+
+#: inhouse/swapcore/static/swap/swap.js:1276
+msgid "You only have %(have)s (tried to sell %(need)s)."
+msgstr "Masz tylko %(have)s (próba sprzedaży %(need)s)."
+
+#: inhouse/swapcore/static/swap/swap.js:1343
+msgid "Select a token"
+msgstr "Wybierz token"
+
+#: inhouse/swapcore/static/swap/swap.js:1344
+msgid "Enter an amount"
+msgstr "Wpisz kwotę"
+
+#: inhouse/swapcore/static/swap/swap.js:1345
+msgid "Opt in and swap"
+msgstr "Opt-in i swap"
+
+#: inhouse/swapcore/static/swap/swap.js:1345
+#: inhouse/swapcore/static/swap/swap.js:2229
+msgctxt "button"
+msgid "Swap"
+msgstr "Swap"
+
+#: inhouse/swapcore/static/swap/swap.js:1432
+msgid "Swap is not available for this address."
+msgstr "Swap jest niedostępny dla tego adresu."
+
+#: inhouse/swapcore/static/swap/swap.js:1623
+msgid "asset"
+msgstr "token"
+
+#: inhouse/swapcore/static/swap/swap.js:1630
+msgid "Buying %(unit)s (#%(id)s) — type to change"
+msgstr "Kupujesz %(unit)s (#%(id)s) — pisz, aby zmienić"
+
+#: inhouse/swapcore/static/swap/swap.js:1661
+#: inhouse/swapcore/static/swap/swap.js:2015
+msgid "Search name, unit or asset ID"
+msgstr "Szukaj nazwy, jednostki lub ID tokena"
+
+#: inhouse/swapcore/static/swap/swap.js:1690
+msgid "Swap submitted: "
+msgstr "Swap wysłany: "
+
+#: inhouse/swapcore/static/swap/swap.js:1804
+msgid "Connect wallet to swap"
+msgstr "Połącz portfel, aby swapować"
+
+#: inhouse/swapcore/static/swap/swap.js:1823
+msgid "Select"
+msgstr "Wybierz"
+
+#: inhouse/swapcore/static/swap/swap.js:1824
+msgid "Select token"
+msgstr "Wybierz token"
+
+#: inhouse/swapcore/static/swap/swap.js:1858
+msgid "Swap the two assets"
+msgstr "Zamień tokeny miejscami"
+
+#: inhouse/swapcore/static/swap/swap.js:1859
+msgid "You can only swap into this direction from an asset you hold"
+msgstr "W tym kierunku możesz swapować tylko z tokena, który posiadasz"
+
+#: inhouse/swapcore/static/swap/swap.js:1929
+msgid "You hold nothing else to spend on this swap."
+msgstr "Nie masz nic innego do wydania na ten swap."
+
+#: inhouse/swapcore/static/swap/swap.js:1946
+msgid "Select a token to pay with"
+msgstr "Wybierz token do zapłaty"
+
+#: inhouse/swapcore/static/swap/swap.js:1946
+msgid "Select a token to receive"
+msgstr "Wybierz token do otrzymania"
+
+#: inhouse/swapcore/static/swap/swap.js:2031
+msgid "At %(value)s% a swap can fill far below the price you were quoted."
+msgstr "Przy %(value)s% swap może zostać wykonany dużo poniżej podanej wyceny."
+
+#: inhouse/swapcore/static/swap/swap.js:2037
+msgid ""
+"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
+msgstr ""
+"Poniżej 0,1% większość swapów nie dochodzi do potwierdzenia, a opłatę i tak "
+"płacisz."
+
+#: inhouse/swapcore/static/swap/swap.js:2230
+msgid "Hide"
+msgstr "Ukryj"
+
+#: inhouse/swapcore/static/swap/swap.js:2370
+msgid "You hold no other assets to spend on a buy."
+msgstr "Nie masz innych tokenów do wydania na zakup."
