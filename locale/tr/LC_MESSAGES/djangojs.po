@@ -6,13 +6,13 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 06:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -20,121 +20,121 @@ msgstr ""
 
 #: inhouse/alerts/static/alerts/alerts.js:218
 msgid "This device is on"
-msgstr ""
+msgstr "Bu cihaz açık"
 
 #: inhouse/alerts/static/alerts/alerts.js:218
 msgid "This browser is on"
-msgstr ""
+msgstr "Bu tarayıcı açık"
 
 #: inhouse/alerts/static/alerts/alerts.js:230
 #: inhouse/alerts/static/alerts/alerts.js:235
 msgid "The alerts worker did not start."
-msgstr ""
+msgstr "Uyarı işleyicisi başlamadı."
 
 #: inhouse/alerts/static/alerts/alerts.js:261
 #: inhouse/alerts/static/alerts/alerts.js:303
 msgid "Could not enable notifications."
-msgstr ""
+msgstr "Bildirimler etkinleştirilemedi."
 
 #: inhouse/alerts/static/alerts/alerts.js:267
 msgid "Not available in this browser."
-msgstr ""
+msgstr "Bu tarayıcıda kullanılamaz."
 
 #: inhouse/alerts/static/alerts/alerts.js:274
 msgid "Notifications are blocked in this browser's settings."
-msgstr ""
+msgstr "Bildirimler bu tarayıcının ayarlarında engellenmiş."
 
 #: inhouse/alerts/static/alerts/alerts.js:298
 msgid "The server refused the subscription."
-msgstr ""
+msgstr "Sunucu aboneliği reddetti."
 
 #: inhouse/alerts/static/alerts/alerts.js:300
 msgid "This browser is on."
-msgstr ""
+msgstr "Bu tarayıcı açık."
 
 #: inhouse/alerts/static/alerts/alerts.js:541
 msgid "Now %(figure)s"
-msgstr ""
+msgstr "Şu an %(figure)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:929
 msgctxt "sweep badge"
 msgid "Close"
-msgstr ""
+msgstr "Kapat"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:936
 msgctxt "sweep badge"
 msgid "Forfeit"
-msgstr ""
+msgstr "Feragat"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:943
 msgctxt "sweep badge"
 msgid "Convert"
-msgstr ""
+msgstr "Dönüştür"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:950
 msgctxt "sweep badge"
 msgid "Unpriced"
-msgstr ""
+msgstr "Fiyatsız"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:969
 msgctxt "sweep badge"
 msgid "Keep"
-msgstr ""
+msgstr "Tut"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:975
 msgctxt "sweep badge"
 msgid "In use"
-msgstr ""
+msgstr "Kullanımda"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1042
 msgid "to an unnamed address"
-msgstr ""
+msgstr "adsız bir adrese"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1045
 msgid "to %(address)s"
-msgstr ""
+msgstr "alıcı: %(address)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1051
 msgid "stays in this account"
-msgstr ""
+msgstr "bu hesapta kalır"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1114
 msgctxt "sweep badge"
 msgid "Close out"
-msgstr ""
+msgstr "Çık"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1120
 msgctxt "sweep badge"
 msgid "Clear state"
-msgstr ""
+msgstr "Durumu temizle"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
 msgid "Deleted app"
-msgstr ""
+msgstr "Silinmiş uygulama"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
 msgid "Unknown app"
-msgstr ""
+msgstr "Bilinmeyen uygulama"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1453
 msgid "You recover"
-msgstr ""
+msgstr "Geri kazandığın"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1454
 msgid "Network fees"
-msgstr ""
+msgstr "Ağ ücretleri"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1455
 msgid "Signatures"
-msgstr ""
+msgstr "İmzalar"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1456
 msgid "Holdings"
-msgstr ""
+msgstr "Varlıklar"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1458
 msgid "Apps"
-msgstr ""
+msgstr "Uygulamalar"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1490
 msgid ""
@@ -142,34 +142,38 @@ msgid ""
 msgid_plural ""
 "Nothing to sweep. %(count)s holdings could not be valued and were left alone."
 msgstr[0] ""
+"Temizlenecek bir şey yok. %(count)s varlık değerlenemedi ve olduğu gibi "
+"bırakıldı."
 msgstr[1] ""
+"Temizlenecek bir şey yok. %(count)s varlık değerlenemedi ve olduğu gibi "
+"bırakıldı."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1497
 msgid "Nothing to sweep."
-msgstr ""
+msgstr "Temizlenecek bir şey yok."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1502
 msgid "%(count)s signature to recover about %(algo)s ALGO"
 msgid_plural "%(count)s signatures to recover about %(algo)s ALGO"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Yaklaşık %(algo)s ALGO geri kazanmak için %(count)s imza"
+msgstr[1] "Yaklaşık %(algo)s ALGO geri kazanmak için %(count)s imza"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1518
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1745
 msgid "Nothing to sweep"
-msgstr ""
+msgstr "Temizlenecek bir şey yok"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1522
 msgid "Sign the next group"
-msgstr ""
+msgstr "Sonraki grubu imzala"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1540
 msgid "Signature %(current)s of %(total)s"
-msgstr ""
+msgstr "İmza %(current)s / %(total)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1735
 msgid "Reading your holdings…"
-msgstr ""
+msgstr "Varlıkların okunuyor…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1799
 msgid ""
@@ -177,369 +181,382 @@ msgid ""
 "empty holdings are offered - nothing that still holds a balance will be "
 "touched. %(reason)s"
 msgstr ""
+"Varlıkların bu adresin portföyüyle karşılaştırılamadı, bu yüzden yalnızca "
+"boş varlıklar sunuluyor - hâlâ bakiyesi olan hiçbir şeye dokunulmayacak. "
+"%(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1809
 msgid ""
 "Conversions are unavailable right now, so only close-outs are offered. "
 "%(reason)s"
 msgstr ""
+"Dönüştürmeler şu anda kullanılamıyor, bu yüzden yalnızca kapatmalar "
+"sunuluyor. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1817
 msgid "App opt-ins cannot be left right now. %(reason)s"
-msgstr ""
+msgstr "Uygulama opt-in'lerinden şu anda çıkılamıyor. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1830
 msgid "Kept, because the app refused to be left: %(apps)s."
-msgstr ""
+msgstr "Uygulama çıkışı reddettiği için tutuldu: %(apps)s."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
 msgid "This address holds no assets."
-msgstr ""
+msgstr "Bu adreste hiç token yok."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr ""
+msgstr "Burada toz yok."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"
-msgstr ""
+msgstr "Uygulama opt-in'leri"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2018
 msgid "Connect your wallet to sign this group."
-msgstr ""
+msgstr "Bu grubu imzalamak için cüzdanını bağla."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2025
 msgid "Check your wallet…"
-msgstr ""
+msgstr "Cüzdanını kontrol et…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2035
 msgid "Signed. Submitted as %(txid)s."
-msgstr ""
+msgstr "İmzalandı. %(txid)s olarak gönderildi."
 
 #: inhouse/historic/static/historic/historic.js:218
 msgid "Loading portfolio for %(when)s"
-msgstr ""
+msgstr "%(when)s için portföy yükleniyor"
 
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
-msgstr ""
+msgstr "Portföy yükleniyor…"
 
 #: inhouse/historic/static/historic/historic.js:882
 msgid "Are you sure you want to delete all the existing data?"
-msgstr ""
+msgstr "Mevcut tüm verileri silmek istediğinden emin misin?"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:412
 msgid "%(count)s new"
-msgstr ""
+msgstr "%(count)s yeni"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:527
 msgid "Refresh this page in real time"
-msgstr ""
+msgstr "Bu sayfayı gerçek zamanlı yenile"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:528
 msgid ""
 "Reload this page about once a minute, waiting for a pause if you are reading"
 msgstr ""
+"Bu sayfayı yaklaşık dakikada bir yeniden yükle; okuyorsan bir duraklama "
+"bekler"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:611
 msgid "%(time)s left"
-msgstr ""
+msgstr "%(time)s kaldı"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:623
 msgid "under a minute"
-msgstr ""
+msgstr "bir dakikadan az"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:627
 msgid "%(minutes)s min"
-msgstr ""
+msgstr "%(minutes)s dk"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:632
 msgid "%(hours)sh %(minutes)sm"
-msgstr ""
+msgstr "%(hours)s sa %(minutes)s dk"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:633
 msgid "%(hours)sh"
-msgstr ""
+msgstr "%(hours)s sa"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:90
 msgid "all of %(collection)s"
-msgstr ""
+msgstr "%(collection)s koleksiyonunun tamamı"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:110
 msgid "A group needs a name."
-msgstr ""
+msgstr "Grubun bir adı olmalı."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:115
 msgid "You can keep %(count)s groups on a page."
-msgstr ""
+msgstr "Bir sayfada %(count)s grup tutabilirsin."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:128
 msgid "This NFT is already in %(group)s with all of %(collection)s."
 msgstr ""
+"Bu NFT, %(collection)s koleksiyonunun tamamıyla birlikte zaten %(group)s "
+"grubunda."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:134
 msgid "A page can hold %(count)s grouped NFTs."
-msgstr ""
+msgstr "Bir sayfa en fazla %(count)s gruplanmış NFT tutabilir."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:138
 msgid "A group can draw from %(count)s collections."
-msgstr ""
+msgstr "Bir grup en fazla %(count)s koleksiyondan NFT alabilir."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:221
 msgid "New group…"
-msgstr ""
+msgstr "Yeni grup…"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:235
 msgid "Add the whole collection to a group"
-msgstr ""
+msgstr "Koleksiyonun tamamını bir gruba ekle"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:242
 msgid "Add to a group"
-msgstr ""
+msgstr "Bir gruba ekle"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:260
 msgid "Loading…"
-msgstr ""
+msgstr "Yükleniyor…"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:278
 msgid "Remove from group"
-msgstr ""
+msgstr "Gruptan çıkar"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:286
 msgid "This group could not be loaded. Close and open it again to retry."
-msgstr ""
+msgstr "Bu grup yüklenemedi. Yeniden denemek için kapatıp tekrar aç."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
 msgid "My groups"
-msgstr ""
+msgstr "Gruplarım"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
 msgid "My groups (kept in this browser)"
-msgstr ""
+msgstr "Gruplarım (bu tarayıcıda saklanır)"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:321
 msgid "Delete group"
-msgstr ""
+msgstr "Grubu sil"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:338
 msgid "Name of the new group:"
-msgstr ""
+msgstr "Yeni grubun adı:"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:363
 msgid "Delete the group %(group)s? Its NFTs stay where they are."
-msgstr ""
+msgstr "%(group)s grubu silinsin mi? NFT'leri olduğu yerde kalır."
 
 #: inhouse/swapcore/static/swap/swap.js:887
 msgid "Fetching best route…"
-msgstr ""
+msgstr "En iyi rota getiriliyor…"
 
 #: inhouse/swapcore/static/swap/swap.js:888
 msgid "Finding the best route"
-msgstr ""
+msgstr "En iyi rota bulunuyor"
 
 #: inhouse/swapcore/static/swap/swap.js:894
 msgid "No route available for this swap. Try a different amount or asset."
-msgstr ""
+msgstr "Bu swap için rota yok. Farklı bir miktar veya token dene."
 
 #: inhouse/swapcore/static/swap/swap.js:898
 msgid "No route available"
-msgstr ""
+msgstr "Rota yok"
 
 #: inhouse/swapcore/static/swap/swap.js:915
 msgid "Could not fetch a quote: %(reason)s"
-msgstr ""
+msgstr "Fiyat teklifi alınamadı: %(reason)s"
 
 #: inhouse/swapcore/static/swap/swap.js:919
 msgid "Quote unavailable"
-msgstr ""
+msgstr "Fiyat teklifi yok"
 
 #: inhouse/swapcore/static/swap/swap.js:929
 msgid "Not enough %(unit)s"
-msgstr ""
+msgstr "Yetersiz %(unit)s"
 
 #: inhouse/swapcore/static/swap/swap.js:930
 msgid "Not enough to cover this"
-msgstr ""
+msgstr "Bunu karşılamaya yetmiyor"
 
 #: inhouse/swapcore/static/swap/swap.js:940
 msgid "Connect the wallet for this address to swap."
-msgstr ""
+msgstr "Swap yapmak için bu adresin cüzdanını bağla."
 
 #: inhouse/swapcore/static/swap/swap.js:950
 msgid "Re-checking balance…"
-msgstr ""
+msgstr "Bakiye yeniden kontrol ediliyor…"
 
 #: inhouse/swapcore/static/swap/swap.js:951
 msgid "Re-checking balance"
-msgstr ""
+msgstr "Bakiye yeniden kontrol ediliyor"
 
 #: inhouse/swapcore/static/swap/swap.js:960
 msgid "Insufficient balance — it may have changed."
-msgstr ""
+msgstr "Yetersiz bakiye — değişmiş olabilir."
 
 #: inhouse/swapcore/static/swap/swap.js:967
 #: inhouse/swapcore/static/swap/swap.js:1018
 #: inhouse/swapcore/static/swap/swap.js:1031
 msgid "Awaiting signature…"
-msgstr ""
+msgstr "İmza bekleniyor…"
 
 #: inhouse/swapcore/static/swap/swap.js:968
 #: inhouse/swapcore/static/swap/swap.js:1015
 #: inhouse/swapcore/static/swap/swap.js:1019
 #: inhouse/swapcore/static/swap/swap.js:1033
 msgid "Check your wallet"
-msgstr ""
+msgstr "Cüzdanını kontrol et"
 
 #: inhouse/swapcore/static/swap/swap.js:984
 msgid "Building transaction…"
-msgstr ""
+msgstr "İşlem oluşturuluyor…"
 
 #: inhouse/swapcore/static/swap/swap.js:985
 msgid "Building transaction"
-msgstr ""
+msgstr "İşlem oluşturuluyor"
 
 #: inhouse/swapcore/static/swap/swap.js:1014
 msgid "Opting in — this is the first of two signatures…"
-msgstr ""
+msgstr "Opt-in yapılıyor — bu iki imzanın ilki…"
 
 #: inhouse/swapcore/static/swap/swap.js:1030
 msgid "Awaiting signature (may include opt-in)…"
-msgstr ""
+msgstr "İmza bekleniyor (opt-in içerebilir)…"
 
 #: inhouse/swapcore/static/swap/swap.js:1046
 msgid "Swap failed or cancelled: %(reason)s"
-msgstr ""
+msgstr "Swap başarısız oldu veya iptal edildi: %(reason)s"
 
 #: inhouse/swapcore/static/swap/swap.js:1049
 msgid "Try again"
-msgstr ""
+msgstr "Tekrar dene"
 
 #: inhouse/swapcore/static/swap/swap.js:1055
 msgid "Swap submitted"
-msgstr ""
+msgstr "Swap gönderildi"
 
 #: inhouse/swapcore/static/swap/swap.js:1194
 msgid "Quote ready"
-msgstr ""
+msgstr "Fiyat teklifi hazır"
 
 #: inhouse/swapcore/static/swap/swap.js:1217
 msgid "Maximum sent"
-msgstr ""
+msgstr "Gönderilecek en fazla"
 
 #: inhouse/swapcore/static/swap/swap.js:1219
 msgid "Minimum received"
-msgstr ""
+msgstr "Alınacak en az"
 
 #: inhouse/swapcore/static/swap/swap.js:1226
 msgid "Price impact"
-msgstr ""
+msgstr "Fiyat etkisi"
 
 #: inhouse/swapcore/static/swap/swap.js:1230
 msgid "Network fee"
-msgstr ""
+msgstr "Ağ ücreti"
 
 #: inhouse/swapcore/static/swap/swap.js:1232
 msgid "Route"
-msgstr ""
+msgstr "Rota"
 
 #: inhouse/swapcore/static/swap/swap.js:1247
 msgid "Best route across %(count)s venue"
 msgid_plural "Best route across %(count)s venues"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s platformda en iyi rota"
+msgstr[1] "%(count)s platformda en iyi rota"
 
 #: inhouse/swapcore/static/swap/swap.js:1275
 msgid "Need up to %(need)s but you have %(have)s."
-msgstr ""
+msgstr "En fazla %(need)s gerekiyor ama sende %(have)s var."
 
 #: inhouse/swapcore/static/swap/swap.js:1276
 msgid "You only have %(have)s (tried to sell %(need)s)."
-msgstr ""
+msgstr "Sende yalnızca %(have)s var (satmaya çalışılan: %(need)s)."
 
 #: inhouse/swapcore/static/swap/swap.js:1343
 msgid "Select a token"
-msgstr ""
+msgstr "Bir token seç"
 
 #: inhouse/swapcore/static/swap/swap.js:1344
 msgid "Enter an amount"
-msgstr ""
+msgstr "Bir miktar gir"
 
 #: inhouse/swapcore/static/swap/swap.js:1345
 msgid "Opt in and swap"
-msgstr ""
+msgstr "Opt-in yap ve swap et"
 
 #: inhouse/swapcore/static/swap/swap.js:1345
 #: inhouse/swapcore/static/swap/swap.js:2229
 msgctxt "button"
 msgid "Swap"
-msgstr ""
+msgstr "Swap"
 
 #: inhouse/swapcore/static/swap/swap.js:1432
 msgid "Swap is not available for this address."
-msgstr ""
+msgstr "Bu adres için swap kullanılamıyor."
 
 #: inhouse/swapcore/static/swap/swap.js:1623
 msgid "asset"
-msgstr ""
+msgstr "token"
 
 #: inhouse/swapcore/static/swap/swap.js:1630
 msgid "Buying %(unit)s (#%(id)s) — type to change"
-msgstr ""
+msgstr "Alınan: %(unit)s (#%(id)s) — değiştirmek için yaz"
 
 #: inhouse/swapcore/static/swap/swap.js:1661
 #: inhouse/swapcore/static/swap/swap.js:2015
 msgid "Search name, unit or asset ID"
-msgstr ""
+msgstr "Ad, birim veya token ID ara"
 
 #: inhouse/swapcore/static/swap/swap.js:1690
 msgid "Swap submitted: "
-msgstr ""
+msgstr "Swap gönderildi: "
 
 #: inhouse/swapcore/static/swap/swap.js:1804
 msgid "Connect wallet to swap"
-msgstr ""
+msgstr "Swap için cüzdan bağla"
 
 #: inhouse/swapcore/static/swap/swap.js:1823
 msgid "Select"
-msgstr ""
+msgstr "Seç"
 
 #: inhouse/swapcore/static/swap/swap.js:1824
 msgid "Select token"
-msgstr ""
+msgstr "Token seç"
 
 #: inhouse/swapcore/static/swap/swap.js:1858
 msgid "Swap the two assets"
-msgstr ""
+msgstr "İki tokenin yerini değiştir"
 
 #: inhouse/swapcore/static/swap/swap.js:1859
 msgid "You can only swap into this direction from an asset you hold"
-msgstr ""
+msgstr "Bu yönde yalnızca sahip olduğun bir tokenden swap yapabilirsin"
 
 #: inhouse/swapcore/static/swap/swap.js:1929
 msgid "You hold nothing else to spend on this swap."
-msgstr ""
+msgstr "Bu swap'ta harcayacak başka bir şeyin yok."
 
 #: inhouse/swapcore/static/swap/swap.js:1946
 msgid "Select a token to pay with"
-msgstr ""
+msgstr "Ödeme yapılacak bir token seç"
 
 #: inhouse/swapcore/static/swap/swap.js:1946
 msgid "Select a token to receive"
-msgstr ""
+msgstr "Alınacak bir token seç"
 
 #: inhouse/swapcore/static/swap/swap.js:2031
 msgid "At %(value)s% a swap can fill far below the price you were quoted."
 msgstr ""
+"Kayma %(value)s% olduğunda swap, sana teklif edilen fiyatın çok altında "
+"gerçekleşebilir."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
 msgid ""
 "Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
 msgstr ""
+"%0,1'in altında çoğu swap onaylanmadan başarısız olur ve ücreti yine de "
+"ödersin."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"
-msgstr ""
+msgstr "Gizle"
 
 #: inhouse/swapcore/static/swap/swap.js:2370
 msgid "You hold no other assets to spend on a buy."
-msgstr ""
+msgstr "Alım için harcayacak başka tokenin yok."
