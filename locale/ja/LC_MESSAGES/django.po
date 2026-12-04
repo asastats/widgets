@@ -6,13 +6,13 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 06:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -20,39 +20,39 @@ msgstr ""
 
 #: inhouse/alerts/forms.py:42
 msgid "1 hour"
-msgstr ""
+msgstr "1 時間"
 
 #: inhouse/alerts/forms.py:43
 msgid "6 hours"
-msgstr ""
+msgstr "6 時間"
 
 #: inhouse/alerts/forms.py:44
 msgid "24 hours"
-msgstr ""
+msgstr "24 時間"
 
 #: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
 msgid "7 days"
-msgstr ""
+msgstr "7 日"
 
 #: inhouse/alerts/forms.py:118
 msgid "A threshold has to be more than zero."
-msgstr ""
+msgstr "しきい値はゼロより大きくしてください。"
 
 #: inhouse/alerts/forms.py:153
 msgid "Choose an asset to watch."
-msgstr ""
+msgstr "ウォッチするトークンを選んでください。"
 
 #: inhouse/alerts/forms.py:162
 msgid "Choose a period."
-msgstr ""
+msgstr "期間を選んでください。"
 
 #: inhouse/alerts/forms.py:165
 msgid "A percentage move cannot be more than 100."
-msgstr ""
+msgstr "変動率は 100 を超えられません。"
 
 #: inhouse/alerts/forms.py:171
 msgid "Choose a collection to watch."
-msgstr ""
+msgstr "ウォッチするコレクションを選んでください。"
 
 #: inhouse/alerts/forms.py:212
 #, python-format
@@ -63,92 +63,97 @@ msgid_plural ""
 "Portfolio alerts cover %(allowed)s pages on your plan, and you are watching "
 "that many."
 msgstr[0] ""
-msgstr[1] ""
+"現在のプランでポートフォリオのアラートを設定できるページは %(allowed)s 件で、"
+"すでにその数をウォッチしています。"
 
 #: inhouse/alerts/forms.py:219
 msgid "Remove one to watch another."
-msgstr ""
+msgstr "別のものをウォッチするには、いずれかを削除してください。"
 
 #: inhouse/alerts/forms.py:221
 msgid "Remove one, or upgrade to watch more."
-msgstr ""
+msgstr "いずれかを削除するか、アップグレードしてさらにウォッチしてください。"
 
 #: inhouse/alerts/forms.py:268
 msgid "Alerts are available from the Asastatser tier."
-msgstr ""
+msgstr "アラートは Asastatser プランから利用できます。"
 
 #: inhouse/alerts/forms.py:275
 msgid ""
 "That alert watches a portfolio, which is available from the Asastatser tier. "
 "Asset price alerts are included with your plan."
 msgstr ""
+"そのアラートはポートフォリオをウォッチするもので、Asastatser プランから利用で"
+"きます。トークン価格のアラートは現在のプランに含まれています。"
 
 #: inhouse/alerts/forms.py:289
 #, python-format
 msgid "That is all %(allowed)s of your alerts."
-msgstr ""
+msgstr "アラートの上限 %(allowed)s 件に達しました。"
 
 #: inhouse/alerts/forms.py:292 inhouse/alerts/templates/alerts/_panel.html:269
 msgid "Remove one to make room for another."
-msgstr ""
+msgstr "空きを作るには、いずれかを削除してください。"
 
 #: inhouse/alerts/forms.py:294
 msgid "Remove one, or upgrade for more."
-msgstr ""
+msgstr "いずれかを削除するか、アップグレードして上限を増やしてください。"
 
 #: inhouse/alerts/models.py:37
 msgid "Asset price"
-msgstr ""
+msgstr "トークン価格"
 
 #: inhouse/alerts/models.py:38
 msgid "Asset price, percentage move"
-msgstr ""
+msgstr "トークン価格の変動率"
 
 #: inhouse/alerts/models.py:41
 msgid "Asset's pooled liquidity, percentage move"
-msgstr ""
+msgstr "トークンのプール流動性の変動率"
 
 #: inhouse/alerts/models.py:43
 msgid "How much of an asset I hold"
-msgstr ""
+msgstr "トークンの保有量"
 
 #: inhouse/alerts/models.py:44
 msgid "What my holding of an asset is worth"
-msgstr ""
+msgstr "保有トークンの評価額"
 
 #: inhouse/alerts/models.py:45
 msgid "Portfolio total"
-msgstr ""
+msgstr "ポートフォリオの合計"
 
 #: inhouse/alerts/models.py:46
 msgid "Portfolio total, percentage move"
-msgstr ""
+msgstr "ポートフォリオ合計の変動率"
 
 #: inhouse/alerts/models.py:47
 msgid "Value sent out of the portfolio in one block"
-msgstr ""
+msgstr "1 ブロックでポートフォリオから送出された額"
 
 #: inhouse/alerts/models.py:48
 msgid "NFT collection floor"
-msgstr ""
+msgstr "NFT コレクションのフロア"
 
 #: inhouse/alerts/models.py:54
 msgid "Rises above"
-msgstr ""
+msgstr "上回ったとき"
 
 #: inhouse/alerts/models.py:55
 msgid "Falls below"
-msgstr ""
+msgstr "下回ったとき"
 
 #: inhouse/alerts/templates/alerts/_panel.html:74
 msgid "Watch"
-msgstr ""
+msgstr "ウォッチ"
 
 #: inhouse/alerts/templates/alerts/_panel.html:93
 msgid ""
 "Portfolio alerts &mdash; your total, a holding, what a holding is worth "
 "&mdash; come with Asastatser."
 msgstr ""
+"ポートフォリオのアラート &mdash; 合計、保有量、保有の評価額 &mdash; は "
+"Asastatser に含まれます。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:94
 #, python-format
@@ -157,92 +162,94 @@ msgid ""
 "&mdash; come with <a href=\"%(subscriptions_url)s\" "
 "class=\"link\">Asastatser</a>."
 msgstr ""
+"ポートフォリオのアラート &mdash; 合計、保有量、保有の評価額 &mdash; は <a "
+"href=\"%(subscriptions_url)s\" class=\"link\">Asastatser</a> に含まれます。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:119
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Asset"
-msgstr ""
+msgstr "トークン"
 
 #: inhouse/alerts/templates/alerts/_panel.html:136
 msgid "Choose asset"
-msgstr ""
+msgstr "トークンを選択"
 
 #: inhouse/alerts/templates/alerts/_panel.html:151
 msgid "Select an asset"
-msgstr ""
+msgstr "トークンを選択"
 
 #: inhouse/alerts/templates/alerts/_panel.html:153
 msgid "Back to the rule"
-msgstr ""
+msgstr "ルールに戻る"
 
 #: inhouse/alerts/templates/alerts/_panel.html:157
 #: inhouse/swapcore/templates/swap/_panel.html:179
 msgid "Search name, unit or asset ID"
-msgstr ""
+msgstr "名前、ユニット、アセット ID で検索"
 
 #: inhouse/alerts/templates/alerts/_panel.html:169
 msgid "Collection"
-msgstr ""
+msgstr "コレクション"
 
 #: inhouse/alerts/templates/alerts/_panel.html:171
 msgid "Choose a collection"
-msgstr ""
+msgstr "コレクションを選択"
 
 #: inhouse/alerts/templates/alerts/_panel.html:176
 msgid "The collections on this page."
-msgstr ""
+msgstr "このページのコレクション。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:180
 msgid "When it"
-msgstr ""
+msgstr "条件"
 
 #: inhouse/alerts/templates/alerts/_panel.html:201
 msgid "Threshold"
-msgstr ""
+msgstr "しきい値"
 
 #: inhouse/alerts/templates/alerts/_panel.html:206
 msgid "Threshold unit"
-msgstr ""
+msgstr "しきい値の単位"
 
 #: inhouse/alerts/templates/alerts/_panel.html:232
 msgid "Over"
-msgstr ""
+msgstr "期間"
 
 #: inhouse/alerts/templates/alerts/_panel.html:246
 msgid "A new alert starts reporting once it has this much history."
-msgstr ""
+msgstr "新しいアラートは、この期間の履歴がたまってから通知を始めます。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:252
 msgid "Save changes"
-msgstr ""
+msgstr "変更を保存"
 
 #: inhouse/alerts/templates/alerts/_panel.html:252
 msgid "Add alert"
-msgstr ""
+msgstr "アラートを追加"
 
 #: inhouse/alerts/templates/alerts/_panel.html:260
 msgid "Cancel"
-msgstr ""
+msgstr "キャンセル"
 
 #: inhouse/alerts/templates/alerts/_panel.html:265
 #, python-format
 msgid "That is all %(rules_allowed)s of your alerts."
-msgstr ""
+msgstr "アラートの上限 %(rules_allowed)s 件に達しました。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:267
 msgid "Upgrade for more"
-msgstr ""
+msgstr "アップグレードして増やす"
 
 #: inhouse/alerts/templates/alerts/_panel.html:280
 #, python-format
 msgid "%(rules_left)s of %(rules_allowed)s left"
-msgstr ""
+msgstr "残り %(rules_left)s / %(rules_allowed)s"
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:293
 msgid "the limit of your current plan."
-msgstr ""
+msgstr "現在のプランの上限です。"
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:297
@@ -251,34 +258,35 @@ msgid ""
 "<a href=\"%(subscriptions_url)s\" class=\"link\">a larger plan</a> keeps "
 "more."
 msgstr ""
+"<a href=\"%(subscriptions_url)s\" class=\"link\">上位のプラン</a>ではさらに設"
+"定できます。"
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:300
 msgid "the most any plan keeps."
-msgstr ""
+msgstr "全プランの中で最大の数です。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:311
 #, python-format
 msgid "%(kept)s of %(counter)s portfolio page."
 msgid_plural "%(kept)s of %(counter)s portfolio pages."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "ポートフォリオページ %(counter)s 件中 %(kept)s 件。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:326
 msgid "Change this alert"
-msgstr ""
+msgstr "このアラートを変更"
 
 #: inhouse/alerts/templates/alerts/_panel.html:326
 msgid "Edit"
-msgstr ""
+msgstr "編集"
 
 #: inhouse/alerts/templates/alerts/_panel.html:331
 msgid "Remove this alert"
-msgstr ""
+msgstr "このアラートを削除"
 
 #: inhouse/alerts/templates/alerts/_panel.html:334
 msgid "No alerts yet."
-msgstr ""
+msgstr "アラートはまだありません。"
 
 #: inhouse/alerts/templates/alerts/_toolbar.html:11
 #: inhouse/alerts/templates/alerts/_toolbar.html:20
@@ -286,30 +294,33 @@ msgstr ""
 #: inhouse/alerts/templates/alerts/modal.html:19
 #: inhouse/pnl/templates/pnl/_table.html:142
 msgid "Alerts"
-msgstr ""
+msgstr "アラート"
 
 #: inhouse/alerts/templates/alerts/_toolbar.html:19
 #: inhouse/alerts/templates/alerts/_toolbar.html:25
 msgid "Alerts are available from the Asastatser tier"
-msgstr ""
+msgstr "アラートは Asastatser プランから利用できます"
 
 #: inhouse/alerts/templates/alerts/modal.html:22
 msgid "Close"
-msgstr ""
+msgstr "閉じる"
 
 #: inhouse/alerts/templates/alerts/modal.html:29
 msgid ""
 "Alerts are available from the <span class=\"text-primary\">Asastatser</span> "
 "tier."
 msgstr ""
+"アラートは <span class=\"text-primary\">Asastatser</span> プランから利用でき"
+"ます。"
 
 #: inhouse/alerts/templates/alerts/modal.html:30
 msgid "See the plans"
-msgstr ""
+msgstr "プランを見る"
 
 #: inhouse/alerts/templates/alerts/modal.html:50
 msgid "On iPhone and iPad, alerts only arrive from the Home Screen."
 msgstr ""
+"iPhone と iPad では、ホーム画面から開いた場合にのみアラートが届きます。"
 
 #: inhouse/alerts/templates/alerts/modal.html:51
 #, python-format
@@ -317,20 +328,24 @@ msgid ""
 "Tap Share, then <em>Add to Home Screen</em>, and open %(WEBSITE_NAME)s from "
 "there. Rules you save now will be waiting."
 msgstr ""
+"共有をタップして<em>ホーム画面に追加</em>を選び、そこから %(WEBSITE_NAME)s を"
+"開いてください。今保存したルールはそのまま残ります。"
 
 #: inhouse/alerts/templates/alerts/modal.html:55
 msgid "This iOS is too old for web alerts."
-msgstr ""
+msgstr "この iOS はウェブアラートに対応していません。"
 
 #: inhouse/alerts/templates/alerts/modal.html:56
 msgid ""
 "They need iOS 16.4 or later. Rules you save now will be kept, and will start "
 "arriving once the device is updated."
 msgstr ""
+"iOS 16.4 以降が必要です。今保存したルールは保持され、端末をアップデートすると"
+"届き始めます。"
 
 #: inhouse/alerts/templates/alerts/modal.html:60
 msgid "This browser cannot receive web alerts."
-msgstr ""
+msgstr "このブラウザーはウェブアラートを受信できません。"
 
 #: inhouse/alerts/templates/alerts/modal.html:61
 #, python-format
@@ -338,10 +353,12 @@ msgid ""
 "Rules you save now are kept on your account, so they will be here when you "
 "open %(WEBSITE_NAME)s in a browser that can."
 msgstr ""
+"今保存したルールはアカウントに保持されるので、対応しているブラウザーで "
+"%(WEBSITE_NAME)s を開いたときにも残っています。"
 
 #: inhouse/alerts/templates/alerts/modal.html:103
 msgid "No device is set to receive these."
-msgstr ""
+msgstr "受信するよう設定された端末がありません。"
 
 #: inhouse/alerts/templates/alerts/modal.html:104
 #, python-format
@@ -352,11 +369,12 @@ msgid_plural ""
 "%(counter)s alerts saved, and nothing to send them to. They are held until a "
 "device is on, so nothing is lost - but nothing arrives either."
 msgstr[0] ""
-msgstr[1] ""
+"%(counter)s 件のアラートを保存しましたが、送信先がありません。端末がオンにな"
+"るまで保持されるので失われることはありませんが、何も届きません。"
 
 #: inhouse/alerts/templates/alerts/modal.html:109
 msgid "No browser is set to receive these."
-msgstr ""
+msgstr "受信するよう設定されたブラウザーがありません。"
 
 #: inhouse/alerts/templates/alerts/modal.html:110
 #, python-format
@@ -367,53 +385,54 @@ msgid_plural ""
 "%(counter)s alerts saved, and nothing to send them to. They are held until a "
 "browser is on, so nothing is lost - but nothing arrives either."
 msgstr[0] ""
-msgstr[1] ""
+"%(counter)s 件のアラートを保存しましたが、送信先がありません。ブラウザーがオ"
+"ンになるまで保持されるので失われることはありませんが、何も届きません。"
 
 #: inhouse/alerts/templates/alerts/modal.html:119
 msgid "Notify this device"
-msgstr ""
+msgstr "この端末に通知"
 
 #: inhouse/alerts/templates/alerts/modal.html:119
 msgid "Notify this browser"
-msgstr ""
+msgstr "このブラウザーに通知"
 
 #: inhouse/alerts/templates/alerts/modal.html:123
 #, python-format
 msgid "%(counter)s browser"
 msgid_plural "%(counter)s browsers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(counter)s 個のブラウザー"
 
 #: inhouse/alerts/templates/alerts/modal.html:124
 #, python-format
 msgid "%(counter)s phone"
 msgid_plural "%(counter)s phones"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(counter)s 台のスマートフォン"
 
 #: inhouse/alerts/templates/alerts/modal.html:125
 #, python-format
 msgid "Alerts go to %(browsers)s and %(phones)s on your account."
-msgstr ""
+msgstr "アラートはアカウントの %(browsers)s と %(phones)s に届きます。"
 
 #: inhouse/alerts/templates/alerts/modal.html:125
 #, python-format
 msgid "Alerts go to %(devices)s on your account."
-msgstr ""
+msgstr "アラートはアカウントの %(devices)s に届きます。"
 
 #: inhouse/alerts/templates/alerts/modal.html:130
 msgid "This deployment cannot send notifications."
-msgstr ""
+msgstr "この環境では通知を送信できません。"
 
 #: inhouse/alerts/templates/alerts/modal.html:131
 msgid "Rules are saved and will be delivered once it is configured."
-msgstr ""
+msgstr "ルールは保存され、設定が済むと配信されます。"
 
 #: inhouse/alerts/templates/alerts/modal.html:151
 msgid ""
 "Alerts are not switched on for this site yet: rules are saved, but nothing "
 "is sent."
 msgstr ""
+"このサイトではまだアラートが有効になっていません。ルールは保存されますが、何"
+"も送信されません。"
 
 #: inhouse/asastats/templates/asastats/index.html:2
 #: inhouse/folks/templates/folks/index.html:2
@@ -421,7 +440,7 @@ msgstr ""
 #: inhouse/hogswap/templates/hogswap/index.html:2
 #, python-format
 msgid "Swap (%(router)s)"
-msgstr ""
+msgstr "スワップ（%(router)s）"
 
 #: inhouse/asastats/templates/asastats/index.html:18
 #: inhouse/folks/templates/folks/index.html:15
@@ -430,7 +449,7 @@ msgstr ""
 #: inhouse/swapcore/templates/swap/_swap_modal.html:16
 msgctxt "title"
 msgid "Swap"
-msgstr ""
+msgstr "スワップ"
 
 #: inhouse/asastats/templates/asastats/index.html:37
 #: inhouse/folks/templates/folks/index.html:34
@@ -438,54 +457,58 @@ msgstr ""
 #: inhouse/hogswap/templates/hogswap/index.html:33
 msgid "Connect the wallet that owns an address on this page to swap from it."
 msgstr ""
+"このページのアドレスからスワップするには、そのアドレスを所有するウォレットを"
+"接続してください。"
 
 #: inhouse/asastats/views.py:162
 msgid "the router is unavailable"
-msgstr ""
+msgstr "ルーターを利用できません"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:19
 #: inhouse/dustsweep/templates/dustsweep/index.html:2
 #: inhouse/dustsweep/templates/dustsweep/index.html:17
 msgid "Dust Sweep"
-msgstr ""
+msgstr "Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:25
 msgid "What counts as dust"
-msgstr ""
+msgstr "ダストとみなす基準"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:35
 msgid "Close dust sweep"
-msgstr ""
+msgstr "Dust Sweep を閉じる"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:42
 msgid "Sweep holdings worth up to"
-msgstr ""
+msgstr "次の額までの保有を整理"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:51
 msgid "Custom dust threshold in ALGO"
-msgstr ""
+msgstr "ダストのしきい値（ALGO、カスタム）"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:59
 msgid "Which holdings to show"
-msgstr ""
+msgstr "表示する保有"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:61
 msgid "To sweep"
-msgstr ""
+msgstr "整理対象"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:63
 msgid "Everything"
-msgstr ""
+msgstr "すべて"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:72
 msgid "Reading your holdings…"
-msgstr ""
+msgstr "保有を読み込み中…"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:79
 msgid ""
 "Closing a holding returns the 0.1 ALGO it locks; leaving an app returns what "
 "its opt-in locks."
 msgstr ""
+"保有を解除するとロックされていた 0.1 ALGO が戻り、アプリから抜けるとそのオプ"
+"トインでロックされていた分が戻ります。"
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:21
 msgid ""
@@ -493,58 +516,62 @@ msgid ""
 "what a sweep recovers is that minimum balance rather than the tokens "
 "themselves."
 msgstr ""
+"空のトークン保有を解除すると、ロックされていた 0.1&nbsp;ALGO が戻ります。整理"
+"で回収できる額の大半は、トークンそのものではなくこの最低残高です。"
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:36
 msgid "Sweep this address"
-msgstr ""
+msgstr "このアドレスを整理"
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:46
 msgid "Connect the wallet that owns an address on this page to sweep it."
 msgstr ""
+"このページのアドレスを整理するには、そのアドレスを所有するウォレットを接続し"
+"てください。"
 
 #: inhouse/dustsweep/views.py:148
 msgid "the sweep is unavailable"
-msgstr ""
+msgstr "整理は利用できません"
 
 #: inhouse/historic/structs.py:181
 msgid "Fetch"
-msgstr ""
+msgstr "取得"
 
 #: inhouse/historic/structs.py:181
 msgid "Analysis"
-msgstr ""
+msgstr "分析"
 
 #: inhouse/historic/structs.py:181
 #: inhouse/historic/templates/historic/index.html:67
 #: inhouse/pnl/templates/pnl/_process.html:20
 msgid "Process"
-msgstr ""
+msgstr "処理"
 
 #: inhouse/historic/templates/historic/address_locked.html:7
 msgid "Address is currently locked for processing!"
-msgstr ""
+msgstr "このアドレスは現在処理のためロックされています！"
 
 #: inhouse/historic/templates/historic/assets.html:25
 #: inhouse/historic/templates/historic/assets.html:107
 #, python-format
 msgid "Show in %(explorer)s"
-msgstr ""
+msgstr "%(explorer)s で表示"
 
 #: inhouse/historic/templates/historic/assets.html:27
 msgid "Unit name"
-msgstr ""
+msgstr "ユニット名"
 
 #: inhouse/historic/templates/historic/assets.html:30
 msgid "Total supply"
-msgstr ""
+msgstr "総供給量"
 
 #: inhouse/historic/templates/historic/assets.html:33
 msgid "Decimals"
-msgstr ""
+msgstr "小数点以下の桁数"
 
 #: inhouse/historic/templates/historic/assets.html:38
 msgid "Official URL"
-msgstr ""
+msgstr "公式 URL"
 
 #: inhouse/historic/templates/historic/assets.html:61
 #: inhouse/historic/templates/historic/assets.html:65
@@ -553,161 +580,171 @@ msgstr ""
 #: inhouse/historic/templates/historic/assets.html:142
 #, python-format
 msgid "Go to %(name)s page"
-msgstr ""
+msgstr "%(name)s のページへ移動"
 
 #: inhouse/historic/templates/historic/assets.html:108
 #, python-format
 msgid "Title: %(title)s"
-msgstr ""
+msgstr "タイトル：%(title)s"
 
 #: inhouse/historic/templates/historic/assets.html:109
 #, python-format
 msgid "Rarity: %(rarity)s"
-msgstr ""
+msgstr "レアリティ：%(rarity)s"
 
 #: inhouse/historic/templates/historic/assets.html:126
 msgid "Visit additional NFT's URL"
-msgstr ""
+msgstr "NFT の追加 URL を開く"
 
 #: inhouse/historic/templates/historic/assets.html:141
 msgid "Estimated value"
-msgstr ""
+msgstr "推定評価額"
 
 #: inhouse/historic/templates/historic/assets.html:142
 msgid "Listed at"
-msgstr ""
+msgstr "出品価格"
 
 #: inhouse/historic/templates/historic/assets.html:148
 msgid "View original NFT through an IPFS gateway"
-msgstr ""
+msgstr "IPFS ゲートウェイで元の NFT を表示"
 
 #: inhouse/historic/templates/historic/assets.html:250
 msgid "Total value:"
-msgstr ""
+msgstr "合計評価額："
 
 #: inhouse/historic/templates/historic/assets.html:260
 msgid "Balance"
-msgstr ""
+msgstr "残高"
 
 #: inhouse/historic/templates/historic/assets.html:264
 msgid "Staked"
-msgstr ""
+msgstr "ステーキング中"
 
 #: inhouse/historic/templates/historic/assets.html:268
 msgid "Liquidity"
-msgstr ""
+msgstr "流動性"
 
 #: inhouse/historic/templates/historic/assets.html:272
 msgid "DeFi"
-msgstr ""
+msgstr "DeFi"
 
 #: inhouse/historic/templates/historic/assets.html:276
 msgid "NFT"
-msgstr ""
+msgstr "NFT"
 
 #: inhouse/historic/templates/historic/assets.html:307
 msgid "Click totals to show charts"
-msgstr ""
+msgstr "合計をクリックしてチャートを表示"
 
 #: inhouse/historic/templates/historic/assets.html:312
 msgid "Filter"
-msgstr ""
+msgstr "フィルター"
 
 #: inhouse/historic/templates/historic/index.html:2
 #: inhouse/historic/templates/historic/index.html:12
 msgid "Historic data"
-msgstr ""
+msgstr "履歴データ"
 
 #: inhouse/historic/templates/historic/index.html:19
 msgid "Click to show/hide bundle's addresses"
-msgstr ""
+msgstr "クリックでアドレスグループのアドレスを表示／非表示"
 
 #: inhouse/historic/templates/historic/index.html:24
 #, python-format
 msgid "Historic data for address %(addr)s"
-msgstr ""
+msgstr "アドレス %(addr)s の履歴データ"
 
 #: inhouse/historic/templates/historic/index.html:34
 msgid "Bars"
-msgstr ""
+msgstr "棒グラフ"
 
 #: inhouse/historic/templates/historic/index.html:35
 msgid "Candles"
-msgstr ""
+msgstr "ローソク足"
 
 #: inhouse/historic/templates/historic/index.html:36
 #: inhouse/pnl/templates/pnl/_table.html:4
 msgid "Update"
-msgstr ""
+msgstr "更新"
 
 #: inhouse/historic/templates/historic/index.html:37
 #: inhouse/pnl/templates/pnl/index.html:12
 msgid "Settings"
-msgstr ""
+msgstr "設定"
 
 #: inhouse/historic/templates/historic/index.html:42
 #: inhouse/historic/templates/historic/index.html:51
 msgid "Reset chart"
-msgstr ""
+msgstr "チャートをリセット"
 
 #: inhouse/historic/templates/historic/index.html:46
 #: inhouse/historic/templates/historic/index.html:55
 msgid ""
 "Zoom: pinch, or Ctrl + scroll. Move: drag with one finger, or Ctrl + drag."
 msgstr ""
+"ズーム：ピンチ、または Ctrl + スクロール。移動：1 本指でドラッグ、または "
+"Ctrl + ドラッグ。"
 
 #: inhouse/historic/templates/historic/index.html:82
 msgid "Candlestick chart"
-msgstr ""
+msgstr "ローソク足チャート"
 
 #: inhouse/historic/templates/historic/index.html:83
 msgid ""
 "Click a candle with the left mouse button (tap on mobile) to retrieve data "
 "for timestamp related to <strong>low</strong> value."
 msgstr ""
+"ローソク足を左クリック（モバイルではタップ）すると、<strong>安値</strong>の時"
+"点のデータを取得します。"
 
 #: inhouse/historic/templates/historic/index.html:84
 msgid ""
 "Click a candle with the middle mouse button (long-press on mobile) to "
 "retrieve data for timestamp related to <strong>high</strong> value."
 msgstr ""
+"ローソク足を中クリック（モバイルでは長押し）すると、<strong>高値</strong>の時"
+"点のデータを取得します。"
 
 #: inhouse/historic/templates/historic/index.html:85
 msgid ""
 "Hold CTRL while clicking to retrieve data for timestamp related to "
 "<strong>open</strong>, respectively <strong>close</strong> value."
 msgstr ""
+"CTRL を押しながらクリックすると、それぞれ<strong>始値</strong>、<strong>終値"
+"</strong>の時点のデータを取得します。"
 
 #: inhouse/historic/templates/historic/index.html:89
 msgid "This is a BETA software"
-msgstr ""
+msgstr "これはベータ版のソフトウェアです"
 
 #: inhouse/historic/templates/historic/index.html:90
 msgid "Changes and bug fixes are deployed on a daily basis."
-msgstr ""
+msgstr "変更とバグ修正は毎日反映されます。"
 
 #: inhouse/historic/templates/historic/index.html:92
 msgid ""
 "After you get confirmation that bugs which have affected your data have been "
 "fixed, click below to start from scratch."
 msgstr ""
+"データに影響したバグが修正されたと確認できたら、下をクリックして最初からやり"
+"直してください。"
 
 #: inhouse/historic/templates/historic/index.html:97
 msgid "Reset"
-msgstr ""
+msgstr "リセット"
 
 #: inhouse/historic/templates/historic/index.html:110
 msgid "Show total value without NFTs"
-msgstr ""
+msgstr "NFT を除いた合計評価額を表示"
 
 #: inhouse/historic/templates/historic/index.html:112
 msgid "Total without NFTs"
-msgstr ""
+msgstr "NFT を除く合計"
 
 #: inhouse/historic/templates/historic/processing.html:18
 #, python-format
 msgid "%(address)s total"
-msgstr ""
+msgstr "%(address)s の合計"
 
 #: inhouse/historic/views.py:21
 #, python-format
@@ -715,6 +752,8 @@ msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
 "tier</a> allows you to evaluate historic data for up to %s address(es)."
 msgstr ""
+"現在の<a href='/subscriptions/' target='_blank' rel='noopener'>サブスクリプ"
+"ションのプラン</a>では、最大 %s 件のアドレスの履歴データを評価できます。"
 
 #: inhouse/historic/views.py:26
 #, python-format
@@ -722,34 +761,36 @@ msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
 "address(es)."
 msgstr ""
+"現在のサブスクリプションのプランでは、最大 %s 件のアドレスの履歴データを評価"
+"できます。"
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
-msgstr ""
+msgstr "このグループを読み込めませんでした。閉じてからもう一度開いてください。"
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group holds no NFTs on this page."
-msgstr ""
+msgstr "このグループには、このページの NFT がありません。"
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:11
 msgid "Some of this group's collections could not be loaded."
-msgstr ""
+msgstr "このグループの一部のコレクションを読み込めませんでした。"
 
 #: inhouse/pnl/display.py:32
 msgid "Deposit"
-msgstr ""
+msgstr "入金"
 
 #: inhouse/pnl/display.py:33
 msgid "Withdrawal"
-msgstr ""
+msgstr "出金"
 
 #: inhouse/pnl/display.py:34
 msgid "Swap"
-msgstr ""
+msgstr "スワップ"
 
 #: inhouse/pnl/display.py:35
 msgid "Swap (no price)"
-msgstr ""
+msgstr "スワップ（価格なし）"
 
 #: inhouse/pnl/display.py:36 inhouse/pnl/templates/pnl/_row.html:9
 #: inhouse/pnl/templates/pnl/_table.html:27
@@ -757,131 +798,130 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:79
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Income"
-msgstr ""
+msgstr "収入"
 
 #: inhouse/pnl/display.py:37 inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Cost"
-msgstr ""
+msgstr "費用"
 
 #: inhouse/pnl/display.py:38
 msgid "Fee"
-msgstr ""
+msgstr "手数料"
 
 #: inhouse/pnl/display.py:39
 msgid "Liquidity added"
-msgstr ""
+msgstr "流動性を追加"
 
 #: inhouse/pnl/display.py:40
 msgid "Liquidity removed"
-msgstr ""
+msgstr "流動性を引き出し"
 
 #: inhouse/pnl/display.py:41
 msgid "Deposited in dApp"
-msgstr ""
+msgstr "dApp に預け入れ"
 
 #: inhouse/pnl/display.py:42
 msgid "Withdrawn from dApp"
-msgstr ""
+msgstr "dApp から引き出し"
 
 #: inhouse/pnl/display.py:43
 msgid "To your other wallet"
-msgstr ""
+msgstr "自分の他のウォレットへ"
 
 #: inhouse/pnl/display.py:44
 msgid "From your other wallet"
-msgstr ""
+msgstr "自分の他のウォレットから"
 
 #: inhouse/pnl/display.py:48
 msgid "Break-even"
-msgstr ""
+msgstr "損益分岐点"
 
 #: inhouse/pnl/display.py:243 inhouse/pnl/display.py:291
 #, python-format
 msgid "LP token %(asset)s"
-msgstr ""
+msgstr "LP トークン %(asset)s"
 
 #: inhouse/pnl/display.py:351
 msgid "Holdings without a current price"
-msgstr ""
+msgstr "現在価格のない保有"
 
 #: inhouse/pnl/display.py:352
 msgid "Left out of value and unrealized; the amount is their cost."
-msgstr ""
+msgstr "評価額と未実現損益から除外。金額はその原価です。"
 
 #: inhouse/pnl/display.py:356
 msgid "LP token without a pool price"
-msgstr ""
+msgstr "プール価格のない LP トークン"
 
 #: inhouse/pnl/display.py:358
 msgid "No current price"
-msgstr ""
+msgstr "現在価格なし"
 
 #: inhouse/pnl/display.py:365
 msgid "Sold beyond the known history"
-msgstr ""
+msgstr "既知の履歴を超える売却"
 
 #: inhouse/pnl/display.py:367
 msgid ""
 "Their cost is unknown, so these sales are left out of realized; the amount "
 "is what they fetched."
-msgstr ""
+msgstr "原価が不明なため、これらの売却は実現損益から除外。金額は売却代金です。"
 
 #: inhouse/pnl/display.py:373
 #, python-format
 msgid "%(quantity)s units"
-msgstr ""
+msgstr "%(quantity)s 単位"
 
 #: inhouse/pnl/display.py:381
 msgid "Events without a price"
-msgstr ""
+msgstr "価格のないイベント"
 
 #: inhouse/pnl/display.py:382
 msgid "Each counts as zero; open the asset to see which."
-msgstr ""
+msgstr "それぞれゼロとして数えます。どれかはトークンを開いて確認してください。"
 
 #: inhouse/pnl/display.py:386
 #, python-format
 msgid "%(count)s event"
 msgid_plural "%(count)s events"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s 件のイベント"
 
 #: inhouse/pnl/models.py:65
 msgid "Comma (,)"
-msgstr ""
+msgstr "カンマ（,）"
 
 #: inhouse/pnl/models.py:66
 msgid "Semicolon (;)"
-msgstr ""
+msgstr "セミコロン（;）"
 
 #: inhouse/pnl/models.py:67
 msgid "Tab"
-msgstr ""
+msgstr "タブ"
 
 #: inhouse/pnl/models.py:70
 msgid "Average cost"
-msgstr ""
+msgstr "平均原価法"
 
 #: inhouse/pnl/models.py:71
 msgid "FIFO (first in, first out)"
-msgstr ""
+msgstr "FIFO（先入先出法）"
 
 #: inhouse/pnl/models.py:72
 msgid "LIFO (last in, first out)"
-msgstr ""
+msgstr "LIFO（後入先出法）"
 
 #: inhouse/pnl/models.py:73
 msgid "HIFO (highest cost out first)"
-msgstr ""
+msgstr "HIFO（高原価先出法）"
 
 #: inhouse/pnl/models.py:75
 msgid "US Letter"
-msgstr ""
+msgstr "US レター"
 
 #: inhouse/pnl/models.py:173
 msgid "Deposit cost"
-msgstr ""
+msgstr "入金の原価"
 
 #: inhouse/pnl/models.py:173 inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:14
@@ -890,34 +930,34 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:128
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Value"
-msgstr ""
+msgstr "評価額"
 
 #: inhouse/pnl/models.py:173
 msgid "Wallet"
-msgstr ""
+msgstr "ウォレット"
 
 #: inhouse/pnl/templates/pnl/_alert.html:2
 #, python-format
 msgid "Alert set: %(direction)s %(threshold)s %(unit)s."
-msgstr ""
+msgstr "アラート設定済み：%(threshold)s %(unit)s を%(direction)s。"
 
 #: inhouse/pnl/templates/pnl/_alert.html:2
 msgid "Manage alerts"
-msgstr ""
+msgstr "アラートを管理"
 
 #: inhouse/pnl/templates/pnl/_asset.html:3
 msgid "Back to the table"
-msgstr ""
+msgstr "表に戻る"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:11
 msgid "Date"
-msgstr ""
+msgstr "日付"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:12
 msgid "Event"
-msgstr ""
+msgstr "イベント"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:13
@@ -926,7 +966,7 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:76
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Quantity"
-msgstr ""
+msgstr "数量"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:16
@@ -936,117 +976,123 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:78
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Realized"
-msgstr ""
+msgstr "実現損益"
 
 #: inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:17
 msgid "Transaction"
-msgstr ""
+msgstr "トランザクション"
 
 #: inhouse/pnl/templates/pnl/_asset.html:12
 msgid "no price"
-msgstr ""
+msgstr "価格なし"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 #, python-format
 msgid "Set by you on %(date)s"
-msgstr ""
+msgstr "%(date)s に自分で設定"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 #, python-format
 msgid "you paid %(amount)s %(currency)s"
-msgstr ""
+msgstr "支払額 %(amount)s %(currency)s"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid ""
 "What you paid for this deposit in total, instead of its market value on "
 "arrival"
-msgstr ""
+msgstr "到着時の時価の代わりに、この入金に支払った合計額"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Set cost"
-msgstr ""
+msgstr "原価を設定"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Change cost"
-msgstr ""
+msgstr "原価を変更"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Paid in total"
-msgstr ""
+msgstr "支払った合計額"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Remove your cost"
-msgstr ""
+msgstr "設定した原価を削除"
 
 #: inhouse/pnl/templates/pnl/_asset.html:20
 msgid "No events."
-msgstr ""
+msgstr "イベントはありません。"
 
 #: inhouse/pnl/templates/pnl/_chart.html:4
 msgid "Profit and loss over time"
-msgstr ""
+msgstr "損益の推移"
 
 #: inhouse/pnl/templates/pnl/_chart.html:7
 #, python-format
 msgid "Cumulative profit and loss from %(start)s to %(end)s, now %(last)s"
-msgstr ""
+msgstr "%(start)s から %(end)s までの累積損益、現在 %(last)s"
 
 #: inhouse/pnl/templates/pnl/_chart.html:13
 #, python-format
 msgid "high %(high)s, low %(low)s"
-msgstr ""
+msgstr "最高 %(high)s、最低 %(low)s"
 
 #: inhouse/pnl/templates/pnl/_chart.html:14
 #, python-format
 msgid "Largest fall: %(amount)s, from %(start)s to %(end)s."
-msgstr ""
+msgstr "最大の下落：%(amount)s（%(start)s から %(end)s）。"
 
 #: inhouse/pnl/templates/pnl/_chart.html:15
 msgid ""
 "Holdings without a price at a point count for nothing there, so the line can "
 "dip where prices are missing."
 msgstr ""
+"ある時点で価格のない保有はその時点ではゼロとして数えるため、価格が欠けている"
+"箇所で線が下がることがあります。"
 
 #: inhouse/pnl/templates/pnl/_chart_wait.html:2
 msgid "The profit and loss chart could not be loaded just now."
-msgstr ""
+msgstr "現在、損益チャートを読み込めませんでした。"
 
 #: inhouse/pnl/templates/pnl/_chart_wait.html:4
 msgid "Drawing profit and loss over time…"
-msgstr ""
+msgstr "損益の推移を描画中…"
 
 #: inhouse/pnl/templates/pnl/_evaluating.html:2
 msgid ""
 "Working out profit and loss for every asset. This runs in the background and "
 "can take a minute or two for large bundles."
 msgstr ""
+"すべてのトークンの損益を計算中です。バックグラウンドで実行され、大きなアドレ"
+"スグループでは 1～2 分かかることがあります。"
 
 #: inhouse/pnl/templates/pnl/_override_form.html:3
 #: inhouse/pnl/templates/pnl/index.html:16
 msgid "Currency"
-msgstr ""
+msgstr "通貨"
 
 #: inhouse/pnl/templates/pnl/_override_form.html:3
 #: inhouse/pnl/templates/pnl/_settings_form.html:41
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: inhouse/pnl/templates/pnl/_pricing.html:2
 msgid ""
 "Pricing every transaction at the time it happened. This runs in the "
 "background and can take a few minutes the first time."
 msgstr ""
+"すべてのトランザクションに発生時点の価格を付けています。バックグラウンドで実"
+"行され、初回は数分かかることがあります。"
 
 #: inhouse/pnl/templates/pnl/_pricing.html:4
 #, python-format
 msgid "All %(total)s assets priced, finishing"
-msgstr ""
+msgstr "全 %(total)s 件のトークンの価格付けが完了、仕上げ中"
 
 #: inhouse/pnl/templates/pnl/_pricing.html:4
 #, python-format
 msgid "%(done)s of %(total)s assets priced"
-msgstr ""
+msgstr "%(total)s 件中 %(done)s 件のトークンの価格付けが完了"
 
 #: inhouse/pnl/templates/pnl/_process.html:5
 #, python-format
@@ -1057,146 +1103,161 @@ msgid_plural ""
 "Your tier allows profit and loss for %(counter)s addresses across all "
 "bundles, and %(used)s are in use. Remove a bundle to make room:"
 msgstr[0] ""
-msgstr[1] ""
+"現在のプランで損益を計算できるのは、すべてのアドレスグループを合わせて "
+"%(counter)s 件のアドレスで、%(used)s 件を使用中です。空きを作るには、アドレス"
+"グループを削除してください："
 
 #: inhouse/pnl/templates/pnl/_process.html:13
 #: inhouse/pnl/templates/pnl/_wallets.html:9
 msgid "Remove"
-msgstr ""
+msgstr "削除"
 
 #: inhouse/pnl/templates/pnl/_process.html:18
 msgid ""
 "Profit and loss needs every transaction of these addresses processed once."
 msgstr ""
+"損益を計算するには、これらのアドレスのすべてのトランザクションを一度処理する"
+"必要があります。"
 
 #: inhouse/pnl/templates/pnl/_process.html:18
 msgid "Profit and loss needs every transaction of this address processed once."
 msgstr ""
+"損益を計算するには、このアドレスのすべてのトランザクションを一度処理する必要"
+"があります。"
 
 #: inhouse/pnl/templates/pnl/_progress.html:3
 msgid ""
 "Processing every transaction. The first run for an address can take from "
 "minutes to hours; you can leave this page and come back."
 msgstr ""
+"すべてのトランザクションを処理中です。アドレスの初回は数分から数時間かかるこ"
+"とがあります。このページを離れて後で戻っても大丈夫です。"
 
 #: inhouse/pnl/templates/pnl/_progress.html:6
 msgid "Bundle"
-msgstr ""
+msgstr "アドレスグループ"
 
 #: inhouse/pnl/templates/pnl/_removed.html:1
 #, python-format
 msgid "Removed %(bundle)s."
-msgstr ""
+msgstr "%(bundle)s を削除しました。"
 
 #: inhouse/pnl/templates/pnl/_report.html:4
 msgid "Download PDF report"
-msgstr ""
+msgstr "PDF レポートをダウンロード"
 
 #: inhouse/pnl/templates/pnl/_report.html:5
 msgid "Ready, with every asset in full."
-msgstr ""
+msgstr "準備完了（全トークンを完全表示）。"
 
 #: inhouse/pnl/templates/pnl/_report.html:5
 msgid "Ready."
-msgstr ""
+msgstr "準備完了。"
 
 #: inhouse/pnl/templates/pnl/_report.html:8
 msgid "Checking the PDF report…"
-msgstr ""
+msgstr "PDF レポートを確認中…"
 
 #: inhouse/pnl/templates/pnl/_report.html:10
 msgid ""
 "Preparing the PDF report with every asset in full. A large bundle can take a "
 "few minutes; you can leave this page and prepare it again later."
 msgstr ""
+"全トークンを完全表示した PDF レポートを準備中です。大きなアドレスグループでは"
+"数分かかることがあります。このページを離れて、後でもう一度準備しても大丈夫で"
+"す。"
 
 #: inhouse/pnl/templates/pnl/_report.html:10
 msgid ""
 "Preparing the PDF report. A large bundle can take a few minutes; you can "
 "leave this page and prepare it again later."
 msgstr ""
+"PDF レポートを準備中です。大きなアドレスグループでは数分かかることがありま"
+"す。このページを離れて、後でもう一度準備しても大丈夫です。"
 
 #: inhouse/pnl/templates/pnl/_report.html:13
 msgid "Prepare PDF report"
-msgstr ""
+msgstr "PDF レポートを準備"
 
 #: inhouse/pnl/templates/pnl/_report.html:14
 msgid "Every asset in full, also those sold out or without a price"
-msgstr ""
+msgstr "売却済みや価格のないものも含め、全トークンを完全表示"
 
 #: inhouse/pnl/templates/pnl/_report.html:16
 msgid "The report could not be prepared just now; try again in a moment."
 msgstr ""
+"現在レポートを準備できませんでした。少し待ってからもう一度お試しください。"
 
 #: inhouse/pnl/templates/pnl/_report.html:16
 msgid ""
 "The figures are being updated; prepare the report once the new ones show."
 msgstr ""
+"数値を更新中です。新しい数値が表示されてからレポートを準備してください。"
 
 #: inhouse/pnl/templates/pnl/_report_badge.html:2
 msgid "PDF ready"
-msgstr ""
+msgstr "PDF 準備完了"
 
 #: inhouse/pnl/templates/pnl/_report_badge.html:2
 msgid "Preparing PDF"
-msgstr ""
+msgstr "PDF を準備中"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid ""
 "Sold beyond the known history, or an acquisition, income or cost without a "
 "price"
-msgstr ""
+msgstr "既知の履歴を超える売却、または価格のない取得、収入、費用"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "incomplete"
-msgstr ""
+msgstr "不完全"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "no market"
-msgstr ""
+msgstr "市場なし"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 #, python-format
 msgid "Selling the whole holding would fetch less than 80%% of its spot value"
-msgstr ""
+msgstr "保有全体を売却すると、スポット評価額の 80%% 未満にしかなりません"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "illiquid"
-msgstr ""
+msgstr "流動性不足"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid ""
 "NFT valued at its ASA Stats appraisal, capped by your lowest active listing"
-msgstr ""
+msgstr "ASA Stats の査定額で評価した NFT（有効な出品の最低価格が上限）"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "appraised"
-msgstr ""
+msgstr "査定"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 #, python-format
 msgid "Valued at the value you set: %(amount)s %(currency)s per unit"
-msgstr ""
+msgstr "設定した評価額で評価：1 単位あたり %(amount)s %(currency)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "set by you"
-msgstr ""
+msgstr "自分で設定"
 
 #: inhouse/pnl/templates/pnl/_row.html:4
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Avg cost"
-msgstr ""
+msgstr "平均原価"
 
 #: inhouse/pnl/templates/pnl/_row.html:5
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Price"
-msgstr ""
+msgstr "価格"
 
 #: inhouse/pnl/templates/pnl/_row.html:7
 #: inhouse/pnl/templates/pnl/_table.html:26
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Unrealized"
-msgstr ""
+msgstr "未実現損益"
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
@@ -1204,22 +1265,27 @@ msgid ""
 "Rewards paid by the farms and staking this asset was in, in %(paid_in)s: "
 "open those assets for the reward events. Already counted as their income."
 msgstr ""
+"このトークンが入っていたファームやステーキングが %(paid_in)s で支払った報酬で"
+"す。報酬のイベントはそれらのトークンを開いて確認してください。すでにそれらの"
+"収入として計上済みです。"
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 msgid ""
 "Rewards paid by the farms and staking this asset was in. Already counted as "
 "their income."
 msgstr ""
+"このトークンが入っていたファームやステーキングが支払った報酬です。すでにそれ"
+"らの収入として計上済みです。"
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
 msgid "farm yield %(income)s, %(unpriced)s without a price"
-msgstr ""
+msgstr "ファーム利回り %(income)s、価格なし %(unpriced)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
 msgid "farm yield %(income)s"
-msgstr ""
+msgstr "ファーム利回り %(income)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:10
 #: inhouse/pnl/templates/pnl/_table.html:110
@@ -1227,114 +1293,114 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:115
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Return"
-msgstr ""
+msgstr "リターン"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 #: inhouse/pnl/templates/pnl/_table.html:141
 msgid "vs holding"
-msgstr ""
+msgstr "保有との比較"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 msgid "Fees earned since adding liquidity, and the rest: price divergence"
-msgstr ""
+msgstr "流動性の追加以降に得た手数料と、残りの価格乖離"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 #, python-format
 msgid "fees %(fees)s · divergence %(divergence)s"
-msgstr ""
+msgstr "手数料 %(fees)s · 乖離 %(divergence)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:13
 msgid "Price alert from your average cost"
-msgstr ""
+msgstr "平均原価を基準にした価格アラート"
 
 #: inhouse/pnl/templates/pnl/_row.html:13
 msgid "Alert"
-msgstr ""
+msgstr "アラート"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid ""
 "Your own value for one whole unit, used while the asset has no market price"
-msgstr ""
+msgstr "トークンに市場価格がない間に使う、1 単位あたりの自分の評価額"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Set value"
-msgstr ""
+msgstr "評価額を設定"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Your value"
-msgstr ""
+msgstr "自分の評価額"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Per unit"
-msgstr ""
+msgstr "1 単位あたり"
 
 #: inhouse/pnl/templates/pnl/_row.html:14
 msgid "Remove your value"
-msgstr ""
+msgstr "設定した評価額を削除"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Show this asset in the table again"
-msgstr ""
+msgstr "このトークンを表に再表示"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Hide this asset from the table; it still counts in the totals"
-msgstr ""
+msgstr "このトークンを表から隠します。合計には引き続き含まれます"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Show again"
-msgstr ""
+msgstr "再表示"
 
 #: inhouse/pnl/templates/pnl/_row.html:16
 msgid "Hide"
-msgstr ""
+msgstr "隠す"
 
 #: inhouse/pnl/templates/pnl/_row_hidden.html:4
 #, python-format
 msgid "%(label)s is hidden; it still counts in the totals."
-msgstr ""
+msgstr "%(label)s を隠しました。合計には引き続き含まれます。"
 
 #: inhouse/pnl/templates/pnl/_row_hidden.html:7
 msgid "Undo"
-msgstr ""
+msgstr "元に戻す"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:5
 #: inhouse/pnl/templates/pnl/_table.html:30
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:77
 msgid "Cost basis"
-msgstr ""
+msgstr "取得原価"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:6
 msgid "Method"
-msgstr ""
+msgstr "方法"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:15
 msgid "NFTs"
-msgstr ""
+msgstr "NFT"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:17
 msgid "Value held NFTs at their ASA Stats appraisal"
-msgstr ""
+msgstr "保有 NFT を ASA Stats の査定額で評価"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:22
 msgid "PDF report"
-msgstr ""
+msgstr "PDF レポート"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:23
 msgid "Page size"
-msgstr ""
+msgstr "用紙サイズ"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:32
 msgid "CSV export"
-msgstr ""
+msgstr "CSV エクスポート"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:33
 msgid "Separator"
-msgstr ""
+msgstr "区切り文字"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:42
 msgid "Saved."
-msgstr ""
+msgstr "保存しました。"
 
 #: inhouse/pnl/templates/pnl/_table.html:3
 #, python-format
@@ -1342,6 +1408,8 @@ msgid ""
 "The figures below are from transactions processed <time "
 "datetime=\"%(processed_iso)s\" data-local-time>%(processed_at)s</time>."
 msgstr ""
+"以下の数値は <time datetime=\"%(processed_iso)s\" data-local-"
+"time>%(processed_at)s</time> に処理したトランザクションに基づきます。"
 
 #: inhouse/pnl/templates/pnl/_table.html:3
 #, python-format
@@ -1349,78 +1417,81 @@ msgid ""
 "Transactions processed <time datetime=\"%(processed_iso)s\" data-local-"
 "time>%(processed_at)s</time>."
 msgstr ""
+"トランザクション処理：<time datetime=\"%(processed_iso)s\" data-local-"
+"time>%(processed_at)s</time>。"
 
 #: inhouse/pnl/templates/pnl/_table.html:4
 msgid ""
 "Process new transactions; these figures stay until the new ones are ready"
 msgstr ""
+"新しいトランザクションを処理します。新しい数値の準備ができるまで、これらの数"
+"値はそのままです"
 
 #: inhouse/pnl/templates/pnl/_table.html:13
 #, python-format
 msgid "Value %(start)s → %(end)s, money added or withdrawn %(flows)s."
-msgstr ""
+msgstr "評価額 %(start)s → %(end)s、追加・引き出した資金 %(flows)s。"
 
 #: inhouse/pnl/templates/pnl/_table.html:14
 #, python-format
 msgid "%(counter)s holding without a price at one end of the period."
 msgid_plural "%(counter)s holdings without a price at one end of the period."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "期間の始めか終わりに価格のない保有が %(counter)s 件あります。"
 
 #: inhouse/pnl/templates/pnl/_table.html:19
 msgid "Total profit and loss"
-msgstr ""
+msgstr "損益合計"
 
 #: inhouse/pnl/templates/pnl/_table.html:21
 msgid ""
 "Profit and loss against the cost of everything acquired, each swap counting "
 "again"
-msgstr ""
+msgstr "取得したすべてのものの原価に対する損益（スワップのたびに再計上）"
 
 #: inhouse/pnl/templates/pnl/_table.html:21
 #, python-format
 msgid "%(return)s of all purchases"
-msgstr ""
+msgstr "全購入額の %(return)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:22
 msgid ""
 "Profit and loss against what was brought in from outside this bundle, at its "
 "value on arrival, minus what was sent out"
 msgstr ""
+"このアドレスグループの外から持ち込んだもの（到着時の評価額）から、送り出した"
+"ものを引いた額に対する損益"
 
 #: inhouse/pnl/templates/pnl/_table.html:22
 #, python-format
 msgid "%(return)s of %(brought_in)s net brought in"
-msgstr ""
+msgstr "純持ち込み額 %(brought_in)s の %(return)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:22
 #, python-format
 msgid "Net brought in %(brought_in)s"
-msgstr ""
+msgstr "純持ち込み額 %(brought_in)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:28
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:80
 msgid "Costs and fees"
-msgstr ""
+msgstr "費用と手数料"
 
 #: inhouse/pnl/templates/pnl/_table.html:29
 msgid "Current value"
-msgstr ""
+msgstr "現在の評価額"
 
 #: inhouse/pnl/templates/pnl/_table.html:38
 #, python-format
 msgid "%(counter)s asset sold beyond the known history."
 msgid_plural "%(counter)s assets sold beyond the known history."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "既知の履歴を超えて売却されたトークンが %(counter)s 件あります。"
 
 #: inhouse/pnl/templates/pnl/_table.html:39
 #, python-format
 msgid "%(counter)s event without a price."
 msgid_plural "%(counter)s events without a price."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "価格のないイベントが %(counter)s 件あります。"
 
 #: inhouse/pnl/templates/pnl/_table.html:40
 #, python-format
@@ -1431,30 +1502,32 @@ msgid_plural ""
 "%(counter)s holdings without a current price (cost %(cost)s), left out of "
 "value and unrealized."
 msgstr[0] ""
-msgstr[1] ""
+"現在価格のない保有が %(counter)s 件あり（原価 %(cost)s）、評価額と未実現損益"
+"から除外しています。"
 
 #: inhouse/pnl/templates/pnl/_table.html:41
 msgid "Rows marked <span class=\"pnl-badge\">incomplete</span> are affected."
 msgstr ""
+"<span class=\"pnl-badge\">不完全</span>と表示された行が影響を受けています。"
 
 #: inhouse/pnl/templates/pnl/_table.html:45
 msgid "Show the affected assets"
-msgstr ""
+msgstr "影響を受けるトークンを表示"
 
 #: inhouse/pnl/templates/pnl/_table.html:54
 msgid "Issue"
-msgstr ""
+msgstr "問題"
 
 #: inhouse/pnl/templates/pnl/_table.html:55
 #: inhouse/swapcore/templates/swap/_panel.html:58
 msgid "Amount"
-msgstr ""
+msgstr "金額"
 
 #: inhouse/pnl/templates/pnl/_table.html:60
 #: inhouse/pnl/templates/pnl/_table.html:85
 #, python-format
 msgid "And %(more)s more, smaller."
-msgstr ""
+msgstr "ほか、より小さいものが %(more)s 件。"
 
 #: inhouse/pnl/templates/pnl/_table.html:65
 #, python-format
@@ -1465,7 +1538,8 @@ msgid_plural ""
 "%(counter)s of your own figures are not used: the asset now has a market "
 "price or is no longer held, or the deposit is no longer found."
 msgstr[0] ""
-msgstr[1] ""
+"自分で入力した数値のうち %(counter)s 件は使われていません：トークンに市場価格"
+"が付いた、もう保有していない、または入金が見つからなくなったためです。"
 
 #: inhouse/pnl/templates/pnl/_table.html:68
 #, python-format
@@ -1476,7 +1550,8 @@ msgid_plural ""
 "What changed when the history was processed again: %(counter)s assets, "
 "realized %(realized)s, cost basis %(cost)s"
 msgstr[0] ""
-msgstr[1] ""
+"履歴を再処理して変わったこと：トークン %(counter)s 件、実現損益 "
+"%(realized)s、取得原価 %(cost)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:69
 #, python-format
@@ -1485,12 +1560,17 @@ msgid ""
 "time>%(since)s</time>, classified or priced differently this time. Market "
 "moves and new transactions are not counted here."
 msgstr ""
+"<time datetime=\"%(since_iso)s\" data-local-time>%(since)s</time> より前のト"
+"ランザクションで、今回分類や価格付けが変わったもの。市場の変動や新しいトラン"
+"ザクションはここには含まれません。"
 
 #: inhouse/pnl/templates/pnl/_table.html:89
 msgid ""
 "Holdings valued at what selling each would fetch from its pools now (MVE); "
 "ALGO and LP tokens at spot."
 msgstr ""
+"保有は、今それぞれのプールで売却した場合に得られる額（MVE）で評価。ALGO と "
+"LP トークンはスポット価格。"
 
 #: inhouse/pnl/templates/pnl/_table.html:92
 #, python-format
@@ -1503,13 +1583,16 @@ msgid_plural ""
 "illiquid\">illiquid</span> would fetch less than 80%% of their spot value if "
 "sold."
 msgstr[0] ""
-msgstr[1] ""
+"<span class=\"pnl-badge pnl-badge-illiquid\">流動性不足</span>と表示された "
+"%(counter)s 件の保有は、売却するとスポット評価額の 80%% 未満にしかなりませ"
+"ん。"
 
 #: inhouse/pnl/templates/pnl/_table.html:95
 msgid ""
 "NFTs are not valued, as chosen in Settings: they count as held without a "
 "current price."
 msgstr ""
+"設定での選択により NFT は評価していません。現在価格のない保有として数えます。"
 
 #: inhouse/pnl/templates/pnl/_table.html:98
 #, python-format
@@ -1518,6 +1601,10 @@ msgid ""
 "muted\">appraised</span>, at their ASA Stats appraisal capped by your lowest "
 "active listing. The chart has no NFT values over time and leaves them out."
 msgstr ""
+"評価額のうち %(value)s は<span class=\"pnl-badge pnl-badge-muted\">査定</"
+"span>と表示された NFT で、ASA Stats の査定額（有効な出品の最低価格が上限）で"
+"評価しています。チャートには NFT の時系列の評価額がないため、NFT は含めませ"
+"ん。"
 
 #: inhouse/pnl/templates/pnl/_table.html:101
 #, python-format
@@ -1528,33 +1615,34 @@ msgid_plural ""
 "%(counter)s assets never had a market price, usually unsolicited tokens; "
 "they are listed last and count for nothing."
 msgstr[0] ""
-msgstr[1] ""
+"市場価格が一度もないトークン（通常は勝手に送られてきたトークン）が "
+"%(counter)s 件あります。一覧の最後に表示し、ゼロとして数えます。"
 
 #: inhouse/pnl/templates/pnl/_table.html:103
 msgid "How these figures are made"
-msgstr ""
+msgstr "これらの数値の算出方法"
 
 #: inhouse/pnl/templates/pnl/_table.html:108
 msgid "Winners and losers"
-msgstr ""
+msgstr "勝ち銘柄と負け銘柄"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Gained most"
-msgstr ""
+msgstr "最も利益が出た銘柄"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 #: inhouse/pnl/templates/pnl/_table.html:114
 #: inhouse/pnl/templates/pnl/_table.html:115
 msgid "Total"
-msgstr ""
+msgstr "合計"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Lost most"
-msgstr ""
+msgstr "最も損失が出た銘柄"
 
 #: inhouse/pnl/templates/pnl/_table.html:122
 msgid "Concentration"
-msgstr ""
+msgstr "集中度"
 
 #: inhouse/pnl/templates/pnl/_table.html:123
 #, python-format
@@ -1563,93 +1651,102 @@ msgid ""
 msgid_plural ""
 "The %(counter)s largest holdings make up %(share)s of the current value."
 msgstr[0] ""
-msgstr[1] ""
+"上位 %(counter)s 件の保有が現在の評価額の %(share)s を占めています。"
 
 #: inhouse/pnl/templates/pnl/_table.html:125
 msgid "Holding"
-msgstr ""
+msgstr "保有"
 
 #: inhouse/pnl/templates/pnl/_table.html:125
 #: inhouse/pnl/templates/pnl/_table.html:128
 msgid "Share"
-msgstr ""
+msgstr "割合"
 
 #: inhouse/pnl/templates/pnl/_table.html:141
 msgid "LP position now, against holding the tokens it was made of"
-msgstr ""
+msgstr "現在の LP ポジションと、その元のトークンを保有し続けた場合との比較"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s held without a current price"
 msgid_plural "Show %(counter)s held without a current price"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "現在価格のない保有 %(counter)s 件を表示"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s sold out or without a market"
 msgid_plural "Show %(counter)s sold out or without a market"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "売却済みまたは市場のないもの %(counter)s 件を表示"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s hidden by you"
 msgid_plural "Show %(counter)s hidden by you"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "自分で隠したもの %(counter)s 件を表示"
 
 #: inhouse/pnl/templates/pnl/_table.html:156
 msgid "Assets you hide still count in the totals."
-msgstr ""
+msgstr "隠したトークンも合計には含まれます。"
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "First in, first out: a sale uses the cost of the oldest units still held; "
 "Avg cost is that of the units held now."
 msgstr ""
+"先入先出法：売却には、保有中の最も古い数量の原価を使います。平均原価は現在保"
+"有している数量のものです。"
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "Last in, first out: a sale uses the cost of the newest units still held; Avg "
 "cost is that of the units held now."
 msgstr ""
+"後入先出法：売却には、保有中の最も新しい数量の原価を使います。平均原価は現在"
+"保有している数量のものです。"
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "Highest cost out first: a sale uses the units held that cost the most per "
 "unit; Avg cost is that of the units held now."
 msgstr ""
+"高原価先出法：売却には、保有中で単価の最も高い数量を使います。平均原価は現在"
+"保有している数量のものです。"
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid "Average cost per asset."
-msgstr ""
+msgstr "トークンごとの平均原価。"
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
 "Transfers between this bundle's addresses are not sales; sending to other "
 "addresses removes holdings at cost. Not tax advice."
 msgstr ""
+"このアドレスグループのアドレス間の送金は売却ではありません。他のアドレスへの"
+"送金は、原価で保有から差し引きます。税務上の助言ではありません。"
 
 #: inhouse/pnl/templates/pnl/_unavailable.html:2
 msgid "Profit and loss could not be loaded just now."
-msgstr ""
+msgstr "現在、損益を読み込めませんでした。"
 
 #: inhouse/pnl/templates/pnl/_unavailable.html:3
 msgid "Retry"
-msgstr ""
+msgstr "再試行"
 
 #: inhouse/pnl/templates/pnl/_updating.html:3
 msgid ""
 "Update requested: waiting for its turn to process new transactions. The "
 "figures below stay until it is done."
 msgstr ""
+"更新をリクエストしました：新しいトランザクションの処理の順番を待っています。"
+"完了するまで、以下の数値はそのままです。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:4
 msgid ""
 "Updating: processing new transactions. The figures below stay until it is "
 "done."
 msgstr ""
+"更新中：新しいトランザクションを処理しています。完了するまで、以下の数値はそ"
+"のままです。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:5
 #, python-format
@@ -1657,112 +1754,125 @@ msgid ""
 "Updating: pricing new transactions (%(done)s of %(total)s assets). The "
 "figures below stay until it is done."
 msgstr ""
+"更新中：新しいトランザクションに価格を付けています（%(total)s 件中 %(done)s "
+"件のトークン）。完了するまで、以下の数値はそのままです。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:5
 msgid ""
 "Updating: pricing new transactions. The figures below stay until it is done."
 msgstr ""
+"更新中：新しいトランザクションに価格を付けています。完了するまで、以下の数値"
+"はそのままです。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:6
 msgid "Updating: working out the new figures."
-msgstr ""
+msgstr "更新中：新しい数値を計算しています。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:7
 msgid "Updating; its progress cannot be read right now."
-msgstr ""
+msgstr "更新中です。現在、進捗を読み取れません。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:8
 msgid "The update has not started yet. Reload the page later to check again."
 msgstr ""
+"更新はまだ始まっていません。後でページを再読み込みして、もう一度確認してくだ"
+"さい。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:9
 msgid "New figures are ready."
-msgstr ""
+msgstr "新しい数値の準備ができました。"
 
 #: inhouse/pnl/templates/pnl/_updating.html:9
 msgid "Show them"
-msgstr ""
+msgstr "表示する"
 
 #: inhouse/pnl/templates/pnl/_valuing.html:2
 msgid ""
 "Working out what selling each holding would fetch from its pools now. This "
 "runs in the background and can take a few minutes."
 msgstr ""
+"各保有を今それぞれのプールで売却した場合に得られる額を計算しています。バック"
+"グラウンドで実行され、数分かかることがあります。"
 
 #: inhouse/pnl/templates/pnl/_wallets.html:3
 msgid "Your other wallets"
-msgstr ""
+msgstr "自分の他のウォレット"
 
 #: inhouse/pnl/templates/pnl/_wallets.html:4
 msgid ""
 "Units you send to one of these wallets and later bring back keep the cost "
 "they left with, instead of taking their market value on return."
 msgstr ""
+"これらのウォレットに送って後で戻した数量は、戻った時点の時価ではなく、送り出"
+"した時の原価を保ちます。"
 
 #: inhouse/pnl/templates/pnl/_wallets.html:14
 msgid "Address"
-msgstr ""
+msgstr "アドレス"
 
 #: inhouse/pnl/templates/pnl/_wallets.html:15
 msgid "Add"
-msgstr ""
+msgstr "追加"
 
 #: inhouse/pnl/templates/pnl/index.html:2
 #: inhouse/pnl/templates/pnl/index.html:5
 #: inhouse/pnl/templates/pnl/index.html:10
 msgid "Profit and loss"
-msgstr ""
+msgstr "損益"
 
 #: inhouse/pnl/templates/pnl/index.html:9
 msgid "Tabs"
-msgstr ""
+msgstr "タブ"
 
 #: inhouse/pnl/templates/pnl/index.html:11
 msgid "Download"
-msgstr ""
+msgstr "ダウンロード"
 
 #: inhouse/pnl/templates/pnl/index.html:21
 msgid "Period"
-msgstr ""
+msgstr "期間"
 
 #: inhouse/pnl/templates/pnl/index.html:27
 msgid "Valuation"
-msgstr ""
+msgstr "評価方法"
 
 #: inhouse/pnl/templates/pnl/index.html:29
 msgid "What selling each holding would fetch from its pools now"
-msgstr ""
+msgstr "各保有を今それぞれのプールで売却した場合に得られる額"
 
 #: inhouse/pnl/templates/pnl/index.html:29
 msgid "Current market price"
-msgstr ""
+msgstr "現在の市場価格"
 
 #: inhouse/pnl/templates/pnl/index.html:37
 msgid "Download CSV"
-msgstr ""
+msgstr "CSV をダウンロード"
 
 #: inhouse/pnl/templates/pnl/index.html:37
 msgid "Download events CSV"
-msgstr ""
+msgstr "イベントの CSV をダウンロード"
 
 #: inhouse/pnl/templates/pnl/index.html:45
 #: inhouse/pnl/templates/pnl/index.html:47
 msgid "Start from scratch"
-msgstr ""
+msgstr "最初からやり直す"
 
 #: inhouse/pnl/templates/pnl/index.html:46
 msgid ""
 "After a fix that affected your data, start from scratch to process every "
 "transaction again."
 msgstr ""
+"データに影響した修正の後は、最初からやり直して、すべてのトランザクションを再"
+"処理してください。"
 
 #: inhouse/pnl/templates/pnl/index.html:47
 msgid "Delete this bundle's processed data and start from scratch?"
 msgstr ""
+"このアドレスグループの処理済みデータを削除して、最初からやり直しますか？"
 
 #: inhouse/pnl/templates/pnl/index.html:53
 msgid "Loading…"
-msgstr ""
+msgstr "読み込み中…"
 
 #: inhouse/pnl/views.py:54
 #, python-format
@@ -1770,167 +1880,178 @@ msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
 "tier</a> allows profit and loss for up to %s address(es)."
 msgstr ""
+"現在の<a href='/subscriptions/' target='_blank' rel='noopener'>サブスクリプ"
+"ションのプラン</a>では、最大 %s 件のアドレスの損益を計算できます。"
 
 #: inhouse/pnl/views.py:59
 #, python-format
 msgid "Your subscription tier allows profit and loss for up to %s address(es)."
 msgstr ""
+"現在のサブスクリプションのプランでは、最大 %s 件のアドレスの損益を計算できま"
+"す。"
 
 #: inhouse/pnl/views.py:62
 msgid "All time"
-msgstr ""
+msgstr "全期間"
 
 #: inhouse/pnl/views.py:63
 msgid "This year"
-msgstr ""
+msgstr "今年"
 
 #: inhouse/pnl/views.py:64
 msgid "30 days"
-msgstr ""
+msgstr "30 日"
 
 #: inhouse/pnl/views.py:68
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
 msgstr ""
+"サブスクリプションなしでは、アカウントに連携したアドレス 1 件の損益を利用でき"
+"ます。"
 
 #: inhouse/pnl/views.py:81
 msgid "That PDF report is no longer available; prepare it again below."
-msgstr ""
+msgstr "その PDF レポートはもう利用できません。下でもう一度作成してください。"
 
 #: inhouse/pnl/views.py:83
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
 msgstr ""
+"損益はまだ計算中です。表が表示されたら CSV をダウンロードしてください。"
 
 #: inhouse/pnl/views.py:86
 msgid "The events are still being prepared; download them again in a minute."
-msgstr ""
+msgstr "イベントはまだ準備中です。1 分後にもう一度ダウンロードしてください。"
 
 #: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
 #, python-format
 msgid "At most %(limit)s per bundle."
-msgstr ""
+msgstr "アドレスグループあたり最大 %(limit)s 件。"
 
 #: inhouse/pnl/views.py:1039
 msgid "That is not an Algorand address."
-msgstr ""
+msgstr "それは Algorand アドレスではありません。"
 
 #: inhouse/pnl/views.py:1041
 msgid "That address is already in this bundle."
-msgstr ""
+msgstr "そのアドレスはすでにこのアドレスグループに入っています。"
 
 #: inhouse/swapcore/templates/swap/_assets.html:26
 #, python-format
 msgid "No assets match \"%(query)s\"."
-msgstr ""
+msgstr "「%(query)s」に一致するトークンはありません。"
 
 #: inhouse/swapcore/templates/swap/_panel.html:32
 msgid "You pay"
-msgstr ""
+msgstr "支払う額"
 
 #: inhouse/swapcore/templates/swap/_panel.html:33
 msgid "You pay (estimated)"
-msgstr ""
+msgstr "支払う額（推定）"
 
 #: inhouse/swapcore/templates/swap/_panel.html:53
 msgid "Available"
-msgstr ""
+msgstr "利用可能"
 
 #: inhouse/swapcore/templates/swap/_panel.html:60
 msgid "Asset to pay with"
-msgstr ""
+msgstr "支払いに使うトークン"
 
 #: inhouse/swapcore/templates/swap/_panel.html:81
 msgid "Select"
-msgstr ""
+msgstr "選択"
 
 #: inhouse/swapcore/templates/swap/_panel.html:92
 msgid "Max"
-msgstr ""
+msgstr "最大"
 
 #: inhouse/swapcore/templates/swap/_panel.html:98
 msgid "Swap the two assets"
-msgstr ""
+msgstr "2 つのトークンを入れ替える"
 
 #: inhouse/swapcore/templates/swap/_panel.html:108
 msgid "You receive (estimated)"
-msgstr ""
+msgstr "受け取る額（推定）"
 
 #: inhouse/swapcore/templates/swap/_panel.html:109
 msgid "You receive"
-msgstr ""
+msgstr "受け取る額"
 
 #: inhouse/swapcore/templates/swap/_panel.html:120
 msgid "Amount you receive"
-msgstr ""
+msgstr "受け取る数量"
 
 #: inhouse/swapcore/templates/swap/_panel.html:128
 msgid "Select token"
-msgstr ""
+msgstr "トークンを選択"
 
 #: inhouse/swapcore/templates/swap/_panel.html:146
 msgid ""
 "You don't hold this asset yet. Opting in locks 0.1 ALGO of your balance and "
 "needs one extra approval, in the same signing step."
 msgstr ""
+"このトークンはまだ保有していません。オプトインすると残高のうち 0.1 ALGO が"
+"ロックされ、同じ署名の手順で承認が 1 回増えます。"
 
 #: inhouse/swapcore/templates/swap/_panel.html:155
 msgid ""
 "Quotes are free to look at. Connect the wallet holding this address when "
 "you're ready to sign."
 msgstr ""
+"見積もりは自由に確認できます。署名する準備ができたら、このアドレスを保有する"
+"ウォレットを接続してください。"
 
 #: inhouse/swapcore/templates/swap/_panel.html:160
 msgctxt "button"
 msgid "Swap"
-msgstr ""
+msgstr "スワップ"
 
 #: inhouse/swapcore/templates/swap/_panel.html:166
 msgid "Select a token"
-msgstr ""
+msgstr "トークンを選択"
 
 #: inhouse/swapcore/templates/swap/_panel.html:168
 msgid "Back to swap"
-msgstr ""
+msgstr "スワップに戻る"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:24
 msgid "Maximum slippage"
-msgstr ""
+msgstr "最大スリッページ"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:34
 msgid "Close swap"
-msgstr ""
+msgstr "スワップを閉じる"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:41
 msgid "Max slippage"
-msgstr ""
+msgstr "最大スリッページ"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:47
 msgid "Custom"
-msgstr ""
+msgstr "カスタム"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:47
 msgid "Custom slippage percent"
-msgstr ""
+msgstr "スリッページ（%、カスタム）"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:53
 msgid "Which amount you fix"
-msgstr ""
+msgstr "固定する数量"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:54
 msgid "Sell an amount"
-msgstr ""
+msgstr "売る数量を指定"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:55
 msgid "Buy an amount"
-msgstr ""
+msgstr "買う数量を指定"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:64
 msgid "smart router"
-msgstr ""
+msgstr "スマートルーター"
 
 #: inhouse/swapcore/templates/swap/_swap_modal.html:66
 msgid "Change default router"
-msgstr ""
+msgstr "既定のルーターを変更"
