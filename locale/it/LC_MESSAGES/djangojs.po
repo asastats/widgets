@@ -6,13 +6,13 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 06:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -20,121 +20,121 @@ msgstr ""
 
 #: inhouse/alerts/static/alerts/alerts.js:218
 msgid "This device is on"
-msgstr ""
+msgstr "Questo dispositivo è attivo"
 
 #: inhouse/alerts/static/alerts/alerts.js:218
 msgid "This browser is on"
-msgstr ""
+msgstr "Questo browser è attivo"
 
 #: inhouse/alerts/static/alerts/alerts.js:230
 #: inhouse/alerts/static/alerts/alerts.js:235
 msgid "The alerts worker did not start."
-msgstr ""
+msgstr "Il worker degli avvisi non si è avviato."
 
 #: inhouse/alerts/static/alerts/alerts.js:261
 #: inhouse/alerts/static/alerts/alerts.js:303
 msgid "Could not enable notifications."
-msgstr ""
+msgstr "Impossibile attivare le notifiche."
 
 #: inhouse/alerts/static/alerts/alerts.js:267
 msgid "Not available in this browser."
-msgstr ""
+msgstr "Non disponibile in questo browser."
 
 #: inhouse/alerts/static/alerts/alerts.js:274
 msgid "Notifications are blocked in this browser's settings."
-msgstr ""
+msgstr "Le notifiche sono bloccate nelle impostazioni di questo browser."
 
 #: inhouse/alerts/static/alerts/alerts.js:298
 msgid "The server refused the subscription."
-msgstr ""
+msgstr "Il server ha rifiutato la sottoscrizione."
 
 #: inhouse/alerts/static/alerts/alerts.js:300
 msgid "This browser is on."
-msgstr ""
+msgstr "Questo browser è attivo."
 
 #: inhouse/alerts/static/alerts/alerts.js:541
 msgid "Now %(figure)s"
-msgstr ""
+msgstr "Ora %(figure)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:929
 msgctxt "sweep badge"
 msgid "Close"
-msgstr ""
+msgstr "Chiudi"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:936
 msgctxt "sweep badge"
 msgid "Forfeit"
-msgstr ""
+msgstr "Rinuncia"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:943
 msgctxt "sweep badge"
 msgid "Convert"
-msgstr ""
+msgstr "Converti"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:950
 msgctxt "sweep badge"
 msgid "Unpriced"
-msgstr ""
+msgstr "Senza prezzo"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:969
 msgctxt "sweep badge"
 msgid "Keep"
-msgstr ""
+msgstr "Tieni"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:975
 msgctxt "sweep badge"
 msgid "In use"
-msgstr ""
+msgstr "In uso"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1042
 msgid "to an unnamed address"
-msgstr ""
+msgstr "a un indirizzo senza nome"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1045
 msgid "to %(address)s"
-msgstr ""
+msgstr "a %(address)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1051
 msgid "stays in this account"
-msgstr ""
+msgstr "resta in questo account"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1114
 msgctxt "sweep badge"
 msgid "Close out"
-msgstr ""
+msgstr "Esci"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1120
 msgctxt "sweep badge"
 msgid "Clear state"
-msgstr ""
+msgstr "Azzera lo stato"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
 msgid "Deleted app"
-msgstr ""
+msgstr "App eliminata"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1141
 msgid "Unknown app"
-msgstr ""
+msgstr "App sconosciuta"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1453
 msgid "You recover"
-msgstr ""
+msgstr "Recuperi"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1454
 msgid "Network fees"
-msgstr ""
+msgstr "Commissioni di rete"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1455
 msgid "Signatures"
-msgstr ""
+msgstr "Firme"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1456
 msgid "Holdings"
-msgstr ""
+msgstr "Posizioni"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1458
 msgid "Apps"
-msgstr ""
+msgstr "App"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1490
 msgid ""
@@ -142,34 +142,38 @@ msgid ""
 msgid_plural ""
 "Nothing to sweep. %(count)s holdings could not be valued and were left alone."
 msgstr[0] ""
+"Niente da pulire. %(count)s posizione non è stata valutata ed è stata "
+"lasciata stare."
 msgstr[1] ""
+"Niente da pulire. %(count)s posizioni non sono state valutate e sono state "
+"lasciate stare."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1497
 msgid "Nothing to sweep."
-msgstr ""
+msgstr "Niente da pulire."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1502
 msgid "%(count)s signature to recover about %(algo)s ALGO"
 msgid_plural "%(count)s signatures to recover about %(algo)s ALGO"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s firma per recuperare circa %(algo)s ALGO"
+msgstr[1] "%(count)s firme per recuperare circa %(algo)s ALGO"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1518
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1745
 msgid "Nothing to sweep"
-msgstr ""
+msgstr "Niente da pulire"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1522
 msgid "Sign the next group"
-msgstr ""
+msgstr "Firma il gruppo successivo"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1540
 msgid "Signature %(current)s of %(total)s"
-msgstr ""
+msgstr "Firma %(current)s di %(total)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1735
 msgid "Reading your holdings…"
-msgstr ""
+msgstr "Lettura delle tue posizioni…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1799
 msgid ""
@@ -177,369 +181,384 @@ msgid ""
 "empty holdings are offered - nothing that still holds a balance will be "
 "touched. %(reason)s"
 msgstr ""
+"Non è stato possibile confrontare le tue posizioni con il portafoglio di "
+"questo indirizzo, quindi vengono proposte solo le posizioni vuote: nulla che "
+"abbia ancora un saldo verrà toccato. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1809
 msgid ""
 "Conversions are unavailable right now, so only close-outs are offered. "
 "%(reason)s"
 msgstr ""
+"Le conversioni non sono disponibili al momento, quindi vengono proposte solo "
+"le chiusure. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1817
 msgid "App opt-ins cannot be left right now. %(reason)s"
-msgstr ""
+msgstr "Al momento non è possibile uscire dagli opt-in alle app. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1830
 msgid "Kept, because the app refused to be left: %(apps)s."
-msgstr ""
+msgstr "Mantenute, perché l'app ha rifiutato l'uscita: %(apps)s."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
 msgid "This address holds no assets."
-msgstr ""
+msgstr "Questo indirizzo non detiene token."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr ""
+msgstr "Qui niente è polvere."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"
-msgstr ""
+msgstr "Opt-in alle app"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2018
 msgid "Connect your wallet to sign this group."
-msgstr ""
+msgstr "Collega il tuo wallet per firmare questo gruppo."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2025
 msgid "Check your wallet…"
-msgstr ""
+msgstr "Controlla il tuo wallet…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2035
 msgid "Signed. Submitted as %(txid)s."
-msgstr ""
+msgstr "Firmato. Inviato come %(txid)s."
 
 #: inhouse/historic/static/historic/historic.js:218
 msgid "Loading portfolio for %(when)s"
-msgstr ""
+msgstr "Caricamento del portafoglio per %(when)s"
 
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
-msgstr ""
+msgstr "Caricamento del portafoglio…"
 
 #: inhouse/historic/static/historic/historic.js:882
 msgid "Are you sure you want to delete all the existing data?"
-msgstr ""
+msgstr "Vuoi davvero eliminare tutti i dati esistenti?"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:412
 msgid "%(count)s new"
-msgstr ""
+msgstr "%(count)s nuovi"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:527
 msgid "Refresh this page in real time"
-msgstr ""
+msgstr "Aggiorna questa pagina in tempo reale"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:528
 msgid ""
 "Reload this page about once a minute, waiting for a pause if you are reading"
 msgstr ""
+"Ricarica questa pagina circa una volta al minuto, aspettando una pausa se "
+"stai leggendo"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:611
 msgid "%(time)s left"
-msgstr ""
+msgstr "%(time)s rimasti"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:623
 msgid "under a minute"
-msgstr ""
+msgstr "meno di un minuto"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:627
 msgid "%(minutes)s min"
-msgstr ""
+msgstr "%(minutes)s min"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:632
 msgid "%(hours)sh %(minutes)sm"
-msgstr ""
+msgstr "%(hours)s h %(minutes)s min"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:633
 msgid "%(hours)sh"
-msgstr ""
+msgstr "%(hours)s h"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:90
 msgid "all of %(collection)s"
-msgstr ""
+msgstr "tutta la collezione %(collection)s"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:110
 msgid "A group needs a name."
-msgstr ""
+msgstr "Un gruppo deve avere un nome."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:115
 msgid "You can keep %(count)s groups on a page."
-msgstr ""
+msgstr "Puoi tenere %(count)s gruppi in una pagina."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:128
 msgid "This NFT is already in %(group)s with all of %(collection)s."
-msgstr ""
+msgstr "Questo NFT è già in %(group)s con tutta la collezione %(collection)s."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:134
 msgid "A page can hold %(count)s grouped NFTs."
-msgstr ""
+msgstr "Una pagina può contenere %(count)s NFT raggruppati."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:138
 msgid "A group can draw from %(count)s collections."
-msgstr ""
+msgstr "Un gruppo può attingere da %(count)s collezioni."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:221
 msgid "New group…"
-msgstr ""
+msgstr "Nuovo gruppo…"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:235
 msgid "Add the whole collection to a group"
-msgstr ""
+msgstr "Aggiungi l'intera collezione a un gruppo"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:242
 msgid "Add to a group"
-msgstr ""
+msgstr "Aggiungi a un gruppo"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:260
 msgid "Loading…"
-msgstr ""
+msgstr "Caricamento…"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:278
 msgid "Remove from group"
-msgstr ""
+msgstr "Rimuovi dal gruppo"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:286
 msgid "This group could not be loaded. Close and open it again to retry."
 msgstr ""
+"Non è stato possibile caricare questo gruppo. Chiudilo e riaprilo per "
+"riprovare."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
 msgid "My groups"
-msgstr ""
+msgstr "I miei gruppi"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
 msgid "My groups (kept in this browser)"
-msgstr ""
+msgstr "I miei gruppi (salvati in questo browser)"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:321
 msgid "Delete group"
-msgstr ""
+msgstr "Elimina gruppo"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:338
 msgid "Name of the new group:"
-msgstr ""
+msgstr "Nome del nuovo gruppo:"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:363
 msgid "Delete the group %(group)s? Its NFTs stay where they are."
-msgstr ""
+msgstr "Eliminare il gruppo %(group)s? I suoi NFT restano dove sono."
 
 #: inhouse/swapcore/static/swap/swap.js:887
 msgid "Fetching best route…"
-msgstr ""
+msgstr "Ricerca del percorso migliore…"
 
 #: inhouse/swapcore/static/swap/swap.js:888
 msgid "Finding the best route"
-msgstr ""
+msgstr "Ricerca del percorso migliore"
 
 #: inhouse/swapcore/static/swap/swap.js:894
 msgid "No route available for this swap. Try a different amount or asset."
 msgstr ""
+"Nessun percorso disponibile per questo swap. Prova un importo o un token "
+"diverso."
 
 #: inhouse/swapcore/static/swap/swap.js:898
 msgid "No route available"
-msgstr ""
+msgstr "Nessun percorso disponibile"
 
 #: inhouse/swapcore/static/swap/swap.js:915
 msgid "Could not fetch a quote: %(reason)s"
-msgstr ""
+msgstr "Impossibile ottenere una quotazione: %(reason)s"
 
 #: inhouse/swapcore/static/swap/swap.js:919
 msgid "Quote unavailable"
-msgstr ""
+msgstr "Quotazione non disponibile"
 
 #: inhouse/swapcore/static/swap/swap.js:929
 msgid "Not enough %(unit)s"
-msgstr ""
+msgstr "%(unit)s insufficienti"
 
 #: inhouse/swapcore/static/swap/swap.js:930
 msgid "Not enough to cover this"
-msgstr ""
+msgstr "Non basta a coprire questo importo"
 
 #: inhouse/swapcore/static/swap/swap.js:940
 msgid "Connect the wallet for this address to swap."
-msgstr ""
+msgstr "Collega il wallet di questo indirizzo per fare swap."
 
 #: inhouse/swapcore/static/swap/swap.js:950
 msgid "Re-checking balance…"
-msgstr ""
+msgstr "Nuovo controllo del saldo…"
 
 #: inhouse/swapcore/static/swap/swap.js:951
 msgid "Re-checking balance"
-msgstr ""
+msgstr "Nuovo controllo del saldo"
 
 #: inhouse/swapcore/static/swap/swap.js:960
 msgid "Insufficient balance — it may have changed."
-msgstr ""
+msgstr "Saldo insufficiente: potrebbe essere cambiato."
 
 #: inhouse/swapcore/static/swap/swap.js:967
 #: inhouse/swapcore/static/swap/swap.js:1018
 #: inhouse/swapcore/static/swap/swap.js:1031
 msgid "Awaiting signature…"
-msgstr ""
+msgstr "In attesa della firma…"
 
 #: inhouse/swapcore/static/swap/swap.js:968
 #: inhouse/swapcore/static/swap/swap.js:1015
 #: inhouse/swapcore/static/swap/swap.js:1019
 #: inhouse/swapcore/static/swap/swap.js:1033
 msgid "Check your wallet"
-msgstr ""
+msgstr "Controlla il tuo wallet"
 
 #: inhouse/swapcore/static/swap/swap.js:984
 msgid "Building transaction…"
-msgstr ""
+msgstr "Preparazione della transazione…"
 
 #: inhouse/swapcore/static/swap/swap.js:985
 msgid "Building transaction"
-msgstr ""
+msgstr "Preparazione della transazione"
 
 #: inhouse/swapcore/static/swap/swap.js:1014
 msgid "Opting in — this is the first of two signatures…"
-msgstr ""
+msgstr "Opt-in in corso: questa è la prima di due firme…"
 
 #: inhouse/swapcore/static/swap/swap.js:1030
 msgid "Awaiting signature (may include opt-in)…"
-msgstr ""
+msgstr "In attesa della firma (può includere l'opt-in)…"
 
 #: inhouse/swapcore/static/swap/swap.js:1046
 msgid "Swap failed or cancelled: %(reason)s"
-msgstr ""
+msgstr "Swap non riuscito o annullato: %(reason)s"
 
 #: inhouse/swapcore/static/swap/swap.js:1049
 msgid "Try again"
-msgstr ""
+msgstr "Riprova"
 
 #: inhouse/swapcore/static/swap/swap.js:1055
 msgid "Swap submitted"
-msgstr ""
+msgstr "Swap inviato"
 
 #: inhouse/swapcore/static/swap/swap.js:1194
 msgid "Quote ready"
-msgstr ""
+msgstr "Quotazione pronta"
 
 #: inhouse/swapcore/static/swap/swap.js:1217
 msgid "Maximum sent"
-msgstr ""
+msgstr "Massimo inviato"
 
 #: inhouse/swapcore/static/swap/swap.js:1219
 msgid "Minimum received"
-msgstr ""
+msgstr "Minimo ricevuto"
 
 #: inhouse/swapcore/static/swap/swap.js:1226
 msgid "Price impact"
-msgstr ""
+msgstr "Impatto sul prezzo"
 
 #: inhouse/swapcore/static/swap/swap.js:1230
 msgid "Network fee"
-msgstr ""
+msgstr "Commissione di rete"
 
 #: inhouse/swapcore/static/swap/swap.js:1232
 msgid "Route"
-msgstr ""
+msgstr "Percorso"
 
 #: inhouse/swapcore/static/swap/swap.js:1247
 msgid "Best route across %(count)s venue"
 msgid_plural "Best route across %(count)s venues"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Percorso migliore su %(count)s piattaforma"
+msgstr[1] "Percorso migliore su %(count)s piattaforme"
 
 #: inhouse/swapcore/static/swap/swap.js:1275
 msgid "Need up to %(need)s but you have %(have)s."
-msgstr ""
+msgstr "Servono fino a %(need)s ma hai %(have)s."
 
 #: inhouse/swapcore/static/swap/swap.js:1276
 msgid "You only have %(have)s (tried to sell %(need)s)."
-msgstr ""
+msgstr "Hai solo %(have)s (hai provato a vendere %(need)s)."
 
 #: inhouse/swapcore/static/swap/swap.js:1343
 msgid "Select a token"
-msgstr ""
+msgstr "Seleziona un token"
 
 #: inhouse/swapcore/static/swap/swap.js:1344
 msgid "Enter an amount"
-msgstr ""
+msgstr "Inserisci un importo"
 
 #: inhouse/swapcore/static/swap/swap.js:1345
 msgid "Opt in and swap"
-msgstr ""
+msgstr "Opt-in e swap"
 
 #: inhouse/swapcore/static/swap/swap.js:1345
 #: inhouse/swapcore/static/swap/swap.js:2229
 msgctxt "button"
 msgid "Swap"
-msgstr ""
+msgstr "Swap"
 
 #: inhouse/swapcore/static/swap/swap.js:1432
 msgid "Swap is not available for this address."
-msgstr ""
+msgstr "Lo swap non è disponibile per questo indirizzo."
 
 #: inhouse/swapcore/static/swap/swap.js:1623
 msgid "asset"
-msgstr ""
+msgstr "token"
 
 #: inhouse/swapcore/static/swap/swap.js:1630
 msgid "Buying %(unit)s (#%(id)s) — type to change"
-msgstr ""
+msgstr "Acquisto di %(unit)s (#%(id)s): scrivi per cambiare"
 
 #: inhouse/swapcore/static/swap/swap.js:1661
 #: inhouse/swapcore/static/swap/swap.js:2015
 msgid "Search name, unit or asset ID"
-msgstr ""
+msgstr "Cerca nome, unità o ID del token"
 
 #: inhouse/swapcore/static/swap/swap.js:1690
 msgid "Swap submitted: "
-msgstr ""
+msgstr "Swap inviato: "
 
 #: inhouse/swapcore/static/swap/swap.js:1804
 msgid "Connect wallet to swap"
-msgstr ""
+msgstr "Collega il wallet per fare swap"
 
 #: inhouse/swapcore/static/swap/swap.js:1823
 msgid "Select"
-msgstr ""
+msgstr "Seleziona"
 
 #: inhouse/swapcore/static/swap/swap.js:1824
 msgid "Select token"
-msgstr ""
+msgstr "Seleziona il token"
 
 #: inhouse/swapcore/static/swap/swap.js:1858
 msgid "Swap the two assets"
-msgstr ""
+msgstr "Inverti i due token"
 
 #: inhouse/swapcore/static/swap/swap.js:1859
 msgid "You can only swap into this direction from an asset you hold"
-msgstr ""
+msgstr "In questa direzione puoi fare swap solo da un token che detieni"
 
 #: inhouse/swapcore/static/swap/swap.js:1929
 msgid "You hold nothing else to spend on this swap."
-msgstr ""
+msgstr "Non detieni nient'altro da spendere in questo swap."
 
 #: inhouse/swapcore/static/swap/swap.js:1946
 msgid "Select a token to pay with"
-msgstr ""
+msgstr "Seleziona un token con cui pagare"
 
 #: inhouse/swapcore/static/swap/swap.js:1946
 msgid "Select a token to receive"
-msgstr ""
+msgstr "Seleziona un token da ricevere"
 
 #: inhouse/swapcore/static/swap/swap.js:2031
 msgid "At %(value)s% a swap can fill far below the price you were quoted."
 msgstr ""
+"Al %(value)s% uno swap può essere eseguito molto al di sotto del prezzo che "
+"ti è stato quotato."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
 msgid ""
 "Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
 msgstr ""
+"Sotto lo 0,1% la maggior parte degli swap fallisce prima della conferma, e "
+"paghi comunque la commissione."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"
-msgstr ""
+msgstr "Nascondi"
 
 #: inhouse/swapcore/static/swap/swap.js:2370
 msgid "You hold no other assets to spend on a buy."
-msgstr ""
+msgstr "Non detieni altri token da spendere per un acquisto."
