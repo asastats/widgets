@@ -187,7 +187,7 @@ msgid ""
 "touched. %(reason)s"
 msgstr ""
 "Tvoja stanja nije bilo moguće usporediti s portfeljem ove adrese, pa se nude "
-"samo prazna stanja - ništa što još ima saldo neće biti dirnuto. %(reason)s"
+"samo prazna stanja – ništa što još ima saldo neće biti dirnuto. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1809
 msgid ""
@@ -553,7 +553,7 @@ msgstr "Uz %(value)s% zamjena se može izvršiti daleko ispod ponuđene cijene."
 msgid ""
 "Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
 msgstr ""
-"Ispod 0.1% većina zamjena ne uspije prije potvrde, a naknadu svejedno plaćaš."
+"Ispod 0,1% većina zamjena ne uspije prije potvrde, a naknadu svejedno plaćaš."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

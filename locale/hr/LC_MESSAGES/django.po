@@ -531,7 +531,7 @@ msgid ""
 "Closing a holding returns the 0.1 ALGO it locks; leaving an app returns what "
 "its opt-in locks."
 msgstr ""
-"Zatvaranje stanja vraća 0.1 ALGO koji ono zaključava; napuštanje aplikacije "
+"Zatvaranje stanja vraća 0,1 ALGO koji ono zaključava; napuštanje aplikacije "
 "vraća ono što zaključava njezin opt-in."
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:21
@@ -540,7 +540,7 @@ msgid ""
 "what a sweep recovers is that minimum balance rather than the tokens "
 "themselves."
 msgstr ""
-"Zatvaranje praznog stanja tokena vraća 0.1&nbsp;ALGO koji ono zaključava. "
+"Zatvaranje praznog stanja tokena vraća 0,1&nbsp;ALGO koji ono zaključava. "
 "Većina onoga što čišćenje vrati upravo je taj minimalni saldo, a ne sami "
 "tokeni."
 
@@ -626,7 +626,7 @@ msgstr "Procijenjena vrijednost"
 
 #: inhouse/historic/templates/historic/assets.html:142
 msgid "Listed at"
-msgstr "Ponuđeno po"
+msgstr "Izlistano na"
 
 #: inhouse/historic/templates/historic/assets.html:148
 msgid "View original NFT through an IPFS gateway"
@@ -1700,7 +1700,7 @@ msgstr[1] ""
 "neželjenim tokenima; navedena su na kraju i ne vrijede ništa."
 msgstr[2] ""
 "%(counter)s tokena nikad nije imalo tržišnu cijenu, obično je riječ o "
-"neželjenim tokenima; navedeni su na kraju i ne vrijede ništa."
+"neželjenim tokenima; navedeno je na kraju i ne vrijedi ništa."
 
 #: inhouse/pnl/templates/pnl/_table.html:103
 msgid "How these figures are made"
@@ -2081,7 +2081,7 @@ msgid ""
 "You don't hold this asset yet. Opting in locks 0.1 ALGO of your balance and "
 "needs one extra approval, in the same signing step."
 msgstr ""
-"Još ne držiš ovaj token. Opt-in zaključava 0.1 ALGO tvog salda i traži još "
+"Još ne držiš ovaj token. Opt-in zaključava 0,1 ALGO tvog salda i traži još "
 "jedno odobrenje, u istom koraku potpisivanja."
 
 #: inhouse/swapcore/templates/swap/_panel.html:155
