@@ -214,11 +214,10 @@
           <h5>This is a BETA software</h5>
           <p>Changes and bug fixes are deployed on a daily basis.</p>
           <p>
-            After you get confirmation that bugs which have affected your data
-            have been fixed, click below to start from scratch.
+            After you get confirmation that bugs which have affected your data have been fixed, click below to start from scratch.
           </p>
           <form id="id-reset" method="get" action="/widgets/historic/540A5D8CEC896E073F9170AF0A962503E69147CF/reset">
-            <input type="hidden" name="csrfmiddlewaretoken" value="wBhhdKVcvxzTcKRvTFwktN6ujuNmQYIxBYnAkIIvOC1oZLvdlay5T7XHJLV6vUwv">
+            <input type="hidden" name="csrfmiddlewaretoken" value="V2fDTXAzFYno7p5jGHXnN9lbOqfegBraQufMPIzMMjcYYKBqVWgN0ZELXpQ30Sea">
             <button class="danger" type="submit" name="reset">Reset</button>
           </form>
         </section>
@@ -362,6 +361,9 @@
   <input type="hidden" name="next" value="/widgets/historic/540A5D8CEC896E073F9170AF0A962503E69147CF">
   <ul class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm" aria-label="Language">
     
+    <li><button type="submit" name="language" value="id" id="id-language-id" lang="id" title="Indonesian"
+      class="link link-hover">Bahasa Indonesia</button></li>
+    
     <li><button type="submit" name="language" value="de" id="id-language-de" lang="de" title="German"
       class="link link-hover">Deutsch</button></li>
     
@@ -377,11 +379,32 @@
     <li><button type="submit" name="language" value="hr" id="id-language-hr" lang="hr" title="Croatian"
       class="link link-hover">Hrvatski</button></li>
     
+    <li><button type="submit" name="language" value="it" id="id-language-it" lang="it" title="Italian"
+      class="link link-hover">Italiano</button></li>
+    
+    <li><button type="submit" name="language" value="nl" id="id-language-nl" lang="nl" title="Dutch"
+      class="link link-hover">Nederlands</button></li>
+    
+    <li><button type="submit" name="language" value="pl" id="id-language-pl" lang="pl" title="Polish"
+      class="link link-hover">Polski</button></li>
+    
+    <li><button type="submit" name="language" value="pt-br" id="id-language-pt-br" lang="pt-br" title="Brazilian Portuguese"
+      class="link link-hover">Português Brasileiro</button></li>
+    
+    <li><button type="submit" name="language" value="tr" id="id-language-tr" lang="tr" title="Turkish"
+      class="link link-hover">Türkçe</button></li>
+    
     <li><button type="submit" name="language" value="uk" id="id-language-uk" lang="uk" title="Ukrainian"
       class="link link-hover">Українська</button></li>
     
+    <li><button type="submit" name="language" value="ja" id="id-language-ja" lang="ja" title="Japanese"
+      class="link link-hover">日本語</button></li>
+    
     <li><button type="submit" name="language" value="zh-hans" id="id-language-zh-hans" lang="zh-hans" title="Simplified Chinese"
       class="link link-hover">简体中文</button></li>
+    
+    <li><button type="submit" name="language" value="ko" id="id-language-ko" lang="ko" title="Korean"
+      class="link link-hover">한국어</button></li>
     
   </ul>
 </form>
@@ -409,7 +432,7 @@
       
       <div id="modal-tab-login" class="modal-tab-panel is-active">
         <form class="login" id="modal_login_form" method="POST" action="/accounts/login/">
-          <input type="hidden" name="csrfmiddlewaretoken" value="wBhhdKVcvxzTcKRvTFwktN6ujuNmQYIxBYnAkIIvOC1oZLvdlay5T7XHJLV6vUwv">
+          <input type="hidden" name="csrfmiddlewaretoken" value="V2fDTXAzFYno7p5jGHXnN9lbOqfegBraQufMPIzMMjcYYKBqVWgN0ZELXpQ30Sea">
           <input type="hidden" name="next" value="" id="id_modal_login_next" />
           <label class="block">
             <span class="mb-1 block text-sm">Login:</span>
@@ -455,12 +478,10 @@
 
 
 <div id="wallet-connect" data-api-base="/api/v2/wallet/login">
-  <input type="hidden" name="csrfmiddlewaretoken" value="wBhhdKVcvxzTcKRvTFwktN6ujuNmQYIxBYnAkIIvOC1oZLvdlay5T7XHJLV6vUwv">
+  <input type="hidden" name="csrfmiddlewaretoken" value="V2fDTXAzFYno7p5jGHXnN9lbOqfegBraQufMPIzMMjcYYKBqVWgN0ZELXpQ30Sea">
 
   <h5 class="text-lg font-semibold">Sign in with your wallet</h5>
-  <p class="mt-2 text-sm text-base-content/80">Connect a wallet you have already linked to your
-    account and prove control by signing a 0&nbsp;ALGO message. Nothing is sent to the
-    blockchain and there is no fee.</p>
+  <p class="mt-2 text-sm text-base-content/80">Connect a wallet you have already linked to your account and prove control by signing a 0&nbsp;ALGO message. Nothing is sent to the blockchain and there is no fee.</p>
 
   <div id="app-error" class="alert alert-error mt-4" style="display:none">
     Wallet connector failed to load. Please reload the page and try again.
@@ -645,7 +666,7 @@
      data-api-base="/api/v2/wallet/login"
      data-wc-project-id="111111111111111111111"
      class="">
-  <input type="hidden" name="csrfmiddlewaretoken" value="wBhhdKVcvxzTcKRvTFwktN6ujuNmQYIxBYnAkIIvOC1oZLvdlay5T7XHJLV6vUwv">
+  <input type="hidden" name="csrfmiddlewaretoken" value="V2fDTXAzFYno7p5jGHXnN9lbOqfegBraQufMPIzMMjcYYKBqVWgN0ZELXpQ30Sea">
 
   <h5>Other chains (EVM)</h5>
   <p>Connect an Ethereum-compatible wallet and prove control by signing a
@@ -682,6 +703,7 @@
 <script src="/static/js/htmx.min.js"></script>
 
 <script src="/jsi18n/?l=en"></script>
+<script src="/static/js/numbers.js"></script>
 <script src="/static/js/site.js"></script>
 <script src="/static/js/fiat.js"></script>
 <script src="/static/js/theme.js"></script>

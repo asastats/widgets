@@ -3443,3 +3443,11 @@ language like any page; a widget embedded on another site follows that reader's 
 consumer renders outside the middleware, so `HistoricConsumer.dispatch` finds the language once per connection
 with the frontend's `languages.services.language_from_scope` (profile, cookie, Accept-Language) and handles every
 event under `translation.override`. `address_locked.html` was missed in the first pass and is marked now.
+
+## inhouse/historic/templates/historic/assets.html — engine text through the frontend's filters (2026-12-04)
+
+Program types and names come from the engine in English. The template loads the frontend's `engine_text`
+library (`languages/templatetags/engine_text.py`): `type|engine_text`, `program|engine_field:"name"`. The
+msgids live in the frontend's catalogue (`languages/engine_msgids.py`), not in the widgets'; Django merges the
+catalogues at runtime. Comparisons such as `program.type == "Balance"` keep the raw English. See the frontend
+logbook entry of the same date.

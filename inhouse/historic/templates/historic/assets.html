@@ -1,4 +1,4 @@
-{% load partials %}{% load static %}{% load core_extras %}{% load l10n %}{% load i18n %}
+{% load partials %}{% load static %}{% load core_extras %}{% load l10n %}{% load i18n %}{% load engine_text %}
 
 {% comment %} ASA {% endcomment %}
 {% partialdef asaheader %}
@@ -50,7 +50,7 @@
       (<span class="negative val" data-val="{{ program.value|unlocalize }}">{{ program.value|floatformat:'2g' }} ALGO</span>)
     {% else %}
       {% if item.info.id == 0 and program.type == "Balance" %}
-        <span class="balance">{{ program.type }}</span>: <span class="val" data-val="{{ program.value|unlocalize }}">{{ program.value|floatformat:'2g' }} ALGO</span>
+        <span class="balance">{{ program.type|engine_text }}</span>: <span class="val" data-val="{{ program.value|unlocalize }}">{{ program.value|floatformat:'2g' }} ALGO</span>
       {% else %}
         <span class="val" data-val="{{ program.value|unlocalize }}">{{ program.value|floatformat:'2g' }} ALGO</span>
       {% endif %}
@@ -61,8 +61,8 @@
     {% elif program.source %}
     <div>{{ program.source.0 }}</div>
     {% endif %}
-    {% if program.url %}<div><a href="{{ program.url }}" target="_blank" title="{% blocktranslate with name=program.name %}Go to {{ name }} page{% endblocktranslate %}">{{ program.name }}</a></div>{% endif %}
-    {% if item.info.id != 0 %}<div>{% if program.type %}<span{% if program.type == "Balance" %} class="balance"{% endif %}>{{ program.type }}</span>: {% endif %}{{ program.amount }} {{ item.info.unit }}</div>{% endif %}
+    {% if program.url %}<div><a href="{{ program.url }}" target="_blank" title="{% blocktranslate with name=program|engine_field:"name" %}Go to {{ name }} page{% endblocktranslate %}">{{ program|engine_field:"name" }}</a></div>{% endif %}
+    {% if item.info.id != 0 %}<div>{% if program.type %}<span{% if program.type == "Balance" %} class="balance"{% endif %}>{{ program.type|engine_text }}</span>: {% endif %}{{ program.amount }} {{ item.info.unit }}</div>{% endif %}
   </div>
 </div>
 {% endpartialdef asaprogram %}
@@ -75,8 +75,8 @@
     {% elif program.source %}
     <div>{{ program.source.0 }}</div>
     {% endif %}
-    {% if program.url %}<div><a href="{{ program.url }}" target="_blank" title="{% blocktranslate with name=program.name %}Go to {{ name }} page{% endblocktranslate %}">{{ program.name }}</a></div>{% endif %}
-    <div>{% if program.type %}<span{% if program.type == "Balance" %} class="balance"{% endif %}>{{ program.type }}</span>: {% endif %}{{ program.amount }} {{ item.info.unit }}</div>
+    {% if program.url %}<div><a href="{{ program.url }}" target="_blank" title="{% blocktranslate with name=program|engine_field:"name" %}Go to {{ name }} page{% endblocktranslate %}">{{ program|engine_field:"name" }}</a></div>{% endif %}
+    <div>{% if program.type %}<span{% if program.type == "Balance" %} class="balance"{% endif %}>{{ program.type|engine_text }}</span>: {% endif %}{{ program.amount }} {{ item.info.unit }}</div>
   </div>
 </div>
 {% endpartialdef notevalasaprogram %}
