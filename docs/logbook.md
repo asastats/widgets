@@ -3463,3 +3463,20 @@ single msgid "…up to %s address(es)." forced bracket hacks or a colon-and-numb
 
 Reviewed fluency edits in all 14 languages, applied together with the frontend's catalogues; see the frontend
 logbook entry of the same date for the scope and what was left.
+
+## inhouse/alerts/display.py, views.py — alert sentences and pushes translated (F7, 2026-12-06)
+
+The alert sentence (`describe`, `disclosure`) was English everywhere: in the panel's rule list as well as in
+the push body. Its pieces became gettext msgids: the subject phrases (`SENTENCES`, now `%(target)s`) and one
+whole sentence per direction (`CROSSINGS`, "%(subject)s rises above %(amount)s"), so a language can put the
+verb last (ja, ko, tr) instead of gluing `get_direction_display().lower()` between two pieces. The figures
+keep their English formatting functions and `localized()` swaps the separators for the active language
+(`plain_threshold`, the input's value, stays machine-readable). English output is unchanged.
+
+The webhook path (`_notify_all`) has no request, so each rule's payload is built under
+`translation.override(push_language(rule.user))`: `Profile.language` when it is an offered code, else
+`settings.LANGUAGE_CODE`. A reader who never picked a language (profile "" = follow the browser) still gets
+English pushes, because nothing records their browser's language; storing the language at push-subscribe time
+would close that and needs a migration. The title stays "ASA Stats". `noticeadd` notices (frontend command)
+are written by the operator and stay as typed. 12 msgids in all 14 languages, drafts/widgets/LANG/07.json in
+the workspace.

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:29+0000\n"
+"POT-Creation-Date: 2026-12-06 20:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,70 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. Translators: alert subjects, %(target)s is an asset unit (USDC), an NFT collection or an address.
+#: inhouse/alerts/display.py:41
+#, python-format
+msgid "%(target)s price"
+msgstr "%(target)s fiyatı"
+
+#: inhouse/alerts/display.py:42
+#, python-format
+msgid "%(target)s price change"
+msgstr "%(target)s fiyat değişimi"
+
+#: inhouse/alerts/display.py:43
+#, python-format
+msgid "%(target)s pooled liquidity change"
+msgstr "%(target)s havuz likiditesi değişimi"
+
+#: inhouse/alerts/display.py:44
+#, python-format
+msgid "My %(target)s holding"
+msgstr "Elimdeki %(target)s miktarı"
+
+#: inhouse/alerts/display.py:45
+#, python-format
+msgid "My %(target)s holding's value"
+msgstr "Elimdeki %(target)s değeri"
+
+#: inhouse/alerts/display.py:46
+#, python-format
+msgid "Portfolio total for %(target)s"
+msgstr "%(target)s portföy toplamı"
+
+#: inhouse/alerts/display.py:47
+#, python-format
+msgid "Portfolio total change for %(target)s"
+msgstr "%(target)s portföy toplamı değişimi"
+
+#: inhouse/alerts/display.py:48
+#, python-format
+msgid "Value sent out of %(target)s in one block"
+msgstr "Bir blokta %(target)s portföyünden çıkan değer"
+
+#: inhouse/alerts/display.py:49
+#, python-format
+msgid "%(target)s floor"
+msgstr "%(target)s taban fiyatı"
+
+#. Translators: an alert; %(subject)s is a phrase such as "USDC price", %(amount)s e.g. "1.5 ALGO".
+#: inhouse/alerts/display.py:55
+#, python-format
+msgid "%(subject)s rises above %(amount)s"
+msgstr "%(subject)s %(amount)s üstüne çıkar"
+
+#. Translators: an alert; %(subject)s is a phrase such as "USDC price", %(amount)s e.g. "1.5 ALGO".
+#: inhouse/alerts/display.py:57
+#, python-format
+msgid "%(subject)s falls below %(amount)s"
+msgstr "%(subject)s %(amount)s altına düşer"
+
+#. Translators: after an alert sentence, the liquidity behind the price.
+#: inhouse/alerts/display.py:290
+#, python-format
+msgid "pools hold ~%(value)s ALGO"
+msgstr "havuzlarda ~%(value)s ALGO var"
 
 #: inhouse/alerts/forms.py:42
 msgid "1 hour"

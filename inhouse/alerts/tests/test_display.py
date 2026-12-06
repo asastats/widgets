@@ -4,6 +4,7 @@ from decimal import Decimal
 
 import pytest
 from django.contrib.auth import get_user_model
+from django.utils import translation
 
 from widgets.inhouse.alerts.display import (
     asset_label,
@@ -12,6 +13,7 @@ from widgets.inhouse.alerts.display import (
     format_percent,
     format_price,
     format_value,
+    localized,
     page_label,
 )
 from widgets.inhouse.alerts.models import AlertRule, Direction, Subject
@@ -254,6 +256,34 @@ class TestAlertsDisplayDisclosure:
         deep asset the figure reassures; for a thin one it warns. Choosing when
         to speak would be choosing the threshold we decided not to pick."""
         assert disclosure(1_250_000.0) == "pools hold ~1250000.00 ALGO"
+
+
+class TestAlertsDisplayInTheReadersLanguage:
+    """Testing class for the sentence in the active language (panel and push)."""
+
+    def test_alerts_display_localized_keeps_english_figures(self):
+        assert localized("1,234.5") == "1,234.5"
+
+    def test_alerts_display_localized_uses_the_language_separators(self):
+        with translation.override("de"):
+            assert localized("1,234.5") == "1.234,5"
+
+    def test_alerts_display_describes_a_price_in_croatian(self, reader):
+        rule = _rule(
+            reader,
+            subject=Subject.ASA_PRICE,
+            asset_id=31566704,
+            asset_unit="USDC",
+            threshold="0.1234",
+            direction=Direction.UP,
+        )
+
+        with translation.override("hr"):
+            assert describe(rule) == "Cijena tokena USDC raste iznad 0,1234 ALGO"
+
+    def test_alerts_display_discloses_the_depth_in_croatian(self):
+        with translation.override("hr"):
+            assert disclosure(340.0) == "u bazenima je ~340,00 ALGO"
 
 
 @pytest.mark.django_db

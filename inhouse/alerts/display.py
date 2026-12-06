@@ -23,7 +23,10 @@ the column's scale leaking into a sentence. The reader typed "100".
 import logging
 from decimal import Decimal, InvalidOperation
 
-from .models import AMOUNT_SUBJECTS, COLLECTION_SUBJECTS, PERCENT_SUBJECTS, Subject
+from django.utils.formats import get_format
+from django.utils.translation import gettext_lazy as _
+
+from .models import AMOUNT_SUBJECTS, COLLECTION_SUBJECTS, PERCENT_SUBJECTS, Direction, Subject
 
 #: How each subject reads *inside a sentence*, with the thing it watches in
 #: it.
@@ -34,15 +37,24 @@ from .models import AMOUNT_SUBJECTS, COLLECTION_SUBJECTS, PERCENT_SUBJECTS, Subj
 #: its labels and a sentence gets its own phrasing, with one slot for the
 #: thing being watched.
 SENTENCES = {
-    Subject.ASA_PRICE: "{target} price",
-    Subject.ASA_PRICE_PERCENT: "{target} price change",
-    Subject.ASA_LIQUIDITY_PERCENT: "{target} pooled liquidity change",
-    Subject.ASA_AMOUNT: "My {target} holding",
-    Subject.ASA_TOTAL: "My {target} holding's value",
-    Subject.TOTAL_VALUE: "Portfolio total for {target}",
-    Subject.TOTAL_PERCENT: "Portfolio total change for {target}",
-    Subject.OUTFLOW: "Value sent out of {target} in one block",
-    Subject.NFT_FLOOR: "{target} floor",
+    # Translators: alert subjects, %(target)s is an asset unit (USDC), an NFT collection or an address.
+    Subject.ASA_PRICE: _("%(target)s price"),
+    Subject.ASA_PRICE_PERCENT: _("%(target)s price change"),
+    Subject.ASA_LIQUIDITY_PERCENT: _("%(target)s pooled liquidity change"),
+    Subject.ASA_AMOUNT: _("My %(target)s holding"),
+    Subject.ASA_TOTAL: _("My %(target)s holding's value"),
+    Subject.TOTAL_VALUE: _("Portfolio total for %(target)s"),
+    Subject.TOTAL_PERCENT: _("Portfolio total change for %(target)s"),
+    Subject.OUTFLOW: _("Value sent out of %(target)s in one block"),
+    Subject.NFT_FLOOR: _("%(target)s floor"),
+}
+
+#: Whole sentences per direction, so a language can order the three parts its own way.
+CROSSINGS = {
+    # Translators: an alert; %(subject)s is a phrase such as "USDC price", %(amount)s e.g. "1.5 ALGO".
+    Direction.UP: _("%(subject)s rises above %(amount)s"),
+    # Translators: an alert; %(subject)s is a phrase such as "USDC price", %(amount)s e.g. "1.5 ALGO".
+    Direction.DOWN: _("%(subject)s falls below %(amount)s"),
 }
 
 logger = logging.getLogger(__name__)
@@ -274,7 +286,8 @@ def disclosure(depth_algo):
     """
     if not depth_algo:
         return ""
-    return f"pools hold ~{format_value(depth_algo)} ALGO"
+    # Translators: after an alert sentence, the liquidity behind the price.
+    return _("pools hold ~%(value)s ALGO") % {"value": localized(format_value(depth_algo))}
 
 
 def asset_label(rule):
@@ -315,9 +328,7 @@ def subject_phrase(rule):
     else:
         target = page_label(rule.address)
     form = SENTENCES.get(rule.subject)
-    return (
-        form.format(target=target) if form else (f"{rule.get_subject_display()} {target}")
-    )
+    return str(form) % {"target": target} if form else f"{rule.get_subject_display()} {target}"
 
 
 def describe(rule):
@@ -347,4 +358,16 @@ def describe(rule):
         # by elimination, and testing for it leaves an unreachable `else`.
         amount = f"{format_value(rule.threshold)} {currency}"
 
-    return f"{subject_phrase(rule)} " f"{rule.get_direction_display().lower()} {amount}"
+    sentence = CROSSINGS[rule.direction]
+    return str(sentence) % {"subject": subject_phrase(rule), "amount": localized(amount)}
+
+
+def localized(text):
+    """Return an English-formatted figure (1,234.5) in the active language's separators.
+
+    :param text: a figure from one of the ``format_*`` functions
+    :type text: str
+    :return: str
+    """
+    decimal, thousand = get_format("DECIMAL_SEPARATOR"), get_format("THOUSAND_SEPARATOR")
+    return "".join({".": decimal, ",": thousand}.get(char, char) for char in text)

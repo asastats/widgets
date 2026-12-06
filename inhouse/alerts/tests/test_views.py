@@ -11,6 +11,7 @@ from django.contrib.auth import get_user_model
 from django.http import Http404
 from django.test import RequestFactory
 from django.utils import timezone
+from django.utils.translation import get_language
 
 from utils.constants.users import SUBSCRIPTION_TIER_PERMISSIONS
 from utils.helpers import bundle_from_addresses
@@ -34,6 +35,7 @@ from widgets.inhouse.alerts.views import (
     AlertsSubscribeView,
     AlertsUnsubscribeView,
     AlertsView,
+    push_language,
     signature_ok,
 )
 
@@ -952,6 +954,28 @@ class TestInhouseAlertsViewsRepriced:
         assert message["url"] == "/X"
         assert message["tag"] == f"alert-{rule.pk}"
 
+    def test_inhouse_alerts_views_repriced_writes_in_the_profile_language(
+        self, reader_pro, mocker, settings
+    ):
+        settings.ALERTS_WEBHOOK_SECRET = "s3"
+        reader_pro.profile.language = "hr"
+        reader_pro.profile.save()
+        rule = _rule(reader_pro, address="X")
+        mocker.patch(
+            "widgets.inhouse.alerts.views.payload_for", return_value={"total": 1}
+        )
+        mocker.patch(
+            "widgets.inhouse.alerts.views.evaluate_page",
+            return_value=([rule], 0),
+        )
+        mocker.patch("widgets.inhouse.alerts.views.describe", side_effect=lambda r: get_language())
+        notify = mocker.patch("widgets.inhouse.alerts.views.notify", return_value=1)
+
+        self._post(mocker, {"page": "X"})
+
+        assert notify.call_args.args[1]["body"] == "hr"
+        assert get_language() != "hr"
+
     def test_inhouse_alerts_views_repriced_reports_what_it_skipped(
         self, mocker, settings, caplog
     ):
@@ -976,6 +1000,35 @@ class TestInhouseAlertsViewsRepriced:
         from widgethost.enforcement import WidgetAccessMixin
 
         assert not issubclass(AlertsRepricedView, WidgetAccessMixin)
+
+
+class TestInhouseAlertsViewsPushLanguage:
+    """Testing class for :py:func:`push_language`."""
+
+    def test_inhouse_alerts_views_push_language_is_the_profile_language(self, mocker):
+        user = mocker.MagicMock()
+        user.profile.language = "de"
+
+        assert push_language(user) == "de"
+
+    def test_inhouse_alerts_views_push_language_defaults_without_a_choice(
+        self, mocker, settings
+    ):
+        user = mocker.MagicMock()
+        user.profile.language = ""
+
+        assert push_language(user) == settings.LANGUAGE_CODE
+
+    def test_inhouse_alerts_views_push_language_ignores_a_code_not_offered(
+        self, mocker, settings
+    ):
+        user = mocker.MagicMock()
+        user.profile.language = "xx"
+
+        assert push_language(user) == settings.LANGUAGE_CODE
+
+    def test_inhouse_alerts_views_push_language_without_a_profile(self, settings):
+        assert push_language(object()) == settings.LANGUAGE_CODE
 
 
 class TestInhouseAlertsViewsPriced:

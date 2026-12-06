@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:29+0000\n"
+"POT-Creation-Date: 2026-12-06 20:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,70 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Translators: alert subjects, %(target)s is an asset unit (USDC), an NFT collection or an address.
+#: inhouse/alerts/display.py:41
+#, python-format
+msgid "%(target)s price"
+msgstr "%(target)s の価格"
+
+#: inhouse/alerts/display.py:42
+#, python-format
+msgid "%(target)s price change"
+msgstr "%(target)s の価格変動率"
+
+#: inhouse/alerts/display.py:43
+#, python-format
+msgid "%(target)s pooled liquidity change"
+msgstr "%(target)s のプール流動性の変動率"
+
+#: inhouse/alerts/display.py:44
+#, python-format
+msgid "My %(target)s holding"
+msgstr "%(target)s の保有量"
+
+#: inhouse/alerts/display.py:45
+#, python-format
+msgid "My %(target)s holding's value"
+msgstr "%(target)s の保有評価額"
+
+#: inhouse/alerts/display.py:46
+#, python-format
+msgid "Portfolio total for %(target)s"
+msgstr "%(target)s のポートフォリオ合計"
+
+#: inhouse/alerts/display.py:47
+#, python-format
+msgid "Portfolio total change for %(target)s"
+msgstr "%(target)s のポートフォリオ合計の変動率"
+
+#: inhouse/alerts/display.py:48
+#, python-format
+msgid "Value sent out of %(target)s in one block"
+msgstr "1 ブロックで %(target)s から送出された額"
+
+#: inhouse/alerts/display.py:49
+#, python-format
+msgid "%(target)s floor"
+msgstr "%(target)s のフロア"
+
+#. Translators: an alert; %(subject)s is a phrase such as "USDC price", %(amount)s e.g. "1.5 ALGO".
+#: inhouse/alerts/display.py:55
+#, python-format
+msgid "%(subject)s rises above %(amount)s"
+msgstr "%(subject)s が %(amount)s を上回る"
+
+#. Translators: an alert; %(subject)s is a phrase such as "USDC price", %(amount)s e.g. "1.5 ALGO".
+#: inhouse/alerts/display.py:57
+#, python-format
+msgid "%(subject)s falls below %(amount)s"
+msgstr "%(subject)s が %(amount)s を下回る"
+
+#. Translators: after an alert sentence, the liquidity behind the price.
+#: inhouse/alerts/display.py:290
+#, python-format
+msgid "pools hold ~%(value)s ALGO"
+msgstr "プールの流動性 約 %(value)s ALGO"
 
 #: inhouse/alerts/forms.py:42
 msgid "1 hour"

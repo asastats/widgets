@@ -21,6 +21,7 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from django.utils.decorators import method_decorator
+from django.utils import translation
 from django.utils.functional import cached_property
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
@@ -28,6 +29,7 @@ from django.views.generic.base import TemplateView, View
 
 from api.widgets import bundle_and_addresses_from_path, page_key_from_addresses
 from core.appclient import purchase_hidden
+from languages.services import offered_codes
 from utils.fiat import fiat_for_user
 from widgethost.enforcement import WidgetAccessMixin
 
@@ -769,6 +771,16 @@ def _body_for(rule):
     return f"{said} · {depth}" if depth else said
 
 
+def push_language(user):
+    """Return the language to write `user`'s notifications in: the profile's, else the site default.
+
+    :param user: the reader a rule belongs to
+    :return: str
+    """
+    code = getattr(getattr(user, "profile", None), "language", "")
+    return code if code in offered_codes() else settings.LANGUAGE_CODE
+
+
 def _notify_all(fired, url):
     """Send one notification per fired rule and return how many landed.
 
@@ -780,9 +792,8 @@ def _notify_all(fired, url):
     """
     notified = 0
     for rule in fired:
-        notified += notify(
-            rule.user,
-            {
+        with translation.override(push_language(rule.user)):
+            payload = {
                 "title": "ASA Stats",
                 # The liquidity behind the price, so a reader can judge a
                 # move that came out of a shallow pool. See
@@ -793,8 +804,8 @@ def _notify_all(fired, url):
                 # the last one.
                 "tag": f"alert-{rule.pk}",
                 "url": url,
-            },
-        )
+            }
+        notified += notify(rule.user, payload)
     return notified
 
 
