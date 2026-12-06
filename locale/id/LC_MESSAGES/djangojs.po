@@ -29,7 +29,7 @@ msgstr "Browser ini aktif"
 #: inhouse/alerts/static/alerts/alerts.js:230
 #: inhouse/alerts/static/alerts/alerts.js:235
 msgid "The alerts worker did not start."
-msgstr "Pekerja peringatan tidak berjalan."
+msgstr "Service worker peringatan tidak berjalan."
 
 #: inhouse/alerts/static/alerts/alerts.js:261
 #: inhouse/alerts/static/alerts/alerts.js:303

@@ -1782,9 +1782,8 @@ msgid ""
 "The %(counter)s largest holding makes up %(share)s of the current value."
 msgid_plural ""
 "The %(counter)s largest holdings make up %(share)s of the current value."
-msgstr[0] "A %(counter)s maior posição representa %(share)s do valor atual."
-msgstr[1] ""
-"As %(counter)s maiores posições representam %(share)s do valor atual."
+msgstr[0] "A maior posição representa %(share)s do valor atual."
+msgstr[1] "As %(counter)s maiores posições representam %(share)s do valor atual."
 
 #: inhouse/pnl/templates/pnl/_table.html:125
 msgid "Holding"

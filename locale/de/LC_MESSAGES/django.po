@@ -1877,10 +1877,7 @@ msgstr "Durchschnittskosten pro Token."
 msgid ""
 "Transfers between this bundle's addresses are not sales; sending to other "
 "addresses removes holdings at cost. Not tax advice."
-msgstr ""
-"Überweisungen zwischen den Adressen dieser Gruppe sind keine Verkäufe; das "
-"Senden an andere Adressen entfernt Bestände zu ihren Kosten. Keine "
-"Steuerberatung."
+msgstr "Transfers zwischen den Adressen dieser Gruppe sind keine Verkäufe; das Senden an andere Adressen entfernt Bestände zu ihren Kosten. Keine Steuerberatung."
 
 #: inhouse/pnl/templates/pnl/_unavailable.html:2
 msgid "Profit and loss could not be loaded just now."

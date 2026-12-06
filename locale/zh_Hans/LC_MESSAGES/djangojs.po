@@ -230,7 +230,7 @@ msgstr "确定要删除所有现有数据吗？"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:412
 msgid "%(count)s new"
-msgstr "%(count)s 条新"
+msgstr "%(count)s 项新变化"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:527
 msgid "Refresh this page in real time"

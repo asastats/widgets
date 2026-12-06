@@ -1239,18 +1239,10 @@ msgid ""
 msgid_plural ""
 "Your tier allows profit and loss for %(counter)s addresses across all "
 "bundles, and %(used)s are in use. Remove a bundle to make room:"
-msgstr[0] ""
-"Твій рівень дозволяє прибуток і збиток для %(counter)s адреси в усіх групах, "
-"і %(used)s використовуються. Видали групу, щоб звільнити місце:"
-msgstr[1] ""
-"Твій рівень дозволяє прибуток і збиток для %(counter)s адрес в усіх групах, "
-"і %(used)s використовуються. Видали групу, щоб звільнити місце:"
-msgstr[2] ""
-"Твій рівень дозволяє прибуток і збиток для %(counter)s адрес в усіх групах, "
-"і %(used)s використовуються. Видали групу, щоб звільнити місце:"
-msgstr[3] ""
-"Твій рівень дозволяє прибуток і збиток для %(counter)s адреси в усіх групах, "
-"і %(used)s використовуються. Видали групу, щоб звільнити місце:"
+msgstr[0] "Твій рівень дозволяє розраховувати прибуток і збиток для %(counter)s адреси в усіх групах, і %(used)s використовуються. Видали групу, щоб звільнити місце:"
+msgstr[1] "Твій рівень дозволяє розраховувати прибуток і збиток для %(counter)s адрес в усіх групах, і %(used)s використовуються. Видали групу, щоб звільнити місце:"
+msgstr[2] "Твій рівень дозволяє розраховувати прибуток і збиток для %(counter)s адрес в усіх групах, і %(used)s використовуються. Видали групу, щоб звільнити місце:"
+msgstr[3] "Твій рівень дозволяє розраховувати прибуток і збиток для %(counter)s адреси в усіх групах, і %(used)s використовуються. Видали групу, щоб звільнити місце:"
 
 #: inhouse/pnl/templates/pnl/_process.html:13
 #: inhouse/pnl/templates/pnl/_wallets.html:9
@@ -1442,7 +1434,7 @@ msgstr "Дохідність"
 #: inhouse/pnl/templates/pnl/_row.html:11
 #: inhouse/pnl/templates/pnl/_table.html:141
 msgid "vs holding"
-msgstr "проти утримання"
+msgstr "порівняно з простим зберіганням токенів"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 msgid "Fees earned since adding liquidity, and the rest: price divergence"
@@ -1787,9 +1779,7 @@ msgstr[3] ""
 msgid ""
 "NFTs are not valued, as chosen in Settings: they count as held without a "
 "current price."
-msgstr ""
-"NFT не оцінюються відповідно до вибору в налаштуваннях: вони рахуються як "
-"активи без поточної ціни."
+msgstr "NFT не оцінюються відповідно до вибору в налаштуваннях: вони рахуються як токени без поточної ціни."
 
 #: inhouse/pnl/templates/pnl/_table.html:98
 #, python-format
@@ -1874,8 +1864,7 @@ msgstr "Частка"
 
 #: inhouse/pnl/templates/pnl/_table.html:141
 msgid "LP position now, against holding the tokens it was made of"
-msgstr ""
-"LP-позиція зараз порівняно з утриманням токенів, з яких вона складається"
+msgstr "LP-позиція зараз порівняно з простим зберіганням токенів, з яких вона складається"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format

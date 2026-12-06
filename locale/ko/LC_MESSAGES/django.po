@@ -2048,9 +2048,7 @@ msgstr ""
 msgid ""
 "Quotes are free to look at. Connect the wallet holding this address when "
 "you're ready to sign."
-msgstr ""
-"견적은 자유롭게 볼 수 있어요. 서명할 준비가 되면 이 주소를 보유한 지갑을 연결"
-"하세요."
+msgstr "견적은 무료로 볼 수 있어요. 서명할 준비가 되면 이 주소를 보유한 지갑을 연결하세요."
 
 #: inhouse/swapcore/templates/swap/_panel.html:160
 msgctxt "button"

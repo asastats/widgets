@@ -519,12 +519,12 @@ msgstr[3] "%(counter)s telefonu"
 #: inhouse/alerts/templates/alerts/modal.html:125
 #, python-format
 msgid "Alerts go to %(browsers)s and %(phones)s on your account."
-msgstr "Alerty trafiają do: %(browsers)s i %(phones)s na twoim koncie."
+msgstr "Urządzenia odbierające alerty na twoim koncie: %(browsers)s i %(phones)s."
 
 #: inhouse/alerts/templates/alerts/modal.html:125
 #, python-format
 msgid "Alerts go to %(devices)s on your account."
-msgstr "Alerty trafiają do: %(devices)s na twoim koncie."
+msgstr "Urządzenia odbierające alerty na twoim koncie: %(devices)s."
 
 #: inhouse/alerts/templates/alerts/modal.html:130
 msgid "This deployment cannot send notifications."
@@ -1861,14 +1861,10 @@ msgid ""
 "The %(counter)s largest holding makes up %(share)s of the current value."
 msgid_plural ""
 "The %(counter)s largest holdings make up %(share)s of the current value."
-msgstr[0] ""
-"Największa pozycja (%(counter)s) stanowi %(share)s bieżącej wartości."
-msgstr[1] ""
-"%(counter)s największe pozycje stanowią %(share)s bieżącej wartości."
-msgstr[2] ""
-"%(counter)s największych pozycji stanowi %(share)s bieżącej wartości."
-msgstr[3] ""
-"%(counter)s największej pozycji stanowi %(share)s bieżącej wartości."
+msgstr[0] "Największa pozycja stanowi %(share)s bieżącej wartości."
+msgstr[1] "%(counter)s największe pozycje stanowią %(share)s bieżącej wartości."
+msgstr[2] "%(counter)s największych pozycji stanowi %(share)s bieżącej wartości."
+msgstr[3] "%(counter)s największej pozycji stanowi %(share)s bieżącej wartości."
 
 #: inhouse/pnl/templates/pnl/_table.html:125
 msgid "Holding"
@@ -2190,7 +2186,7 @@ msgstr "Ten adres jest już w tej grupie."
 #: inhouse/swapcore/templates/swap/_assets.html:26
 #, python-format
 msgid "No assets match \"%(query)s\"."
-msgstr "Brak tokenów pasujących do \"%(query)s\"."
+msgstr "Brak tokenów pasujących do „%(query)s”."
 
 #: inhouse/swapcore/templates/swap/_panel.html:32
 msgid "You pay"

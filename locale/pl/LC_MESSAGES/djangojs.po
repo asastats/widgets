@@ -143,18 +143,10 @@ msgid ""
 "Nothing to sweep. %(count)s holding could not be valued and was left alone."
 msgid_plural ""
 "Nothing to sweep. %(count)s holdings could not be valued and were left alone."
-msgstr[0] ""
-"Nie ma czego czyścić. %(count)s pozycji nie udało się wycenić i została "
-"pominięta."
-msgstr[1] ""
-"Nie ma czego czyścić. %(count)s pozycji nie udało się wycenić i zostały "
-"pominięte."
-msgstr[2] ""
-"Nie ma czego czyścić. %(count)s pozycji nie udało się wycenić i zostały "
-"pominięte."
-msgstr[3] ""
-"Nie ma czego czyścić. %(count)s pozycji nie udało się wycenić i zostały "
-"pominięte."
+msgstr[0] "Nie ma czego czyścić. %(count)s pozycja nie mogła zostać wyceniona i została pominięta."
+msgstr[1] "Nie ma czego czyścić. %(count)s pozycji nie udało się wycenić i zostały pominięte."
+msgstr[2] "Nie ma czego czyścić. %(count)s pozycji nie udało się wycenić i zostały pominięte."
+msgstr[3] "Nie ma czego czyścić. %(count)s pozycji nie udało się wycenić i zostały pominięte."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1497
 msgid "Nothing to sweep."
@@ -430,7 +422,7 @@ msgstr "Czekanie na podpis (może zawierać opt-in)…"
 
 #: inhouse/swapcore/static/swap/swap.js:1046
 msgid "Swap failed or cancelled: %(reason)s"
-msgstr "Swap nie powiódł się lub anulowany: %(reason)s"
+msgstr "Swap nie powiódł się lub został anulowany: %(reason)s"
 
 #: inhouse/swapcore/static/swap/swap.js:1049
 msgid "Try again"

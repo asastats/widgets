@@ -1548,7 +1548,7 @@ msgstr "%(return)s dari %(brought_in)s bersih yang dibawa masuk"
 #: inhouse/pnl/templates/pnl/_table.html:22
 #, python-format
 msgid "Net brought in %(brought_in)s"
-msgstr "Bersih dibawa masuk %(brought_in)s"
+msgstr "Masuk bersih %(brought_in)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:28
 #: inhouse/pnl/templates/pnl/_table.html:71
@@ -2026,7 +2026,7 @@ msgstr "Alamat itu sudah ada di grup ini."
 #: inhouse/swapcore/templates/swap/_assets.html:26
 #, python-format
 msgid "No assets match \"%(query)s\"."
-msgstr "Tidak ada token yang cocok dengan \"%(query)s\"."
+msgstr "Tidak ada token yang cocok dengan “%(query)s”."
 
 #: inhouse/swapcore/templates/swap/_panel.html:32
 msgid "You pay"

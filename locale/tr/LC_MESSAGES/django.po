@@ -218,9 +218,7 @@ msgstr "İzle"
 msgid ""
 "Portfolio alerts &mdash; your total, a holding, what a holding is worth "
 "&mdash; come with Asastatser."
-msgstr ""
-"Portföy uyarıları &mdash; toplamın, bir varlık, bir varlığın değeri &mdash; "
-"Asastatser ile gelir."
+msgstr "Portföy uyarıları &mdash; toplam değerin, bir bakiyen ya da onun değeri &mdash; Asastatser ile gelir."
 
 #: inhouse/alerts/templates/alerts/_panel.html:94
 #, python-format
@@ -228,9 +226,7 @@ msgid ""
 "Portfolio alerts &mdash; your total, a holding, what a holding is worth "
 "&mdash; come with <a href=\"%(subscriptions_url)s\" "
 "class=\"link\">Asastatser</a>."
-msgstr ""
-"Portföy uyarıları &mdash; toplamın, bir varlık, bir varlığın değeri &mdash; "
-"<a href=\"%(subscriptions_url)s\" class=\"link\">Asastatser</a> ile gelir."
+msgstr "Portföy uyarıları &mdash; toplam değerin, bir bakiyen ya da onun değeri &mdash; <a href=\"%(subscriptions_url)s\" class=\"link\">Asastatser</a> ile gelir."
 
 #: inhouse/alerts/templates/alerts/_panel.html:119
 #: inhouse/pnl/templates/pnl/_table.html:71
@@ -2059,7 +2055,7 @@ msgstr "Bu adres zaten bu grupta."
 #: inhouse/swapcore/templates/swap/_assets.html:26
 #, python-format
 msgid "No assets match \"%(query)s\"."
-msgstr "\"%(query)s\" ile eşleşen token yok."
+msgstr "“%(query)s” ile eşleşen token yok."
 
 #: inhouse/swapcore/templates/swap/_panel.html:32
 msgid "You pay"

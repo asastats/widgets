@@ -395,9 +395,7 @@ msgstr "Op iPhone en iPad komen alerts alleen aan vanaf het beginscherm."
 msgid ""
 "Tap Share, then <em>Add to Home Screen</em>, and open %(WEBSITE_NAME)s from "
 "there. Rules you save now will be waiting."
-msgstr ""
-"Tik op Deel, dan op <em>Zet op beginscherm</em>, en open %(WEBSITE_NAME)s "
-"vanaf daar. Regels die je nu opslaat, blijven op je wachten."
+msgstr "Tik op Deel, dan op <em>Zet op beginscherm</em>, en open %(WEBSITE_NAME)s vanaf daar. Regels die je nu opslaat, staan voor je klaar."
 
 #: inhouse/alerts/templates/alerts/modal.html:55
 msgid "This iOS is too old for web alerts."
@@ -1377,18 +1375,13 @@ msgstr "Ongerealiseerd"
 msgid ""
 "Rewards paid by the farms and staking this asset was in, in %(paid_in)s: "
 "open those assets for the reward events. Already counted as their income."
-msgstr ""
-"Beloningen die de farms en staking waarin deze token zat, betaalden in "
-"%(paid_in)s: open die tokens voor de beloningsgebeurtenissen. Al geteld als "
-"hun inkomsten."
+msgstr "Beloningen in %(paid_in)s, betaald door de farms en staking waarin deze token zat: open die tokens voor de beloningsgebeurtenissen. Al geteld als hun inkomsten."
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 msgid ""
 "Rewards paid by the farms and staking this asset was in. Already counted as "
 "their income."
-msgstr ""
-"Beloningen die de farms en staking waarin deze token zat, betaalden. Al "
-"geteld als hun inkomsten."
+msgstr "Beloningen betaald door de farms en staking waarin deze token zat. Al geteld als hun inkomsten."
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
@@ -1791,10 +1784,8 @@ msgid ""
 "The %(counter)s largest holding makes up %(share)s of the current value."
 msgid_plural ""
 "The %(counter)s largest holdings make up %(share)s of the current value."
-msgstr[0] ""
-"Het %(counter)s grootste bezit vormt %(share)s van de huidige waarde."
-msgstr[1] ""
-"De %(counter)s grootste bezittingen vormen %(share)s van de huidige waarde."
+msgstr[0] "Het grootste bezit vormt %(share)s van de huidige waarde."
+msgstr[1] "De %(counter)s grootste bezittingen vormen %(share)s van de huidige waarde."
 
 #: inhouse/pnl/templates/pnl/_table.html:125
 msgid "Holding"
@@ -1870,10 +1861,7 @@ msgstr "Gemiddelde kostprijs per token."
 msgid ""
 "Transfers between this bundle's addresses are not sales; sending to other "
 "addresses removes holdings at cost. Not tax advice."
-msgstr ""
-"Overboekingen tussen de adressen van deze groep zijn geen verkopen; "
-"versturen naar andere adressen haalt bezit weg tegen kostprijs. Geen "
-"belastingadvies."
+msgstr "Transfers tussen de adressen van deze groep zijn geen verkopen; versturen naar andere adressen haalt bezit weg tegen kostprijs. Geen belastingadvies."
 
 #: inhouse/pnl/templates/pnl/_unavailable.html:2
 msgid "Profit and loss could not be loaded just now."
@@ -2107,7 +2095,7 @@ msgstr "Dat adres zit al in deze groep."
 #: inhouse/swapcore/templates/swap/_assets.html:26
 #, python-format
 msgid "No assets match \"%(query)s\"."
-msgstr "Geen tokens gevonden voor \"%(query)s\"."
+msgstr "Geen tokens gevonden voor “%(query)s”."
 
 #: inhouse/swapcore/templates/swap/_panel.html:32
 msgid "You pay"
