@@ -1980,5 +1980,5 @@ class TestPnlViewsLimitMessageInApp:
         mocker.patch("widgets.inhouse.pnl.views.redirect", return_value="home")
         view.handle_no_permission()
         messages.error.assert_called_once_with(
-            view.request, ADDRESSES_LIMIT_ERROR_APP % (5,)
+            view.request, ADDRESSES_LIMIT_ERROR_APP % 5
         )

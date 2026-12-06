@@ -194,11 +194,11 @@ msgstr "已保留，因为应用拒绝退出：%(apps)s。"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
 msgid "This address holds no assets."
-msgstr "此地址没有持有任何资产。"
+msgstr "此地址没有持有任何代币。"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr "这里没有粉尘。"
+msgstr "这里没有小额资产。"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"
@@ -214,7 +214,7 @@ msgstr "请查看你的钱包…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2035
 msgid "Signed. Submitted as %(txid)s."
-msgstr "已签名。已提交为 %(txid)s。"
+msgstr "已签名。交易已提交：%(txid)s。"
 
 #: inhouse/historic/static/historic/historic.js:218
 msgid "Loading portfolio for %(when)s"
@@ -339,7 +339,7 @@ msgstr "正在寻找最佳路径"
 
 #: inhouse/swapcore/static/swap/swap.js:894
 msgid "No route available for this swap. Try a different amount or asset."
-msgstr "此兑换没有可用路径。请尝试其他数量或资产。"
+msgstr "此兑换没有可用路径。请尝试其他数量或代币。"
 
 #: inhouse/swapcore/static/swap/swap.js:898
 msgid "No route available"
@@ -424,7 +424,7 @@ msgstr "报价已就绪"
 
 #: inhouse/swapcore/static/swap/swap.js:1217
 msgid "Maximum sent"
-msgstr "最多发送"
+msgstr "最大发送量"
 
 #: inhouse/swapcore/static/swap/swap.js:1219
 msgid "Minimum received"
@@ -479,7 +479,7 @@ msgstr "此地址不支持兑换。"
 
 #: inhouse/swapcore/static/swap/swap.js:1623
 msgid "asset"
-msgstr "资产"
+msgstr "代币"
 
 #: inhouse/swapcore/static/swap/swap.js:1630
 msgid "Buying %(unit)s (#%(id)s) — type to change"
@@ -488,7 +488,7 @@ msgstr "正在买入 %(unit)s（#%(id)s）— 输入以更改"
 #: inhouse/swapcore/static/swap/swap.js:1661
 #: inhouse/swapcore/static/swap/swap.js:2015
 msgid "Search name, unit or asset ID"
-msgstr "搜索名称、单位或资产 ID"
+msgstr "搜索名称、单位或代币 ID"
 
 #: inhouse/swapcore/static/swap/swap.js:1690
 msgid "Swap submitted: "
@@ -508,11 +508,11 @@ msgstr "选择代币"
 
 #: inhouse/swapcore/static/swap/swap.js:1858
 msgid "Swap the two assets"
-msgstr "交换两种资产"
+msgstr "交换两种代币"
 
 #: inhouse/swapcore/static/swap/swap.js:1859
 msgid "You can only swap into this direction from an asset you hold"
-msgstr "你只能从你持有的资产向此方向兑换"
+msgstr "你只能从你持有的代币向此方向兑换"
 
 #: inhouse/swapcore/static/swap/swap.js:1929
 msgid "You hold nothing else to spend on this swap."
@@ -541,4 +541,4 @@ msgstr "隐藏"
 
 #: inhouse/swapcore/static/swap/swap.js:2370
 msgid "You hold no other assets to spend on a buy."
-msgstr "你没有其他可用于买入的资产。"
+msgstr "你没有其他可用于买入的代币。"

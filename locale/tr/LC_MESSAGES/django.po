@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr "6 saat"
 msgid "24 hours"
 msgstr "24 saat"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7 gün"
 
@@ -136,7 +136,7 @@ msgstr "Bir blokta portföyden çıkan değer"
 
 #: inhouse/alerts/models.py:48
 msgid "NFT collection floor"
-msgstr "NFT koleksiyonu tabanı"
+msgstr "NFT koleksiyonu taban fiyatı"
 
 #: inhouse/alerts/models.py:54
 msgid "Rises above"
@@ -481,7 +481,7 @@ msgstr "Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:25
 msgid "What counts as dust"
-msgstr "Ne toz sayılır"
+msgstr "Ne küçük bakiye sayılır"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:35
 msgid "Close dust sweep"
@@ -493,7 +493,7 @@ msgstr "Şu değere kadar olan varlıkları temizle"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:51
 msgid "Custom dust threshold in ALGO"
-msgstr "ALGO cinsinden özel toz eşiği"
+msgstr "ALGO cinsinden özel küçük bakiye eşiği"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:59
 msgid "Which holdings to show"
@@ -758,20 +758,31 @@ msgstr "%(address)s toplamı"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
 "<a href='/subscriptions/' target='_blank' rel='noopener'>Abonelik seviyen</"
-"a>, geçmiş verilerini değerlendirebileceğin adres sayısını şununla sınırlar: "
-"%s."
+"a>, geçmiş verilerini en fazla %s adres için değerlendirmene izin verir."
+msgstr[1] ""
+"<a href='/subscriptions/' target='_blank' rel='noopener'>Abonelik seviyen</"
+"a>, geçmiş verilerini en fazla %s adres için değerlendirmene izin verir."
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr ""
-"Abonelik seviyen, geçmiş verilerini değerlendirebileceğin adres sayısını "
-"şununla sınırlar: %s."
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] ""
+"Abonelik seviyen, geçmiş verilerini en fazla %s adres için değerlendirmene "
+"izin verir."
+msgstr[1] ""
+"Abonelik seviyen, geçmiş verilerini en fazla %s adres için değerlendirmene "
+"izin verir."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
@@ -791,7 +802,7 @@ msgstr "Yatırma"
 
 #: inhouse/pnl/display.py:33
 msgid "Withdrawal"
-msgstr "Çekme"
+msgstr "Çekim"
 
 #: inhouse/pnl/display.py:34
 msgid "Swap"
@@ -1657,7 +1668,7 @@ msgstr "Bu rakamlar nasıl hesaplanır"
 
 #: inhouse/pnl/templates/pnl/_table.html:108
 msgid "Winners and losers"
-msgstr "Kazananlar ve kaybedenler"
+msgstr "En çok kazandıranlar ve kaybettirenler"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Gained most"
@@ -1915,29 +1926,38 @@ msgstr "Yükleniyor…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
 "<a href='/subscriptions/' target='_blank' rel='noopener'>Abonelik seviyen</"
-"a>, kâr/zarar için adres sayısını şununla sınırlar: %s."
+"a>, kâr/zarar için en fazla %s adrese izin verir."
+msgstr[1] ""
+"<a href='/subscriptions/' target='_blank' rel='noopener'>Abonelik seviyen</"
+"a>, kâr/zarar için en fazla %s adrese izin verir."
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr "Abonelik seviyen, kâr/zarar için adres sayısını şununla sınırlar: %s."
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] "Abonelik seviyen, kâr/zarar için en fazla %s adrese izin verir."
+msgstr[1] "Abonelik seviyen, kâr/zarar için en fazla %s adrese izin verir."
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
 msgstr "Tüm zamanlar"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "Bu yıl"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30 gün"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
@@ -1945,30 +1965,30 @@ msgstr ""
 "Abonelik olmadan kâr/zarar, hesabına bağladığın bir adres için "
 "kullanılabilir."
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr "Bu PDF raporu artık mevcut değil; aşağıdan yeniden hazırla."
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
 msgstr "Kâr/zarar hâlâ hesaplanıyor; tablo görününce CSV'yi indir."
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr "Olaylar hâlâ hazırlanıyor; bir dakika sonra tekrar indir."
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "Grup başına en fazla %(limit)s."
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "Bu bir Algorand adresi değil."
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "Bu adres zaten bu grupta."
 

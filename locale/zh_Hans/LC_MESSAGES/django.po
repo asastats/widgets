@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 20:49+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr "6 小时"
 msgid "24 hours"
 msgstr "24 小时"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7 天"
 
@@ -40,7 +40,7 @@ msgstr "阈值必须大于零。"
 
 #: inhouse/alerts/forms.py:153
 msgid "Choose an asset to watch."
-msgstr "选择要关注的资产。"
+msgstr "选择要关注的代币。"
 
 #: inhouse/alerts/forms.py:162
 msgid "Choose a period."
@@ -62,7 +62,7 @@ msgid ""
 msgid_plural ""
 "Portfolio alerts cover %(allowed)s pages on your plan, and you are watching "
 "that many."
-msgstr[0] "你的套餐中投资组合提醒覆盖 %(allowed)s 个页面，你已经关注了这么多。"
+msgstr[0] "你的等级中投资组合提醒覆盖 %(allowed)s 个页面，你已经关注了这么多。"
 
 #: inhouse/alerts/forms.py:219
 msgid "Remove one to watch another."
@@ -70,7 +70,7 @@ msgstr "移除一个才能关注另一个。"
 
 #: inhouse/alerts/forms.py:221
 msgid "Remove one, or upgrade to watch more."
-msgstr "移除一个，或升级以关注更多。"
+msgstr "移除一个，或升级订阅以关注更多。"
 
 #: inhouse/alerts/forms.py:268
 msgid "Alerts are available from the Asastatser tier."
@@ -81,7 +81,7 @@ msgid ""
 "That alert watches a portfolio, which is available from the Asastatser tier. "
 "Asset price alerts are included with your plan."
 msgstr ""
-"该提醒关注的是投资组合，从 Asastatser 等级起可用。资产价格提醒包含在你的套餐"
+"该提醒关注的是投资组合，从 Asastatser 等级起可用。代币价格提醒包含在你的等级"
 "中。"
 
 #: inhouse/alerts/forms.py:289
@@ -95,27 +95,27 @@ msgstr "移除一个以腾出空间。"
 
 #: inhouse/alerts/forms.py:294
 msgid "Remove one, or upgrade for more."
-msgstr "移除一个，或升级以获得更多。"
+msgstr "移除一个，或升级订阅以获得更多。"
 
 #: inhouse/alerts/models.py:37
 msgid "Asset price"
-msgstr "资产价格"
+msgstr "代币价格"
 
 #: inhouse/alerts/models.py:38
 msgid "Asset price, percentage move"
-msgstr "资产价格，百分比变动"
+msgstr "代币价格，百分比变动"
 
 #: inhouse/alerts/models.py:41
 msgid "Asset's pooled liquidity, percentage move"
-msgstr "资产池中流动性，百分比变动"
+msgstr "代币池中流动性，百分比变动"
 
 #: inhouse/alerts/models.py:43
 msgid "How much of an asset I hold"
-msgstr "我持有某资产的数量"
+msgstr "我持有某代币的数量"
 
 #: inhouse/alerts/models.py:44
 msgid "What my holding of an asset is worth"
-msgstr "我持有的某资产价值"
+msgstr "我持有的某代币价值"
 
 #: inhouse/alerts/models.py:45
 msgid "Portfolio total"
@@ -167,15 +167,15 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Asset"
-msgstr "资产"
+msgstr "代币"
 
 #: inhouse/alerts/templates/alerts/_panel.html:136
 msgid "Choose asset"
-msgstr "选择资产"
+msgstr "选择代币"
 
 #: inhouse/alerts/templates/alerts/_panel.html:151
 msgid "Select an asset"
-msgstr "选择一个资产"
+msgstr "选择一个代币"
 
 #: inhouse/alerts/templates/alerts/_panel.html:153
 msgid "Back to the rule"
@@ -184,7 +184,7 @@ msgstr "返回规则"
 #: inhouse/alerts/templates/alerts/_panel.html:157
 #: inhouse/swapcore/templates/swap/_panel.html:179
 msgid "Search name, unit or asset ID"
-msgstr "搜索名称、单位或资产 ID"
+msgstr "搜索名称、单位或代币 ID"
 
 #: inhouse/alerts/templates/alerts/_panel.html:169
 msgid "Collection"
@@ -200,7 +200,7 @@ msgstr "此页面上的合集。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:180
 msgid "When it"
-msgstr "当它"
+msgstr "条件"
 
 #: inhouse/alerts/templates/alerts/_panel.html:201
 msgid "Threshold"
@@ -212,7 +212,7 @@ msgstr "阈值单位"
 
 #: inhouse/alerts/templates/alerts/_panel.html:232
 msgid "Over"
-msgstr "在"
+msgstr "时间范围"
 
 #: inhouse/alerts/templates/alerts/_panel.html:246
 msgid "A new alert starts reporting once it has this much history."
@@ -237,7 +237,7 @@ msgstr "你的 %(rules_allowed)s 个提醒已全部用完。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:267
 msgid "Upgrade for more"
-msgstr "升级以获得更多"
+msgstr "升级订阅以获得更多"
 
 #: inhouse/alerts/templates/alerts/_panel.html:280
 #, python-format
@@ -247,7 +247,7 @@ msgstr "剩余 %(rules_left)s / %(rules_allowed)s"
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:293
 msgid "the limit of your current plan."
-msgstr "你当前套餐的上限。"
+msgstr "你当前等级的上限。"
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:297
@@ -256,12 +256,12 @@ msgid ""
 "<a href=\"%(subscriptions_url)s\" class=\"link\">a larger plan</a> keeps "
 "more."
 msgstr ""
-"<a href=\"%(subscriptions_url)s\" class=\"link\">更高的套餐</a>可保留更多。"
+"<a href=\"%(subscriptions_url)s\" class=\"link\">更高的等级</a>可保留更多。"
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:300
 msgid "the most any plan keeps."
-msgstr "所有套餐的最高上限。"
+msgstr "所有等级的最高上限。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:311
 #, python-format
@@ -461,7 +461,7 @@ msgstr "Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:25
 msgid "What counts as dust"
-msgstr "多少算粉尘"
+msgstr "多少算小额资产"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:35
 msgid "Close dust sweep"
@@ -473,7 +473,7 @@ msgstr "清扫价值不超过以下金额的持仓"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:51
 msgid "Custom dust threshold in ALGO"
-msgstr "自定义粉尘阈值（ALGO）"
+msgstr "自定义小额资产阈值（ALGO）"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:59
 msgid "Which holdings to show"
@@ -504,7 +504,7 @@ msgid ""
 "what a sweep recovers is that minimum balance rather than the tokens "
 "themselves."
 msgstr ""
-"关闭一项空的资产持仓会退回其锁定的 0.1&nbsp;ALGO。清扫取回的大部分是这笔最低"
+"关闭一项空的代币持仓会退回其锁定的 0.1&nbsp;ALGO。清扫取回的大部分是这笔最低"
 "余额，而不是代币本身。"
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:36
@@ -732,17 +732,23 @@ msgstr "%(address)s 总计"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
-"你的<a href='/subscriptions/' target='_blank' rel='noopener'>订阅等级</a>允许"
-"你为最多 %s 个地址评估历史数据。"
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
+"你的<a href='/subscriptions/' target='_blank' rel='noopener'>订阅等级</a>最多"
+"可为 %s 个地址评估历史数据。"
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr "你的订阅等级允许你为最多 %s 个地址评估历史数据。"
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] "你的订阅等级最多可为 %s 个地址评估历史数据。"
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
@@ -762,7 +768,7 @@ msgstr "存入"
 
 #: inhouse/pnl/display.py:33
 msgid "Withdrawal"
-msgstr "提出"
+msgstr "提取"
 
 #: inhouse/pnl/display.py:34
 msgid "Swap"
@@ -1622,19 +1628,19 @@ msgstr "LP 头寸现在的价值，相对于持有其组成代币"
 #, python-format
 msgid "Show %(counter)s held without a current price"
 msgid_plural "Show %(counter)s held without a current price"
-msgstr[0] "显示 %(counter)s 项没有当前价格的"
+msgstr[0] "再显示 %(counter)s 项没有当前价格的持仓"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s sold out or without a market"
 msgid_plural "Show %(counter)s sold out or without a market"
-msgstr[0] "显示 %(counter)s 项已卖出或无市场的"
+msgstr[0] "再显示 %(counter)s 项已卖出或无市场的持仓"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s hidden by you"
 msgid_plural "Show %(counter)s hidden by you"
-msgstr[0] "显示 %(counter)s 项你隐藏的"
+msgstr[0] "再显示 %(counter)s 项你隐藏的持仓"
 
 #: inhouse/pnl/templates/pnl/_table.html:156
 msgid "Assets you hide still count in the totals."
@@ -1816,65 +1822,70 @@ msgstr "加载中…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
-"你的<a href='/subscriptions/' target='_blank' rel='noopener'>订阅等级</a>允许"
-"计算盈亏的最大地址数为：%s。"
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
+"你的<a href='/subscriptions/' target='_blank' rel='noopener'>订阅等级</a>最多"
+"可为 %s 个地址计算盈亏。"
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr "你的订阅等级允许计算盈亏的最大地址数为：%s。"
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] "你的订阅等级最多可为 %s 个地址计算盈亏。"
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
 msgstr "全部时间"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "今年"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30 天"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
 msgstr "未订阅时，可为一个已关联到你账户的地址计算盈亏。"
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr "该 PDF 报告已不可用；请在下方重新准备。"
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
 msgstr "盈亏仍在计算中；表格出现后再下载 CSV。"
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr "事件仍在准备中；请一分钟后再下载。"
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "每个地址组最多 %(limit)s 个。"
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "这不是 Algorand 地址。"
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "该地址已在此地址组中。"
 
 #: inhouse/swapcore/templates/swap/_assets.html:26
 #, python-format
 msgid "No assets match \"%(query)s\"."
-msgstr "没有与“%(query)s”匹配的资产。"
+msgstr "没有与“%(query)s”匹配的代币。"
 
 #: inhouse/swapcore/templates/swap/_panel.html:32
 msgid "You pay"
@@ -1890,7 +1901,7 @@ msgstr "可用"
 
 #: inhouse/swapcore/templates/swap/_panel.html:60
 msgid "Asset to pay with"
-msgstr "用于支付的资产"
+msgstr "用于支付的代币"
 
 #: inhouse/swapcore/templates/swap/_panel.html:81
 msgid "Select"
@@ -1902,7 +1913,7 @@ msgstr "最大"
 
 #: inhouse/swapcore/templates/swap/_panel.html:98
 msgid "Swap the two assets"
-msgstr "交换两种资产"
+msgstr "交换两种代币"
 
 #: inhouse/swapcore/templates/swap/_panel.html:108
 msgid "You receive (estimated)"
@@ -1925,7 +1936,7 @@ msgid ""
 "You don't hold this asset yet. Opting in locks 0.1 ALGO of your balance and "
 "needs one extra approval, in the same signing step."
 msgstr ""
-"你尚未持有此资产。选择加入会锁定你余额中的 0.1 ALGO，并需要在同一签名步骤中额"
+"你尚未持有此代币。选择加入会锁定你余额中的 0.1 ALGO，并需要在同一签名步骤中额"
 "外批准一次。"
 
 #: inhouse/swapcore/templates/swap/_panel.html:155

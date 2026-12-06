@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr "6시간"
 msgid "24 hours"
 msgstr "24시간"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7일"
 
@@ -152,8 +152,7 @@ msgid ""
 "Portfolio alerts &mdash; your total, a holding, what a holding is worth "
 "&mdash; come with Asastatser."
 msgstr ""
-"포트폴리오 알림 &mdash; 합계, 보유량, 보유 자산의 가치 &mdash; 은 Asastatser"
-"에 포함돼요."
+"포트폴리오 알림(합계, 보유량, 보유 자산의 가치)은 Asastatser에 포함돼요."
 
 #: inhouse/alerts/templates/alerts/_panel.html:94
 #, python-format
@@ -162,7 +161,7 @@ msgid ""
 "&mdash; come with <a href=\"%(subscriptions_url)s\" "
 "class=\"link\">Asastatser</a>."
 msgstr ""
-"포트폴리오 알림 &mdash; 합계, 보유량, 보유 자산의 가치 &mdash; 은 <a "
+"포트폴리오 알림(합계, 보유량, 보유 자산의 가치)은 <a "
 "href=\"%(subscriptions_url)s\" class=\"link\">Asastatser</a>에 포함돼요."
 
 #: inhouse/alerts/templates/alerts/_panel.html:119
@@ -186,7 +185,7 @@ msgstr "규칙으로 돌아가기"
 #: inhouse/alerts/templates/alerts/_panel.html:157
 #: inhouse/swapcore/templates/swap/_panel.html:179
 msgid "Search name, unit or asset ID"
-msgstr "이름, 단위 또는 에셋 ID 검색"
+msgstr "이름, 단위 또는 토큰 ID 검색"
 
 #: inhouse/alerts/templates/alerts/_panel.html:169
 msgid "Collection"
@@ -745,17 +744,23 @@ msgstr "%(address)s 합계"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
 "현재 <a href='/subscriptions/' target='_blank' rel='noopener'>구독 등급</a>으"
 "로 과거 데이터를 평가할 수 있는 최대 주소 수: %s"
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr "현재 구독 등급으로 과거 데이터를 평가할 수 있는 최대 주소 수: %s"
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] "현재 구독 등급으로 과거 데이터를 평가할 수 있는 최대 주소 수: %s"
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
@@ -1606,11 +1611,11 @@ msgstr "이 숫자의 계산 방법"
 
 #: inhouse/pnl/templates/pnl/_table.html:108
 msgid "Winners and losers"
-msgstr "수익 종목과 손실 종목"
+msgstr "수익이 큰 토큰과 손실이 큰 토큰"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Gained most"
-msgstr "가장 많이 번 종목"
+msgstr "수익이 가장 큰 토큰"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 #: inhouse/pnl/templates/pnl/_table.html:114
@@ -1620,7 +1625,7 @@ msgstr "합계"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Lost most"
-msgstr "가장 많이 잃은 종목"
+msgstr "손실이 가장 큰 토큰"
 
 #: inhouse/pnl/templates/pnl/_table.html:122
 msgid "Concentration"
@@ -1858,58 +1863,63 @@ msgstr "불러오는 중…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
 "현재 <a href='/subscriptions/' target='_blank' rel='noopener'>구독 등급</a>으"
 "로 손익을 계산할 수 있는 최대 주소 수: %s"
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr "현재 구독 등급으로 손익을 계산할 수 있는 최대 주소 수: %s"
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] "현재 구독 등급으로 손익을 계산할 수 있는 최대 주소 수: %s"
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
 msgstr "전체 기간"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "올해"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30일"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
 msgstr "구독하지 않으면 계정에 연결한 주소 1개의 손익을 사용할 수 있어요."
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr "그 PDF 보고서는 더 이상 사용할 수 없어요. 아래에서 다시 만들어 주세요."
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
 msgstr "손익을 아직 계산하고 있어요. 표가 나타나면 CSV를 다운로드하세요."
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr "이벤트를 아직 준비하고 있어요. 1분 후에 다시 다운로드하세요."
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "주소 그룹당 최대 %(limit)s개."
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "Algorand 주소가 아니에요."
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "그 주소는 이미 이 주소 그룹에 있어요."
 

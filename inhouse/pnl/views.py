@@ -14,7 +14,7 @@ from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.safestring import mark_safe
-from django.utils.translation import gettext, gettext_lazy as _
+from django.utils.translation import gettext, gettext_lazy as _, ngettext_lazy
 from django.views.generic import TemplateView, View
 
 from api.client import BackendError, engine_request
@@ -50,13 +50,16 @@ from .manifest import MANIFEST
 from .models import PnlBundle, PnlHiddenAsset, PnlOverride, PnlSettings
 from .tiers import features_for
 
-ADDRESSES_LIMIT_ERROR = _(
+ADDRESSES_LIMIT_ERROR = ngettext_lazy(
     "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription tier"
-    "</a> allows profit and loss for up to %s address(es)."
+    "</a> allows profit and loss for up to %s address.",
+    "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription tier"
+    "</a> allows profit and loss for up to %s addresses.",
 )
 #: The app's variant: no link towards buying (core.appclient.purchase_hidden).
-ADDRESSES_LIMIT_ERROR_APP = _(
-    "Your subscription tier allows profit and loss for up to %s address(es)."
+ADDRESSES_LIMIT_ERROR_APP = ngettext_lazy(
+    "Your subscription tier allows profit and loss for up to %s address.",
+    "Your subscription tier allows profit and loss for up to %s addresses.",
 )
 PERIOD_LABELS = {
     "all": _("All time"),
@@ -273,10 +276,10 @@ class PnlAccessMixin(WidgetAccessMixin):
             )
             if limit:
                 if purchase_hidden(self.request):
-                    messages.error(self.request, ADDRESSES_LIMIT_ERROR_APP % (limit,))
+                    messages.error(self.request, ADDRESSES_LIMIT_ERROR_APP % limit)
                 else:
                     messages.error(
-                        self.request, mark_safe(ADDRESSES_LIMIT_ERROR % (limit,))
+                        self.request, mark_safe(ADDRESSES_LIMIT_ERROR % limit)
                     )
                 return redirect("home")
 

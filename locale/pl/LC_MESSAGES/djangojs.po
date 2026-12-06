@@ -216,7 +216,7 @@ msgstr "Ten adres nie posiada żadnych tokenów."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr "Nic tu nie jest pyłem."
+msgstr "Nie ma tu drobnych sald."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"
@@ -248,7 +248,7 @@ msgstr "Czy na pewno chcesz usunąć wszystkie istniejące dane?"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:412
 msgid "%(count)s new"
-msgstr "%(count)s nowe"
+msgstr "Nowe: %(count)s"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:527
 msgid "Refresh this page in real time"

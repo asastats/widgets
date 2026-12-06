@@ -493,7 +493,7 @@ msgstr "%(unit)s（#%(id)s）を購入 — 入力して変更"
 #: inhouse/swapcore/static/swap/swap.js:1661
 #: inhouse/swapcore/static/swap/swap.js:2015
 msgid "Search name, unit or asset ID"
-msgstr "名前、ユニット、アセット ID で検索"
+msgstr "名前、ユニット、トークン ID で検索"
 
 #: inhouse/swapcore/static/swap/swap.js:1690
 msgid "Swap submitted: "

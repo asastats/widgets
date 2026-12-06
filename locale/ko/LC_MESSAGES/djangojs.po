@@ -215,7 +215,7 @@ msgstr "지갑을 확인해 주세요…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2035
 msgid "Signed. Submitted as %(txid)s."
-msgstr "서명했어요. %(txid)s(으)로 제출했어요."
+msgstr "서명했어요. 트랜잭션을 제출했어요: %(txid)s."
 
 #: inhouse/historic/static/historic/historic.js:218
 msgid "Loading portfolio for %(when)s"
@@ -489,7 +489,7 @@ msgstr "%(unit)s (#%(id)s) 구매 — 입력해서 변경"
 #: inhouse/swapcore/static/swap/swap.js:1661
 #: inhouse/swapcore/static/swap/swap.js:2015
 msgid "Search name, unit or asset ID"
-msgstr "이름, 단위 또는 에셋 ID 검색"
+msgstr "이름, 단위 또는 토큰 ID 검색"
 
 #: inhouse/swapcore/static/swap/swap.js:1690
 msgid "Swap submitted: "

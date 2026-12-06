@@ -181,9 +181,9 @@ msgid ""
 "empty holdings are offered - nothing that still holds a balance will be "
 "touched. %(reason)s"
 msgstr ""
-"Tes avoirs n'ont pas pu être comparés au portefeuille de cette adresse, "
-"seuls les avoirs vides sont donc proposés : rien de ce qui a encore un solde "
-"ne sera touché. %(reason)s"
+"Tes avoirs n'ont pas pu être comparés au portfolio de cette adresse, seuls "
+"les avoirs vides sont donc proposés : rien de ce qui a encore un solde ne "
+"sera touché. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1809
 msgid ""
@@ -205,7 +205,7 @@ msgstr "Gardés, car l'application a refusé d'être quittée : %(apps)s."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
 msgid "This address holds no assets."
-msgstr "Cette adresse ne détient aucun actif."
+msgstr "Cette adresse ne détient aucun token."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
@@ -229,11 +229,11 @@ msgstr "Signé. Soumis sous %(txid)s."
 
 #: inhouse/historic/static/historic/historic.js:218
 msgid "Loading portfolio for %(when)s"
-msgstr "Chargement du portefeuille pour %(when)s"
+msgstr "Chargement du portfolio pour %(when)s"
 
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
-msgstr "Chargement du portefeuille…"
+msgstr "Chargement du portfolio…"
 
 #: inhouse/historic/static/historic/historic.js:882
 msgid "Are you sure you want to delete all the existing data?"
@@ -356,7 +356,7 @@ msgstr "Recherche du meilleur itinéraire"
 msgid "No route available for this swap. Try a different amount or asset."
 msgstr ""
 "Aucun itinéraire disponible pour cet échange. Essaie un autre montant ou un "
-"autre actif."
+"autre token."
 
 #: inhouse/swapcore/static/swap/swap.js:898
 msgid "No route available"
@@ -497,7 +497,7 @@ msgstr "L'échange n'est pas disponible pour cette adresse."
 
 #: inhouse/swapcore/static/swap/swap.js:1623
 msgid "asset"
-msgstr "actif"
+msgstr "token"
 
 #: inhouse/swapcore/static/swap/swap.js:1630
 msgid "Buying %(unit)s (#%(id)s) — type to change"
@@ -526,11 +526,11 @@ msgstr "Choisir un token"
 
 #: inhouse/swapcore/static/swap/swap.js:1858
 msgid "Swap the two assets"
-msgstr "Inverser les deux actifs"
+msgstr "Inverser les deux tokens"
 
 #: inhouse/swapcore/static/swap/swap.js:1859
 msgid "You can only swap into this direction from an asset you hold"
-msgstr "Tu ne peux échanger dans ce sens qu'à partir d'un actif que tu détiens"
+msgstr "Tu ne peux échanger dans ce sens qu'à partir d'un token que tu détiens"
 
 #: inhouse/swapcore/static/swap/swap.js:1929
 msgid "You hold nothing else to spend on this swap."
@@ -546,7 +546,8 @@ msgstr "Choisis un token à recevoir"
 
 #: inhouse/swapcore/static/swap/swap.js:2031
 msgid "At %(value)s% a swap can fill far below the price you were quoted."
-msgstr "À %(value)s%, un échange peut s'exécuter bien en dessous du prix coté."
+msgstr ""
+"À %(value)s %, un échange peut s'exécuter bien en dessous du prix coté."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
 msgid ""
@@ -561,4 +562,4 @@ msgstr "Masquer"
 
 #: inhouse/swapcore/static/swap/swap.js:2370
 msgid "You hold no other assets to spend on a buy."
-msgstr "Tu ne détiens aucun autre actif à dépenser pour un achat."
+msgstr "Tu ne détiens aucun autre token à dépenser pour un achat."

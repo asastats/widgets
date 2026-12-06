@@ -46,7 +46,7 @@ msgstr "Bildirimler bu tarayıcının ayarlarında engellenmiş."
 
 #: inhouse/alerts/static/alerts/alerts.js:298
 msgid "The server refused the subscription."
-msgstr "Sunucu aboneliği reddetti."
+msgstr "Sunucu bildirim kaydını reddetti."
 
 #: inhouse/alerts/static/alerts/alerts.js:300
 msgid "This browser is on."
@@ -207,7 +207,7 @@ msgstr "Bu adreste hiç token yok."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr "Burada toz yok."
+msgstr "Burada küçük bakiye yok."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"

@@ -479,7 +479,7 @@ msgstr "Selecciona un token"
 
 #: inhouse/swapcore/static/swap/swap.js:1344
 msgid "Enter an amount"
-msgstr "Introduce una cantidad"
+msgstr "Ingresa una cantidad"
 
 #: inhouse/swapcore/static/swap/swap.js:1345
 msgid "Opt in and swap"
@@ -547,14 +547,14 @@ msgstr "Selecciona el token que recibes"
 #: inhouse/swapcore/static/swap/swap.js:2031
 msgid "At %(value)s% a swap can fill far below the price you were quoted."
 msgstr ""
-"Con un %(value)s% un intercambio puede ejecutarse muy por debajo del precio "
+"Con un %(value)s % un intercambio puede ejecutarse muy por debajo del precio "
 "cotizado."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
 msgid ""
 "Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
 msgstr ""
-"Por debajo del 0,1% la mayoría de los intercambios fallan antes de "
+"Por debajo del 0,1 % la mayoría de los intercambios fallan antes de "
 "confirmarse, y pagas la comisión igualmente."
 
 #: inhouse/swapcore/static/swap/swap.js:2230

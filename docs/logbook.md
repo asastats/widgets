@@ -3451,3 +3451,15 @@ library (`languages/templatetags/engine_text.py`): `type|engine_text`, `program|
 msgids live in the frontend's catalogue (`languages/engine_msgids.py`), not in the widgets'; Django merges the
 catalogues at runtime. Comparisons such as `program.type == "Balance"` keep the raw English. See the frontend
 logbook entry of the same date.
+
+## inhouse/historic/views.py, inhouse/pnl/views.py — limit messages as plurals (2026-12-06)
+
+`ADDRESSES_LIMIT_ERROR` and `ADDRESSES_LIMIT_ERROR_APP` are now `ngettext_lazy` ("…up to %s address." /
+"…addresses."), formatted with `% limit` (an int: a tuple raises "Plural value must be an integer"). The old
+single msgid "…up to %s address(es)." forced bracket hacks or a colon-and-number form in most languages
+(fluency decision E2, asastats_work/translations/DECISIONS-FLUENCY.md). Retranslated in all 14 languages.
+
+## locale/*/LC_MESSAGES — fluency batch (2026-12-06)
+
+Reviewed fluency edits in all 14 languages, applied together with the frontend's catalogues; see the frontend
+logbook entry of the same date for the scope and what was left.

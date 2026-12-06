@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 20:49+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr "6 heures"
 msgid "24 hours"
 msgstr "24 heures"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7 jours"
 
@@ -40,7 +40,7 @@ msgstr "Un seuil doit être supérieur à zéro."
 
 #: inhouse/alerts/forms.py:153
 msgid "Choose an asset to watch."
-msgstr "Choisis un actif à surveiller."
+msgstr "Choisis un token à surveiller."
 
 #: inhouse/alerts/forms.py:162
 msgid "Choose a period."
@@ -63,10 +63,10 @@ msgid_plural ""
 "Portfolio alerts cover %(allowed)s pages on your plan, and you are watching "
 "that many."
 msgstr[0] ""
-"Les alertes de portefeuille couvrent %(allowed)s page avec ton offre, et tu "
-"en surveilles déjà autant."
+"Les alertes de portfolio couvrent %(allowed)s page avec ta formule, et tu en "
+"surveilles déjà autant."
 msgstr[1] ""
-"Les alertes de portefeuille couvrent %(allowed)s pages avec ton offre, et tu "
+"Les alertes de portfolio couvrent %(allowed)s pages avec ta formule, et tu "
 "en surveilles déjà autant."
 
 #: inhouse/alerts/forms.py:219
@@ -87,8 +87,9 @@ msgid ""
 "That alert watches a portfolio, which is available from the Asastatser tier. "
 "Asset price alerts are included with your plan."
 msgstr ""
-"Cette alerte surveille un portefeuille, ce qui est disponible à partir du "
-"niveau Asastatser. Les alertes de prix d'actif sont incluses dans ton offre."
+"Cette alerte surveille un portfolio, ce qui est disponible à partir du "
+"niveau Asastatser. Les alertes de prix de token sont incluses dans ta "
+"formule."
 
 #: inhouse/alerts/forms.py:289
 #, python-format
@@ -105,35 +106,35 @@ msgstr "Retires-en une, ou passe à un niveau supérieur pour en avoir plus."
 
 #: inhouse/alerts/models.py:37
 msgid "Asset price"
-msgstr "Prix d'un actif"
+msgstr "Prix d'un token"
 
 #: inhouse/alerts/models.py:38
 msgid "Asset price, percentage move"
-msgstr "Prix d'un actif, variation en pourcentage"
+msgstr "Prix d'un token, variation en pourcentage"
 
 #: inhouse/alerts/models.py:41
 msgid "Asset's pooled liquidity, percentage move"
-msgstr "Liquidité en pool d'un actif, variation en pourcentage"
+msgstr "Liquidité en pool d'un token, variation en pourcentage"
 
 #: inhouse/alerts/models.py:43
 msgid "How much of an asset I hold"
-msgstr "La quantité d'un actif que je détiens"
+msgstr "La quantité d'un token que je détiens"
 
 #: inhouse/alerts/models.py:44
 msgid "What my holding of an asset is worth"
-msgstr "Ce que vaut ma détention d'un actif"
+msgstr "Ce que vaut ma détention d'un token"
 
 #: inhouse/alerts/models.py:45
 msgid "Portfolio total"
-msgstr "Total du portefeuille"
+msgstr "Total du portfolio"
 
 #: inhouse/alerts/models.py:46
 msgid "Portfolio total, percentage move"
-msgstr "Total du portefeuille, variation en pourcentage"
+msgstr "Total du portfolio, variation en pourcentage"
 
 #: inhouse/alerts/models.py:47
 msgid "Value sent out of the portfolio in one block"
-msgstr "Valeur sortie du portefeuille en un bloc"
+msgstr "Valeur sortie du portfolio en un bloc"
 
 #: inhouse/alerts/models.py:48
 msgid "NFT collection floor"
@@ -156,8 +157,8 @@ msgid ""
 "Portfolio alerts &mdash; your total, a holding, what a holding is worth "
 "&mdash; come with Asastatser."
 msgstr ""
-"Les alertes de portefeuille &mdash; ton total, une détention, ce que vaut "
-"une détention &mdash; sont incluses avec Asastatser."
+"Les alertes de portfolio &mdash; ton total, une détention, ce que vaut une "
+"détention &mdash; sont incluses avec Asastatser."
 
 #: inhouse/alerts/templates/alerts/_panel.html:94
 #, python-format
@@ -166,8 +167,8 @@ msgid ""
 "&mdash; come with <a href=\"%(subscriptions_url)s\" "
 "class=\"link\">Asastatser</a>."
 msgstr ""
-"Les alertes de portefeuille &mdash; ton total, une détention, ce que vaut "
-"une détention &mdash; sont incluses avec <a href=\"%(subscriptions_url)s\" "
+"Les alertes de portfolio &mdash; ton total, une détention, ce que vaut une "
+"détention &mdash; sont incluses avec <a href=\"%(subscriptions_url)s\" "
 "class=\"link\">Asastatser</a>."
 
 #: inhouse/alerts/templates/alerts/_panel.html:119
@@ -178,11 +179,11 @@ msgstr "Actif"
 
 #: inhouse/alerts/templates/alerts/_panel.html:136
 msgid "Choose asset"
-msgstr "Choisir un actif"
+msgstr "Choisir un token"
 
 #: inhouse/alerts/templates/alerts/_panel.html:151
 msgid "Select an asset"
-msgstr "Sélectionne un actif"
+msgstr "Sélectionne un token"
 
 #: inhouse/alerts/templates/alerts/_panel.html:153
 msgid "Back to the rule"
@@ -219,7 +220,7 @@ msgstr "Unité du seuil"
 
 #: inhouse/alerts/templates/alerts/_panel.html:232
 msgid "Over"
-msgstr "Sur"
+msgstr "Durant"
 
 #: inhouse/alerts/templates/alerts/_panel.html:246
 msgid "A new alert starts reporting once it has this much history."
@@ -254,7 +255,7 @@ msgstr "%(rules_left)s sur %(rules_allowed)s restantes"
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:293
 msgid "the limit of your current plan."
-msgstr "la limite de ton offre actuelle."
+msgstr "la limite de ta formule actuelle."
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:297
@@ -263,20 +264,20 @@ msgid ""
 "<a href=\"%(subscriptions_url)s\" class=\"link\">a larger plan</a> keeps "
 "more."
 msgstr ""
-"<a href=\"%(subscriptions_url)s\" class=\"link\">une offre plus grande</a> "
+"<a href=\"%(subscriptions_url)s\" class=\"link\">une formule supérieure</a> "
 "en garde davantage."
 
 #. Translators: follows "3 of 5 left —".
 #: inhouse/alerts/templates/alerts/_panel.html:300
 msgid "the most any plan keeps."
-msgstr "le maximum qu'une offre garde."
+msgstr "le maximum qu'une formule garde."
 
 #: inhouse/alerts/templates/alerts/_panel.html:311
 #, python-format
 msgid "%(kept)s of %(counter)s portfolio page."
 msgid_plural "%(kept)s of %(counter)s portfolio pages."
-msgstr[0] "%(kept)s sur %(counter)s page de portefeuille."
-msgstr[1] "%(kept)s sur %(counter)s pages de portefeuille."
+msgstr[0] "%(kept)s sur %(counter)s page de portfolio."
+msgstr[1] "%(kept)s sur %(counter)s pages de portfolio."
 
 #: inhouse/alerts/templates/alerts/_panel.html:326
 msgid "Change this alert"
@@ -321,7 +322,7 @@ msgstr ""
 
 #: inhouse/alerts/templates/alerts/modal.html:30
 msgid "See the plans"
-msgstr "Voir les offres"
+msgstr "Voir les formules"
 
 #: inhouse/alerts/templates/alerts/modal.html:50
 msgid "On iPhone and iPad, alerts only arrive from the Home Screen."
@@ -777,20 +778,33 @@ msgstr "Total de %(address)s"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
 "Ton <a href='/subscriptions/' target='_blank' rel='noopener'>niveau "
-"d'abonnement</a> te permet d'évaluer les données historiques de %s "
-"adresse(s) au maximum."
+"d'abonnement</a> te permet d'évaluer les données historiques de %s adresse "
+"au maximum."
+msgstr[1] ""
+"Ton <a href='/subscriptions/' target='_blank' rel='noopener'>niveau "
+"d'abonnement</a> te permet d'évaluer les données historiques de %s adresses "
+"au maximum."
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr ""
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] ""
 "Ton niveau d'abonnement te permet d'évaluer les données historiques de %s "
-"adresse(s) au maximum."
+"adresse au maximum."
+msgstr[1] ""
+"Ton niveau d'abonnement te permet d'évaluer les données historiques de %s "
+"adresses au maximum."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
@@ -1276,7 +1290,7 @@ msgstr ""
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "appraised"
-msgstr "estimé"
+msgstr "évalué"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 #, python-format
@@ -1961,32 +1975,44 @@ msgstr "Chargement…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
 "Ton <a href='/subscriptions/' target='_blank' rel='noopener'>niveau "
-"d'abonnement</a> permet les gains et pertes pour un nombre maximal "
-"d'adresses de : %s."
+"d'abonnement</a> permet de calculer les gains et pertes pour %s adresse au "
+"maximum."
+msgstr[1] ""
+"Ton <a href='/subscriptions/' target='_blank' rel='noopener'>niveau "
+"d'abonnement</a> permet de calculer les gains et pertes pour %s adresses au "
+"maximum."
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr ""
-"Ton niveau d'abonnement permet les gains et pertes pour un nombre maximal "
-"d'adresses de : %s."
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] ""
+"Ton niveau d'abonnement permet de calculer les gains et pertes pour %s "
+"adresse au maximum."
+msgstr[1] ""
+"Ton niveau d'abonnement permet de calculer les gains et pertes pour %s "
+"adresses au maximum."
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
 msgstr "Toute la période"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "Cette année"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30 jours"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
@@ -1994,12 +2020,12 @@ msgstr ""
 "Sans abonnement, les gains et pertes sont disponibles pour une adresse que "
 "tu as liée à ton compte."
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr ""
 "Ce rapport PDF n'est plus disponible ; prépare-le à nouveau ci-dessous."
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
@@ -2007,29 +2033,29 @@ msgstr ""
 "Les gains et pertes sont encore en cours de calcul ; télécharge le CSV quand "
 "le tableau apparaît."
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr ""
 "Les événements sont encore en préparation ; télécharge-les à nouveau dans "
 "une minute."
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "Au plus %(limit)s par groupe."
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "Ce n'est pas une adresse Algorand."
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "Cette adresse est déjà dans ce groupe."
 
 #: inhouse/swapcore/templates/swap/_assets.html:26
 #, python-format
 msgid "No assets match \"%(query)s\"."
-msgstr "Aucun actif ne correspond à « %(query)s »."
+msgstr "Aucun token ne correspond à « %(query)s »."
 
 #: inhouse/swapcore/templates/swap/_panel.html:32
 msgid "You pay"
@@ -2057,7 +2083,7 @@ msgstr "Max"
 
 #: inhouse/swapcore/templates/swap/_panel.html:98
 msgid "Swap the two assets"
-msgstr "Inverser les deux actifs"
+msgstr "Inverser les deux tokens"
 
 #: inhouse/swapcore/templates/swap/_panel.html:108
 msgid "You receive (estimated)"
@@ -2080,7 +2106,7 @@ msgid ""
 "You don't hold this asset yet. Opting in locks 0.1 ALGO of your balance and "
 "needs one extra approval, in the same signing step."
 msgstr ""
-"Tu ne détiens pas encore cet actif. L'opt-in bloque 0,1 ALGO de ton solde et "
+"Tu ne détiens pas encore ce token. L'opt-in bloque 0,1 ALGO de ton solde et "
 "demande une approbation supplémentaire, dans la même étape de signature."
 
 #: inhouse/swapcore/templates/swap/_panel.html:155

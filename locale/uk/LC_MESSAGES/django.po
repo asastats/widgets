@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 20:49+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,7 +33,7 @@ msgstr "6 годин"
 msgid "24 hours"
 msgstr "24 години"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7 днів"
 
@@ -43,7 +43,7 @@ msgstr "Поріг має бути більшим за нуль."
 
 #: inhouse/alerts/forms.py:153
 msgid "Choose an asset to watch."
-msgstr "Вибери актив для відстеження."
+msgstr "Вибери токен для відстеження."
 
 #: inhouse/alerts/forms.py:162
 msgid "Choose a period."
@@ -96,12 +96,12 @@ msgid ""
 "Asset price alerts are included with your plan."
 msgstr ""
 "Цей алерт стежить за портфелем, що доступно з рівня Asastatser. Цінові "
-"алерти активів входять у твій план."
+"алерти токенів входять у твій план."
 
 #: inhouse/alerts/forms.py:289
 #, python-format
 msgid "That is all %(allowed)s of your alerts."
-msgstr "Це всі твої %(allowed)s алерти."
+msgstr "Ліміт алертів вичерпано (%(allowed)s)."
 
 #: inhouse/alerts/forms.py:292 inhouse/alerts/templates/alerts/_panel.html:269
 msgid "Remove one to make room for another."
@@ -113,23 +113,23 @@ msgstr "Видали один або підвищ рівень, щоб мати 
 
 #: inhouse/alerts/models.py:37
 msgid "Asset price"
-msgstr "Ціна активу"
+msgstr "Ціна токена"
 
 #: inhouse/alerts/models.py:38
 msgid "Asset price, percentage move"
-msgstr "Ціна активу, зміна у відсотках"
+msgstr "Ціна токена, зміна у відсотках"
 
 #: inhouse/alerts/models.py:41
 msgid "Asset's pooled liquidity, percentage move"
-msgstr "Ліквідність активу в пулах, зміна у відсотках"
+msgstr "Ліквідність токена в пулах, зміна у відсотках"
 
 #: inhouse/alerts/models.py:43
 msgid "How much of an asset I hold"
-msgstr "Скільки активу я маю"
+msgstr "Скільки токенів я маю"
 
 #: inhouse/alerts/models.py:44
 msgid "What my holding of an asset is worth"
-msgstr "Скільки коштує мій актив"
+msgstr "Скільки коштує мій токен"
 
 #: inhouse/alerts/models.py:45
 msgid "Portfolio total"
@@ -181,15 +181,15 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Asset"
-msgstr "Актив"
+msgstr "Токен"
 
 #: inhouse/alerts/templates/alerts/_panel.html:136
 msgid "Choose asset"
-msgstr "Вибрати актив"
+msgstr "Вибрати токен"
 
 #: inhouse/alerts/templates/alerts/_panel.html:151
 msgid "Select an asset"
-msgstr "Вибери актив"
+msgstr "Вибери токен"
 
 #: inhouse/alerts/templates/alerts/_panel.html:153
 msgid "Back to the rule"
@@ -247,7 +247,7 @@ msgstr "Скасувати"
 #: inhouse/alerts/templates/alerts/_panel.html:265
 #, python-format
 msgid "That is all %(rules_allowed)s of your alerts."
-msgstr "Це всі твої %(rules_allowed)s алерти."
+msgstr "Ліміт алертів вичерпано (%(rules_allowed)s)."
 
 #: inhouse/alerts/templates/alerts/_panel.html:267
 msgid "Upgrade for more"
@@ -346,7 +346,7 @@ msgstr ""
 
 #: inhouse/alerts/templates/alerts/modal.html:55
 msgid "This iOS is too old for web alerts."
-msgstr "Ця версія iOS застара для вебалертів."
+msgstr "Ця версія iOS занадто стара для вебсповіщень."
 
 #: inhouse/alerts/templates/alerts/modal.html:56
 msgid ""
@@ -458,7 +458,7 @@ msgstr "Алерти надходять на %(devices)s у твоєму обл�
 
 #: inhouse/alerts/templates/alerts/modal.html:130
 msgid "This deployment cannot send notifications."
-msgstr "Ця інсталяція не може надсилати сповіщення."
+msgstr "Цей сервер не може надсилати сповіщення."
 
 #: inhouse/alerts/templates/alerts/modal.html:131
 msgid "Rules are saved and will be delivered once it is configured."
@@ -510,7 +510,7 @@ msgstr "Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:25
 msgid "What counts as dust"
-msgstr "Що вважати пилом"
+msgstr "Що вважати дрібними залишками"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:35
 msgid "Close dust sweep"
@@ -522,7 +522,7 @@ msgstr "Прибрати активи вартістю до"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:51
 msgid "Custom dust threshold in ALGO"
-msgstr "Власний поріг пилу в ALGO"
+msgstr "Власний поріг дрібних залишків в ALGO"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:59
 msgid "Which holdings to show"
@@ -545,8 +545,8 @@ msgid ""
 "Closing a holding returns the 0.1 ALGO it locks; leaving an app returns what "
 "its opt-in locks."
 msgstr ""
-"Закриття активу повертає 0,1 ALGO, які він блокує; вихід із застосунку "
-"повертає те, що блокує його opt-in."
+"Закриття позиції токена повертає 0,1 ALGO, які вона блокує; вихід із "
+"застосунку повертає те, що блокує його opt-in."
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:21
 msgid ""
@@ -554,8 +554,9 @@ msgid ""
 "what a sweep recovers is that minimum balance rather than the tokens "
 "themselves."
 msgstr ""
-"Закриття порожнього активу повертає 0,1&nbsp;ALGO, які він блокує. Більшість "
-"того, що повертає прибирання, — це мінімальний баланс, а не самі токени."
+"Закриття порожньої позиції токена повертає 0,1&nbsp;ALGO, які вона блокує. "
+"Більшість того, що повертає прибирання, — це мінімальний баланс, а не самі "
+"токени."
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:36
 msgid "Sweep this address"
@@ -789,17 +790,43 @@ msgstr "Підсумок %(address)s"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
 "Твій <a href='/subscriptions/' target='_blank' rel='noopener'>рівень "
-"підписки</a> дозволяє оцінювати історичні дані до %s адрес(и)."
+"підписки</a> дозволяє оцінювати історичні дані щонайбільше для %s адреси."
+msgstr[1] ""
+"Твій <a href='/subscriptions/' target='_blank' rel='noopener'>рівень "
+"підписки</a> дозволяє оцінювати історичні дані щонайбільше для %s адрес."
+msgstr[2] ""
+"Твій <a href='/subscriptions/' target='_blank' rel='noopener'>рівень "
+"підписки</a> дозволяє оцінювати історичні дані щонайбільше для %s адрес."
+msgstr[3] ""
+"Твій <a href='/subscriptions/' target='_blank' rel='noopener'>рівень "
+"підписки</a> дозволяє оцінювати історичні дані щонайбільше для %s адреси."
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr "Твій рівень підписки дозволяє оцінювати історичні дані до %s адрес(и)."
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] ""
+"Твій рівень підписки дозволяє оцінювати історичні дані щонайбільше для %s "
+"адреси."
+msgstr[1] ""
+"Твій рівень підписки дозволяє оцінювати історичні дані щонайбільше для %s "
+"адрес."
+msgstr[2] ""
+"Твій рівень підписки дозволяє оцінювати історичні дані щонайбільше для %s "
+"адрес."
+msgstr[3] ""
+"Твій рівень підписки дозволяє оцінювати історичні дані щонайбільше для %s "
+"адреси."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
@@ -1790,28 +1817,28 @@ msgstr ""
 #, python-format
 msgid "Show %(counter)s held without a current price"
 msgid_plural "Show %(counter)s held without a current price"
-msgstr[0] "Показати %(counter)s без поточної ціни"
-msgstr[1] "Показати %(counter)s без поточної ціни"
-msgstr[2] "Показати %(counter)s без поточної ціни"
-msgstr[3] "Показати %(counter)s без поточної ціни"
+msgstr[0] "Показати ще %(counter)s токен без поточної ціни"
+msgstr[1] "Показати ще %(counter)s токени без поточної ціни"
+msgstr[2] "Показати ще %(counter)s токенів без поточної ціни"
+msgstr[3] "Показати ще %(counter)s токена без поточної ціни"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s sold out or without a market"
 msgid_plural "Show %(counter)s sold out or without a market"
-msgstr[0] "Показати %(counter)s проданий або без ринку"
-msgstr[1] "Показати %(counter)s продані або без ринку"
-msgstr[2] "Показати %(counter)s проданих або без ринку"
-msgstr[3] "Показати %(counter)s проданого або без ринку"
+msgstr[0] "Показати ще %(counter)s токен, проданий або без ринку"
+msgstr[1] "Показати ще %(counter)s токени, продані або без ринку"
+msgstr[2] "Показати ще %(counter)s токенів, проданих або без ринку"
+msgstr[3] "Показати ще %(counter)s токена, проданого або без ринку"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s hidden by you"
 msgid_plural "Show %(counter)s hidden by you"
-msgstr[0] "Показати %(counter)s прихований тобою"
-msgstr[1] "Показати %(counter)s приховані тобою"
-msgstr[2] "Показати %(counter)s прихованих тобою"
-msgstr[3] "Показати %(counter)s прихованого тобою"
+msgstr[0] "Показати ще %(counter)s прихований тобою токен"
+msgstr[1] "Показати ще %(counter)s приховані тобою токени"
+msgstr[2] "Показати ще %(counter)s прихованих тобою токенів"
+msgstr[3] "Показати ще %(counter)s прихованого тобою токена"
 
 #: inhouse/pnl/templates/pnl/_table.html:156
 msgid "Assets you hide still count in the totals."
@@ -2009,70 +2036,97 @@ msgstr "Завантаження…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
 "Твій <a href='/subscriptions/' target='_blank' rel='noopener'>рівень "
-"підписки</a> дозволяє прибуток і збиток для максимальної кількості адрес: %s."
+"підписки</a> дозволяє розраховувати прибуток і збиток щонайбільше для %s "
+"адреси."
+msgstr[1] ""
+"Твій <a href='/subscriptions/' target='_blank' rel='noopener'>рівень "
+"підписки</a> дозволяє розраховувати прибуток і збиток щонайбільше для %s "
+"адрес."
+msgstr[2] ""
+"Твій <a href='/subscriptions/' target='_blank' rel='noopener'>рівень "
+"підписки</a> дозволяє розраховувати прибуток і збиток щонайбільше для %s "
+"адрес."
+msgstr[3] ""
+"Твій <a href='/subscriptions/' target='_blank' rel='noopener'>рівень "
+"підписки</a> дозволяє розраховувати прибуток і збиток щонайбільше для %s "
+"адреси."
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr ""
-"Твій рівень підписки дозволяє прибуток і збиток для максимальної кількості "
-"адрес: %s."
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] ""
+"Твій рівень підписки дозволяє розраховувати прибуток і збиток щонайбільше "
+"для %s адреси."
+msgstr[1] ""
+"Твій рівень підписки дозволяє розраховувати прибуток і збиток щонайбільше "
+"для %s адрес."
+msgstr[2] ""
+"Твій рівень підписки дозволяє розраховувати прибуток і збиток щонайбільше "
+"для %s адрес."
+msgstr[3] ""
+"Твій рівень підписки дозволяє розраховувати прибуток і збиток щонайбільше "
+"для %s адреси."
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
 msgstr "Увесь час"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "Цей рік"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30 днів"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
 msgstr ""
-"Без підписки прибуток і збиток доступні для однієї адреси, яку ти прив'язав "
-"до облікового запису."
+"Без підписки прибуток і збиток доступні для однієї адреси, пов'язаної з "
+"твоїм обліковим записом."
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr "Цей PDF-звіт більше недоступний; підготуй його знову нижче."
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
 msgstr ""
 "Прибуток і збиток ще розраховуються; завантаж CSV, коли з'явиться таблиця."
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr "Події ще готуються; завантаж їх знову за хвилину."
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "Не більше %(limit)s на групу."
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "Це не адреса Algorand."
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "Ця адреса вже в цій групі."
 
 #: inhouse/swapcore/templates/swap/_assets.html:26
 #, python-format
 msgid "No assets match \"%(query)s\"."
-msgstr "Немає активів, що відповідають «%(query)s»."
+msgstr "Немає токенів, що відповідають «%(query)s»."
 
 #: inhouse/swapcore/templates/swap/_panel.html:32
 msgid "You pay"
@@ -2088,7 +2142,7 @@ msgstr "Доступно"
 
 #: inhouse/swapcore/templates/swap/_panel.html:60
 msgid "Asset to pay with"
-msgstr "Актив для оплати"
+msgstr "Токен для оплати"
 
 #: inhouse/swapcore/templates/swap/_panel.html:81
 msgid "Select"
@@ -2100,7 +2154,7 @@ msgstr "Макс."
 
 #: inhouse/swapcore/templates/swap/_panel.html:98
 msgid "Swap the two assets"
-msgstr "Поміняти активи місцями"
+msgstr "Поміняти токени місцями"
 
 #: inhouse/swapcore/templates/swap/_panel.html:108
 msgid "You receive (estimated)"
@@ -2123,7 +2177,7 @@ msgid ""
 "You don't hold this asset yet. Opting in locks 0.1 ALGO of your balance and "
 "needs one extra approval, in the same signing step."
 msgstr ""
-"У тебе ще немає цього активу. Opt-in блокує 0,1 ALGO твого балансу й "
+"У тебе ще немає цього токена. Opt-in блокує 0,1 ALGO твого балансу й "
 "потребує одного додаткового підтвердження на тому самому кроці підпису."
 
 #: inhouse/swapcore/templates/swap/_panel.html:155
@@ -2131,8 +2185,8 @@ msgid ""
 "Quotes are free to look at. Connect the wallet holding this address when "
 "you're ready to sign."
 msgstr ""
-"Переглядати котирування безкоштовно. Коли будеш готовий підписати, підключи "
-"гаманець, що має цю адресу."
+"Переглядати котирування безкоштовно. Коли захочеш підписати, підключи "
+"гаманець із цією адресою."
 
 #: inhouse/swapcore/templates/swap/_panel.html:160
 msgctxt "button"

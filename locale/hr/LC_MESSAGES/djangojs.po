@@ -47,7 +47,7 @@ msgstr "Obavijesti su blokirane u postavkama ovog preglednika."
 
 #: inhouse/alerts/static/alerts/alerts.js:298
 msgid "The server refused the subscription."
-msgstr "Poslužitelj je odbio pretplatu."
+msgstr "Poslužitelj je odbio prijavu za obavijesti."
 
 #: inhouse/alerts/static/alerts/alerts.js:300
 msgid "This browser is on."
@@ -187,7 +187,7 @@ msgid ""
 "touched. %(reason)s"
 msgstr ""
 "Tvoja stanja nije bilo moguće usporediti s portfeljem ove adrese, pa se nude "
-"samo prazna stanja – ništa što još ima saldo neće biti dirnuto. %(reason)s"
+"samo prazna stanja – ništa što još ima stanje neće biti dirnuto. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1809
 msgid ""
@@ -384,7 +384,7 @@ msgstr "Poveži novčanik ove adrese da bi obavio zamjenu."
 
 #: inhouse/swapcore/static/swap/swap.js:950
 msgid "Re-checking balance…"
-msgstr "Ponovno se provjerava saldo…"
+msgstr "Ponovno se provjerava stanje…"
 
 #: inhouse/swapcore/static/swap/swap.js:951
 msgid "Re-checking balance"
@@ -392,7 +392,7 @@ msgstr "Ponovna provjera salda"
 
 #: inhouse/swapcore/static/swap/swap.js:960
 msgid "Insufficient balance — it may have changed."
-msgstr "Nedovoljan saldo — možda se promijenio."
+msgstr "Nedovoljno stanje — možda se promijenilo."
 
 #: inhouse/swapcore/static/swap/swap.js:967
 #: inhouse/swapcore/static/swap/swap.js:1018

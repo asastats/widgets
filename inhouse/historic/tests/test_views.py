@@ -203,4 +203,4 @@ class TestHistoricViewsLimitMessageInApp:
         messages = mocker.patch("widgets.inhouse.historic.views.messages")
         mocker.patch("widgets.inhouse.historic.views.redirect", return_value="home")
         view.handle_no_permission()
-        messages.error.assert_called_once_with(view.request, ADDRESSES_LIMIT_ERROR_APP % (5,))
+        messages.error.assert_called_once_with(view.request, ADDRESSES_LIMIT_ERROR_APP % 5)

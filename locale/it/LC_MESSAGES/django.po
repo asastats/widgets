@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr "6 ore"
 msgid "24 hours"
 msgstr "24 ore"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7 giorni"
 
@@ -244,7 +244,7 @@ msgstr "Hai usato tutti i tuoi %(rules_allowed)s avvisi."
 
 #: inhouse/alerts/templates/alerts/_panel.html:267
 msgid "Upgrade for more"
-msgstr "Fai l'upgrade"
+msgstr "Passa a un piano superiore"
 
 #: inhouse/alerts/templates/alerts/_panel.html:280
 #, python-format
@@ -263,7 +263,7 @@ msgid ""
 "<a href=\"%(subscriptions_url)s\" class=\"link\">a larger plan</a> keeps "
 "more."
 msgstr ""
-"<a href=\"%(subscriptions_url)s\" class=\"link\">un piano più grande</a> ne "
+"<a href=\"%(subscriptions_url)s\" class=\"link\">un piano superiore</a> ne "
 "consente di più."
 
 #. Translators: follows "3 of 5 left —".
@@ -490,7 +490,7 @@ msgstr "Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:25
 msgid "What counts as dust"
-msgstr "Cosa conta come polvere"
+msgstr "Cosa conta come saldo minimo"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:35
 msgid "Close dust sweep"
@@ -502,7 +502,7 @@ msgstr "Pulisci le posizioni che valgono fino a"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:51
 msgid "Custom dust threshold in ALGO"
-msgstr "Soglia personalizzata della polvere in ALGO"
+msgstr "Soglia personalizzata dei saldi minimi in ALGO"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:59
 msgid "Which holdings to show"
@@ -770,20 +770,31 @@ msgstr "Totale di %(address)s"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
 "Il tuo <a href='/subscriptions/' target='_blank' rel='noopener'>livello di "
-"abbonamento</a> ti consente di valutare i dati storici di un numero massimo "
-"di indirizzi pari a: %s."
+"abbonamento</a> ti consente di valutare i dati storici fino a %s indirizzo."
+msgstr[1] ""
+"Il tuo <a href='/subscriptions/' target='_blank' rel='noopener'>livello di "
+"abbonamento</a> ti consente di valutare i dati storici fino a %s indirizzi."
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr ""
-"Il tuo livello di abbonamento ti consente di valutare i dati storici di un "
-"numero massimo di indirizzi pari a: %s."
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] ""
+"Il tuo livello di abbonamento ti consente di valutare i dati storici fino a "
+"%s indirizzo."
+msgstr[1] ""
+"Il tuo livello di abbonamento ti consente di valutare i dati storici fino a "
+"%s indirizzi."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
@@ -1335,7 +1346,7 @@ msgstr "Rendimento"
 #: inhouse/pnl/templates/pnl/_row.html:11
 #: inhouse/pnl/templates/pnl/_table.html:141
 msgid "vs holding"
-msgstr "vs detenzione"
+msgstr "rispetto a tenere i token"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 msgid "Fees earned since adding liquidity, and the rest: price divergence"
@@ -1688,11 +1699,11 @@ msgstr "Come vengono calcolati questi dati"
 
 #: inhouse/pnl/templates/pnl/_table.html:108
 msgid "Winners and losers"
-msgstr "Vincenti e perdenti"
+msgstr "Migliori e peggiori"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Gained most"
-msgstr "Hanno guadagnato di più"
+msgstr "Maggiori guadagni"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 #: inhouse/pnl/templates/pnl/_table.html:114
@@ -1702,7 +1713,7 @@ msgstr "Totale"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Lost most"
-msgstr "Hanno perso di più"
+msgstr "Maggiori perdite"
 
 #: inhouse/pnl/templates/pnl/_table.html:122
 msgid "Concentration"
@@ -1738,22 +1749,22 @@ msgstr "Posizione LP ora, rispetto a detenere i token che la compongono"
 #, python-format
 msgid "Show %(counter)s held without a current price"
 msgid_plural "Show %(counter)s held without a current price"
-msgstr[0] "Mostra %(counter)s detenuto senza prezzo attuale"
-msgstr[1] "Mostra %(counter)s detenuti senza prezzo attuale"
+msgstr[0] "Mostra %(counter)s altro token detenuto senza prezzo attuale"
+msgstr[1] "Mostra altri %(counter)s token detenuti senza prezzo attuale"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s sold out or without a market"
 msgid_plural "Show %(counter)s sold out or without a market"
-msgstr[0] "Mostra %(counter)s venduto del tutto o senza mercato"
-msgstr[1] "Mostra %(counter)s venduti del tutto o senza mercato"
+msgstr[0] "Mostra %(counter)s altro token venduto del tutto o senza mercato"
+msgstr[1] "Mostra altri %(counter)s token venduti del tutto o senza mercato"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s hidden by you"
 msgid_plural "Show %(counter)s hidden by you"
-msgstr[0] "Mostra %(counter)s nascosto da te"
-msgstr[1] "Mostra %(counter)s nascosti da te"
+msgstr[0] "Mostra %(counter)s altro token nascosto da te"
+msgstr[1] "Mostra altri %(counter)s token nascosti da te"
 
 #: inhouse/pnl/templates/pnl/_table.html:156
 msgid "Assets you hide still count in the totals."
@@ -1951,32 +1962,42 @@ msgstr "Caricamento…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
 "Il tuo <a href='/subscriptions/' target='_blank' rel='noopener'>livello di "
-"abbonamento</a> consente i profitti e perdite per un numero massimo di "
-"indirizzi pari a: %s."
+"abbonamento</a> consente di calcolare profitti e perdite fino a %s indirizzo."
+msgstr[1] ""
+"Il tuo <a href='/subscriptions/' target='_blank' rel='noopener'>livello di "
+"abbonamento</a> consente di calcolare profitti e perdite fino a %s indirizzi."
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr ""
-"Il tuo livello di abbonamento consente i profitti e perdite per un numero "
-"massimo di indirizzi pari a: %s."
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] ""
+"Il tuo livello di abbonamento consente di calcolare profitti e perdite fino "
+"a %s indirizzo."
+msgstr[1] ""
+"Il tuo livello di abbonamento consente di calcolare profitti e perdite fino "
+"a %s indirizzi."
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
 msgstr "Da sempre"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "Quest'anno"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30 giorni"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
@@ -1984,11 +2005,11 @@ msgstr ""
 "Senza abbonamento, i profitti e perdite sono disponibili per un indirizzo "
 "collegato al tuo account."
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr "Quel report PDF non è più disponibile; preparalo di nuovo qui sotto."
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
@@ -1996,21 +2017,21 @@ msgstr ""
 "I profitti e perdite sono ancora in calcolo; scarica il CSV quando compare "
 "la tabella."
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr ""
 "Gli eventi sono ancora in preparazione; scaricali di nuovo tra un minuto."
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "Al massimo %(limit)s per gruppo."
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "Questo non è un indirizzo Algorand."
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "Questo indirizzo è già in questo gruppo."
 
@@ -2077,7 +2098,7 @@ msgid ""
 "you're ready to sign."
 msgstr ""
 "Le quotazioni si possono consultare gratis. Collega il wallet che detiene "
-"questo indirizzo quando sei pronto a firmare."
+"questo indirizzo quando vuoi firmare."
 
 #: inhouse/swapcore/templates/swap/_panel.html:160
 msgctxt "button"

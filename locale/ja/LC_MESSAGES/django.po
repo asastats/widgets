@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr "6 時間"
 msgid "24 hours"
 msgstr "24 時間"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7 日"
 
@@ -72,7 +72,7 @@ msgstr "別のものをウォッチするには、いずれかを削除してく
 
 #: inhouse/alerts/forms.py:221
 msgid "Remove one, or upgrade to watch more."
-msgstr "いずれかを削除するか、アップグレードしてさらにウォッチしてください。"
+msgstr "いずれかを削除するか、上位プランに変更してさらにウォッチしてください。"
 
 #: inhouse/alerts/forms.py:268
 msgid "Alerts are available from the Asastatser tier."
@@ -97,7 +97,7 @@ msgstr "空きを作るには、いずれかを削除してください。"
 
 #: inhouse/alerts/forms.py:294
 msgid "Remove one, or upgrade for more."
-msgstr "いずれかを削除するか、アップグレードして上限を増やしてください。"
+msgstr "いずれかを削除するか、上位プランに変更して上限を増やしてください。"
 
 #: inhouse/alerts/models.py:37
 msgid "Asset price"
@@ -186,7 +186,7 @@ msgstr "ルールに戻る"
 #: inhouse/alerts/templates/alerts/_panel.html:157
 #: inhouse/swapcore/templates/swap/_panel.html:179
 msgid "Search name, unit or asset ID"
-msgstr "名前、ユニット、アセット ID で検索"
+msgstr "名前、ユニット、トークン ID で検索"
 
 #: inhouse/alerts/templates/alerts/_panel.html:169
 msgid "Collection"
@@ -239,7 +239,7 @@ msgstr "アラートの上限 %(rules_allowed)s 件に達しました。"
 
 #: inhouse/alerts/templates/alerts/_panel.html:267
 msgid "Upgrade for more"
-msgstr "アップグレードして増やす"
+msgstr "上位プランで上限を増やす"
 
 #: inhouse/alerts/templates/alerts/_panel.html:280
 #, python-format
@@ -750,17 +750,23 @@ msgstr "%(address)s の合計"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
 "現在の<a href='/subscriptions/' target='_blank' rel='noopener'>サブスクリプ"
 "ションのプラン</a>では、最大 %s 件のアドレスの履歴データを評価できます。"
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr ""
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] ""
 "現在のサブスクリプションのプランでは、最大 %s 件のアドレスの履歴データを評価"
 "できます。"
 
@@ -1624,7 +1630,7 @@ msgstr "これらの数値の算出方法"
 
 #: inhouse/pnl/templates/pnl/_table.html:108
 msgid "Winners and losers"
-msgstr "勝ち銘柄と負け銘柄"
+msgstr "値上がり上位と値下がり上位"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Gained most"
@@ -1878,31 +1884,36 @@ msgstr "読み込み中…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
 "現在の<a href='/subscriptions/' target='_blank' rel='noopener'>サブスクリプ"
 "ションのプラン</a>では、最大 %s 件のアドレスの損益を計算できます。"
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr ""
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] ""
 "現在のサブスクリプションのプランでは、最大 %s 件のアドレスの損益を計算できま"
 "す。"
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
 msgstr "全期間"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "今年"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30 日"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
@@ -1910,31 +1921,31 @@ msgstr ""
 "サブスクリプションなしでは、アカウントに連携したアドレス 1 件の損益を利用でき"
 "ます。"
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr "その PDF レポートはもう利用できません。下でもう一度作成してください。"
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
 msgstr ""
 "損益はまだ計算中です。表が表示されたら CSV をダウンロードしてください。"
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr "イベントはまだ準備中です。1 分後にもう一度ダウンロードしてください。"
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "アドレスグループあたり最大 %(limit)s 件。"
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "それは Algorand アドレスではありません。"
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "そのアドレスはすでにこのアドレスグループに入っています。"
 

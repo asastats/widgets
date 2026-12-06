@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 20:49+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,7 +31,7 @@ msgstr "6 sati"
 msgid "24 hours"
 msgstr "24 sata"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7 dana"
 
@@ -541,7 +541,7 @@ msgid ""
 "themselves."
 msgstr ""
 "Zatvaranje praznog stanja tokena vraća 0,1&nbsp;ALGO koji ono zaključava. "
-"Većina onoga što čišćenje vrati upravo je taj minimalni saldo, a ne sami "
+"Većina onoga što čišćenje vrati upravo je to minimalno stanje, a ne sami "
 "tokeni."
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:36
@@ -591,7 +591,7 @@ msgstr "Ukupna ponuda"
 
 #: inhouse/historic/templates/historic/assets.html:33
 msgid "Decimals"
-msgstr "Decimale"
+msgstr "Broj decimala"
 
 #: inhouse/historic/templates/historic/assets.html:38
 msgid "Official URL"
@@ -774,19 +774,37 @@ msgstr "%(address)s ukupno"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
-"Najveći broj adresa za koje tvoja <a href='/subscriptions/' target='_blank' "
-"rel='noopener'>razina pretplate</a> dopušta procjenu povijesnih podataka: %s."
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
+"Tvoja <a href='/subscriptions/' target='_blank' rel='noopener'>razina "
+"pretplate</a> dopušta procjenu povijesnih podataka za najviše %s adresu."
+msgstr[1] ""
+"Tvoja <a href='/subscriptions/' target='_blank' rel='noopener'>razina "
+"pretplate</a> dopušta procjenu povijesnih podataka za najviše %s adrese."
+msgstr[2] ""
+"Tvoja <a href='/subscriptions/' target='_blank' rel='noopener'>razina "
+"pretplate</a> dopušta procjenu povijesnih podataka za najviše %s adresa."
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr ""
-"Najveći broj adresa za koje tvoja razina pretplate dopušta procjenu "
-"povijesnih podataka: %s."
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] ""
+"Tvoja razina pretplate dopušta procjenu povijesnih podataka za najviše %s "
+"adresu."
+msgstr[1] ""
+"Tvoja razina pretplate dopušta procjenu povijesnih podataka za najviše %s "
+"adrese."
+msgstr[2] ""
+"Tvoja razina pretplate dopušta procjenu povijesnih podataka za najviše %s "
+"adresa."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
@@ -1020,7 +1038,7 @@ msgstr "nema cijene"
 #: inhouse/pnl/templates/pnl/_asset.html:15
 #, python-format
 msgid "Set by you on %(date)s"
-msgstr "Postavio ti %(date)s"
+msgstr "Tvoja vrijednost, %(date)s"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 #, python-format
@@ -1271,18 +1289,18 @@ msgstr ""
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "appraised"
-msgstr "procijenjeno"
+msgstr "po procjeni ASA Stats"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 #, python-format
 msgid "Valued at the value you set: %(amount)s %(currency)s per unit"
 msgstr ""
-"Procijenjeno po vrijednosti koju si postavio: %(amount)s %(currency)s po "
+"Vrednovano po vrijednosti koju si postavio: %(amount)s %(currency)s po "
 "jedinici"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "set by you"
-msgstr "postavio ti"
+msgstr "tvoja vrijednost"
 
 #: inhouse/pnl/templates/pnl/_row.html:4
 #: inhouse/pnl/templates/pnl/_table.html:139
@@ -1334,7 +1352,7 @@ msgstr "prinos farmi %(income)s"
 #: inhouse/pnl/templates/pnl/_table.html:115
 #: inhouse/pnl/templates/pnl/_table.html:140
 msgid "Return"
-msgstr "Povrat"
+msgstr "Prinos"
 
 #: inhouse/pnl/templates/pnl/_row.html:11
 #: inhouse/pnl/templates/pnl/_table.html:141
@@ -1680,9 +1698,9 @@ msgid ""
 "active listing. The chart has no NFT values over time and leaves them out."
 msgstr ""
 "%(value)s vrijednosti otpada na NFT-ove označene s <span class=\"pnl-badge "
-"pnl-badge-muted\">procijenjeno</span>, po procjeni ASA Stats ograničenoj "
-"tvojom najnižom aktivnom ponudom. Grafikon nema vrijednosti NFT-ova kroz "
-"vrijeme i izostavlja ih."
+"pnl-badge-muted\">po procjeni ASA Stats</span>, po procjeni ASA Stats "
+"ograničenoj tvojom najnižom aktivnom ponudom. Grafikon nema vrijednosti NFT-"
+"ova kroz vrijeme i izostavlja ih."
 
 #: inhouse/pnl/templates/pnl/_table.html:101
 #, python-format
@@ -1755,25 +1773,25 @@ msgstr "LP pozicija sada, naspram držanja tokena od kojih je nastala"
 #, python-format
 msgid "Show %(counter)s held without a current price"
 msgid_plural "Show %(counter)s held without a current price"
-msgstr[0] "Prikaži %(counter)s bez trenutne cijene"
-msgstr[1] "Prikaži %(counter)s bez trenutne cijene"
-msgstr[2] "Prikaži %(counter)s bez trenutne cijene"
+msgstr[0] "Prikaži još %(counter)s token bez trenutne cijene"
+msgstr[1] "Prikaži još %(counter)s tokena bez trenutne cijene"
+msgstr[2] "Prikaži još %(counter)s tokena bez trenutne cijene"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s sold out or without a market"
 msgid_plural "Show %(counter)s sold out or without a market"
-msgstr[0] "Prikaži %(counter)s rasprodan ili bez tržišta"
-msgstr[1] "Prikaži %(counter)s rasprodana ili bez tržišta"
-msgstr[2] "Prikaži %(counter)s rasprodanih ili bez tržišta"
+msgstr[0] "Prikaži još %(counter)s token koji je rasprodan ili bez tržišta"
+msgstr[1] "Prikaži još %(counter)s tokena koji su rasprodani ili bez tržišta"
+msgstr[2] "Prikaži još %(counter)s tokena koji su rasprodani ili bez tržišta"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s hidden by you"
 msgid_plural "Show %(counter)s hidden by you"
-msgstr[0] "Prikaži %(counter)s koji si sakrio"
-msgstr[1] "Prikaži %(counter)s koja si sakrio"
-msgstr[2] "Prikaži %(counter)s koje si sakrio"
+msgstr[0] "Prikaži još %(counter)s skriveni token"
+msgstr[1] "Prikaži još %(counter)s skrivena tokena"
+msgstr[2] "Prikaži još %(counter)s skrivenih tokena"
 
 #: inhouse/pnl/templates/pnl/_table.html:156
 msgid "Assets you hide still count in the totals."
@@ -1967,31 +1985,45 @@ msgstr "Učitavanje…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
-"Najveći broj adresa za koje tvoja <a href='/subscriptions/' target='_blank' "
-"rel='noopener'>razina pretplate</a> dopušta dobit i gubitak: %s."
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
+"Tvoja <a href='/subscriptions/' target='_blank' rel='noopener'>razina "
+"pretplate</a> dopušta izračun dobiti i gubitka za najviše %s adresu."
+msgstr[1] ""
+"Tvoja <a href='/subscriptions/' target='_blank' rel='noopener'>razina "
+"pretplate</a> dopušta izračun dobiti i gubitka za najviše %s adrese."
+msgstr[2] ""
+"Tvoja <a href='/subscriptions/' target='_blank' rel='noopener'>razina "
+"pretplate</a> dopušta izračun dobiti i gubitka za najviše %s adresa."
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr ""
-"Najveći broj adresa za koje tvoja razina pretplate dopušta dobit i gubitak: "
-"%s."
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] ""
+"Tvoja razina pretplate dopušta izračun dobiti i gubitka za najviše %s adresu."
+msgstr[1] ""
+"Tvoja razina pretplate dopušta izračun dobiti i gubitka za najviše %s adrese."
+msgstr[2] ""
+"Tvoja razina pretplate dopušta izračun dobiti i gubitka za najviše %s adresa."
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
 msgstr "Cijelo razdoblje"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "Ova godina"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30 dana"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
@@ -1999,31 +2031,31 @@ msgstr ""
 "Bez pretplate dobit i gubitak dostupni su za jednu adresu koju si povezao sa "
 "svojim računom."
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr "To PDF izvješće više nije dostupno; ponovno ga pripremi ispod."
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
 msgstr ""
 "Dobit i gubitak još se izračunavaju; preuzmi CSV kad se pojavi tablica."
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr "Događaji se još pripremaju; ponovno ih preuzmi za minutu."
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "Najviše %(limit)s po skupini."
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "To nije Algorand adresa."
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "Ta adresa već je u ovoj skupini."
 

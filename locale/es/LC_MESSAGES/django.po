@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 20:49+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,7 +31,7 @@ msgstr "6 horas"
 msgid "24 hours"
 msgstr "24 horas"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7 días"
 
@@ -79,7 +79,7 @@ msgstr "Quita una para seguir otra."
 
 #: inhouse/alerts/forms.py:221
 msgid "Remove one, or upgrade to watch more."
-msgstr "Quita una, o mejora tu plan para seguir más."
+msgstr "Quita una, o cambia a un plan superior para seguir más."
 
 #: inhouse/alerts/forms.py:268
 msgid "Alerts are available from the Asastatser tier."
@@ -104,7 +104,7 @@ msgstr "Quita una para dejar sitio a otra."
 
 #: inhouse/alerts/forms.py:294
 msgid "Remove one, or upgrade for more."
-msgstr "Quita una, o mejora tu plan para tener más."
+msgstr "Quita una, o cambia a un plan superior para tener más."
 
 #: inhouse/alerts/models.py:37
 msgid "Asset price"
@@ -222,11 +222,12 @@ msgstr "Unidad del umbral"
 
 #: inhouse/alerts/templates/alerts/_panel.html:232
 msgid "Over"
-msgstr "En"
+msgstr "Durante"
 
 #: inhouse/alerts/templates/alerts/_panel.html:246
 msgid "A new alert starts reporting once it has this much history."
-msgstr "Una alerta nueva empieza a avisar cuando tiene este historial."
+msgstr ""
+"Una alerta nueva empieza a avisar cuando ha reunido este tiempo de historial."
 
 #: inhouse/alerts/templates/alerts/_panel.html:252
 msgid "Save changes"
@@ -247,7 +248,7 @@ msgstr "Ya tienes las %(rules_allowed)s alertas de tu plan."
 
 #: inhouse/alerts/templates/alerts/_panel.html:267
 msgid "Upgrade for more"
-msgstr "Mejorar para tener más"
+msgstr "Cambiar a un plan superior"
 
 #: inhouse/alerts/templates/alerts/_panel.html:280
 #, python-format
@@ -727,7 +728,7 @@ msgid ""
 "Click a candle with the left mouse button (tap on mobile) to retrieve data "
 "for timestamp related to <strong>low</strong> value."
 msgstr ""
-"Haz clic en una vela con el botón izquierdo del ratón (toca en el móvil) "
+"Haz clic en una vela con el botón izquierdo del mouse (toca en el celular) "
 "para obtener los datos del momento del valor <strong>mínimo</strong>."
 
 #: inhouse/historic/templates/historic/index.html:84
@@ -735,15 +736,16 @@ msgid ""
 "Click a candle with the middle mouse button (long-press on mobile) to "
 "retrieve data for timestamp related to <strong>high</strong> value."
 msgstr ""
-"Haz clic en una vela con el botón central del ratón (mantén pulsado en el "
-"móvil) para obtener los datos del momento del valor <strong>máximo</strong>."
+"Haz clic en una vela con el botón central del mouse (mantén presionado en el "
+"celular) para obtener los datos del momento del valor <strong>máximo</"
+"strong>."
 
 #: inhouse/historic/templates/historic/index.html:85
 msgid ""
 "Hold CTRL while clicking to retrieve data for timestamp related to "
 "<strong>open</strong>, respectively <strong>close</strong> value."
 msgstr ""
-"Mantén pulsado CTRL al hacer clic para obtener los datos del momento del "
+"Mantén presionado CTRL al hacer clic para obtener los datos del momento del "
 "valor de <strong>apertura</strong> o de <strong>cierre</strong>, "
 "respectivamente."
 
@@ -784,20 +786,37 @@ msgstr "Total de %(address)s"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
 "Tu <a href='/subscriptions/' target='_blank' rel='noopener'>nivel de "
-"suscripción</a> permite evaluar datos históricos de un número máximo de "
-"direcciones de: %s."
+"suscripción</a> permite evaluar datos históricos de hasta %s dirección."
+msgstr[1] ""
+"Tu <a href='/subscriptions/' target='_blank' rel='noopener'>nivel de "
+"suscripción</a> permite evaluar datos históricos de hasta %s direcciones."
+msgstr[2] ""
+"Tu <a href='/subscriptions/' target='_blank' rel='noopener'>nivel de "
+"suscripción</a> permite evaluar datos históricos de hasta %s direcciones."
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr ""
-"Tu nivel de suscripción permite evaluar datos históricos de un número máximo "
-"de direcciones de: %s."
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] ""
+"Tu nivel de suscripción permite evaluar datos históricos de hasta %s "
+"dirección."
+msgstr[1] ""
+"Tu nivel de suscripción permite evaluar datos históricos de hasta %s "
+"direcciones."
+msgstr[2] ""
+"Tu nivel de suscripción permite evaluar datos históricos de hasta %s "
+"direcciones."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
@@ -818,7 +837,7 @@ msgstr "Depósito"
 
 #: inhouse/pnl/display.py:33
 msgid "Withdrawal"
-msgstr "Retirada"
+msgstr "Retiro"
 
 #: inhouse/pnl/display.py:34
 msgid "Swap"
@@ -839,7 +858,7 @@ msgstr "Ingreso"
 #: inhouse/pnl/display.py:37 inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Cost"
-msgstr "Coste"
+msgstr "Costo"
 
 #: inhouse/pnl/display.py:38
 msgid "Fee"
@@ -884,7 +903,7 @@ msgstr "Tenencias sin precio actual"
 
 #: inhouse/pnl/display.py:352
 msgid "Left out of value and unrealized; the amount is their cost."
-msgstr "Fuera del valor y de lo no realizado; la cantidad es su coste."
+msgstr "Fuera del valor y de lo no realizado; la cantidad es su costo."
 
 #: inhouse/pnl/display.py:356
 msgid "LP token without a pool price"
@@ -903,7 +922,7 @@ msgid ""
 "Their cost is unknown, so these sales are left out of realized; the amount "
 "is what they fetched."
 msgstr ""
-"Su coste es desconocido, así que estas ventas quedan fuera de lo realizado; "
+"Su costo es desconocido, así que estas ventas quedan fuera de lo realizado; "
 "la cantidad es lo que obtuvieron."
 
 #: inhouse/pnl/display.py:373
@@ -941,7 +960,7 @@ msgstr "Tabulador"
 
 #: inhouse/pnl/models.py:70
 msgid "Average cost"
-msgstr "Coste medio"
+msgstr "Costo medio"
 
 #: inhouse/pnl/models.py:71
 msgid "FIFO (first in, first out)"
@@ -953,7 +972,7 @@ msgstr "LIFO (último en entrar, primero en salir)"
 
 #: inhouse/pnl/models.py:73
 msgid "HIFO (highest cost out first)"
-msgstr "HIFO (el de mayor coste sale primero)"
+msgstr "HIFO (el de mayor costo sale primero)"
 
 #: inhouse/pnl/models.py:75
 msgid "US Letter"
@@ -961,7 +980,7 @@ msgstr "Carta EE. UU."
 
 #: inhouse/pnl/models.py:173
 msgid "Deposit cost"
-msgstr "Coste del depósito"
+msgstr "Costo del depósito"
 
 #: inhouse/pnl/models.py:173 inhouse/pnl/templates/pnl/_asset.html:6
 #: inhouse/pnl/templates/pnl/_asset.html:14
@@ -1047,11 +1066,11 @@ msgstr ""
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Set cost"
-msgstr "Fijar coste"
+msgstr "Fijar costo"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Change cost"
-msgstr "Cambiar coste"
+msgstr "Cambiar costo"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Paid in total"
@@ -1059,7 +1078,7 @@ msgstr "Pagado en total"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Remove your cost"
-msgstr "Quitar tu coste"
+msgstr "Quitar tu costo"
 
 #: inhouse/pnl/templates/pnl/_asset.html:20
 msgid "No events."
@@ -1090,7 +1109,7 @@ msgid ""
 "Holdings without a price at a point count for nothing there, so the line can "
 "dip where prices are missing."
 msgstr ""
-"Las tenencias sin precio en un momento no cuentan nada en ese punto, así que "
+"Las tenencias sin precio en un momento no aportan nada en ese punto, así que "
 "la línea puede bajar donde faltan precios."
 
 #: inhouse/pnl/templates/pnl/_chart_wait.html:2
@@ -1257,7 +1276,7 @@ msgid ""
 "price"
 msgstr ""
 "Vendido más allá del historial conocido, o una adquisición, un ingreso o un "
-"coste sin precio"
+"costo sin precio"
 
 #: inhouse/pnl/templates/pnl/_row.html:2
 msgid "incomplete"
@@ -1300,7 +1319,7 @@ msgstr "fijado por ti"
 #: inhouse/pnl/templates/pnl/_row.html:4
 #: inhouse/pnl/templates/pnl/_table.html:139
 msgid "Avg cost"
-msgstr "Coste medio"
+msgstr "Costo medio"
 
 #: inhouse/pnl/templates/pnl/_row.html:5
 #: inhouse/pnl/templates/pnl/_table.html:139
@@ -1367,7 +1386,7 @@ msgstr "comisiones %(fees)s · divergencia %(divergence)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:13
 msgid "Price alert from your average cost"
-msgstr "Alerta de precio a partir de tu coste medio"
+msgstr "Alerta de precio a partir de tu costo medio"
 
 #: inhouse/pnl/templates/pnl/_row.html:13
 msgid "Alert"
@@ -1426,7 +1445,7 @@ msgstr "Deshacer"
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:77
 msgid "Cost basis"
-msgstr "Base de coste"
+msgstr "Base de costo"
 
 #: inhouse/pnl/templates/pnl/_settings_form.html:6
 msgid "Method"
@@ -1509,7 +1528,7 @@ msgid ""
 "Profit and loss against the cost of everything acquired, each swap counting "
 "again"
 msgstr ""
-"Ganancias y pérdidas frente al coste de todo lo adquirido, contando de nuevo "
+"Ganancias y pérdidas frente al costo de todo lo adquirido, contando de nuevo "
 "cada intercambio"
 
 #: inhouse/pnl/templates/pnl/_table.html:21
@@ -1539,7 +1558,7 @@ msgstr "Entrada neta %(brought_in)s"
 #: inhouse/pnl/templates/pnl/_table.html:71
 #: inhouse/pnl/templates/pnl/_table.html:80
 msgid "Costs and fees"
-msgstr "Costes y comisiones"
+msgstr "Costos y comisiones"
 
 #: inhouse/pnl/templates/pnl/_table.html:29
 msgid "Current value"
@@ -1570,13 +1589,13 @@ msgid_plural ""
 "%(counter)s holdings without a current price (cost %(cost)s), left out of "
 "value and unrealized."
 msgstr[0] ""
-"%(counter)s tenencia sin precio actual (coste %(cost)s), fuera del valor y "
+"%(counter)s tenencia sin precio actual (costo %(cost)s), fuera del valor y "
 "de lo no realizado."
 msgstr[1] ""
-"%(counter)s tenencias sin precio actual (coste %(cost)s), fuera del valor y "
+"%(counter)s tenencias sin precio actual (costo %(cost)s), fuera del valor y "
 "de lo no realizado."
 msgstr[2] ""
-"%(counter)s tenencias sin precio actual (coste %(cost)s), fuera del valor y "
+"%(counter)s tenencias sin precio actual (costo %(cost)s), fuera del valor y "
 "de lo no realizado."
 
 #: inhouse/pnl/templates/pnl/_table.html:41
@@ -1632,13 +1651,13 @@ msgid_plural ""
 "realized %(realized)s, cost basis %(cost)s"
 msgstr[0] ""
 "Qué cambió al volver a procesar el historial: %(counter)s token, realizado "
-"%(realized)s, base de coste %(cost)s"
+"%(realized)s, base de costo %(cost)s"
 msgstr[1] ""
 "Qué cambió al volver a procesar el historial: %(counter)s tokens, realizado "
-"%(realized)s, base de coste %(cost)s"
+"%(realized)s, base de costo %(cost)s"
 msgstr[2] ""
 "Qué cambió al volver a procesar el historial: %(counter)s tokens, realizado "
-"%(realized)s, base de coste %(cost)s"
+"%(realized)s, base de costo %(cost)s"
 
 #: inhouse/pnl/templates/pnl/_table.html:69
 #, python-format
@@ -1730,7 +1749,7 @@ msgstr "Ganadores y perdedores"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Gained most"
-msgstr "Más ganancia"
+msgstr "Mayores ganancias"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 #: inhouse/pnl/templates/pnl/_table.html:114
@@ -1740,7 +1759,7 @@ msgstr "Total"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Lost most"
-msgstr "Más pérdida"
+msgstr "Mayores pérdidas"
 
 #: inhouse/pnl/templates/pnl/_table.html:122
 msgid "Concentration"
@@ -1804,8 +1823,8 @@ msgid ""
 "First in, first out: a sale uses the cost of the oldest units still held; "
 "Avg cost is that of the units held now."
 msgstr ""
-"Primero en entrar, primero en salir: una venta usa el coste de las unidades "
-"más antiguas que aún se tienen; el coste medio es el de las unidades que se "
+"Primero en entrar, primero en salir: una venta usa el costo de las unidades "
+"más antiguas que aún se tienen; el costo medio es el de las unidades que se "
 "tienen ahora."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
@@ -1813,8 +1832,8 @@ msgid ""
 "Last in, first out: a sale uses the cost of the newest units still held; Avg "
 "cost is that of the units held now."
 msgstr ""
-"Último en entrar, primero en salir: una venta usa el coste de las unidades "
-"más recientes que aún se tienen; el coste medio es el de las unidades que se "
+"Último en entrar, primero en salir: una venta usa el costo de las unidades "
+"más recientes que aún se tienen; el costo medio es el de las unidades que se "
 "tienen ahora."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
@@ -1822,12 +1841,12 @@ msgid ""
 "Highest cost out first: a sale uses the units held that cost the most per "
 "unit; Avg cost is that of the units held now."
 msgstr ""
-"El de mayor coste sale primero: una venta usa las unidades que más costaron "
-"por unidad; el coste medio es el de las unidades que se tienen ahora."
+"El de mayor costo sale primero: una venta usa las unidades que más costaron "
+"por unidad; el costo medio es el de las unidades que se tienen ahora."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid "Average cost per asset."
-msgstr "Coste medio por token."
+msgstr "Costo medio por token."
 
 #: inhouse/pnl/templates/pnl/_table.html:157
 msgid ""
@@ -1835,7 +1854,7 @@ msgid ""
 "addresses removes holdings at cost. Not tax advice."
 msgstr ""
 "Las transferencias entre las direcciones de este grupo no son ventas; enviar "
-"a otras direcciones retira tenencias a su coste. No es asesoramiento fiscal."
+"a otras direcciones retira tenencias a su costo. No es asesoramiento fiscal."
 
 #: inhouse/pnl/templates/pnl/_unavailable.html:2
 msgid "Profit and loss could not be loaded just now."
@@ -1917,7 +1936,7 @@ msgid ""
 "they left with, instead of taking their market value on return."
 msgstr ""
 "Las unidades que envías a una de estas billeteras y luego recuperas "
-"conservan el coste con el que salieron, en lugar de tomar su valor de "
+"conservan el costo con el que salieron, en lugar de tomar su valor de "
 "mercado al volver."
 
 #: inhouse/pnl/templates/pnl/_wallets.html:14
@@ -1991,32 +2010,50 @@ msgstr "Cargando…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
 "Tu <a href='/subscriptions/' target='_blank' rel='noopener'>nivel de "
-"suscripción</a> permite ganancias y pérdidas para un número máximo de "
-"direcciones de: %s."
+"suscripción</a> permite calcular ganancias y pérdidas de hasta %s dirección."
+msgstr[1] ""
+"Tu <a href='/subscriptions/' target='_blank' rel='noopener'>nivel de "
+"suscripción</a> permite calcular ganancias y pérdidas de hasta %s "
+"direcciones."
+msgstr[2] ""
+"Tu <a href='/subscriptions/' target='_blank' rel='noopener'>nivel de "
+"suscripción</a> permite calcular ganancias y pérdidas de hasta %s "
+"direcciones."
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr ""
-"Tu nivel de suscripción permite ganancias y pérdidas para un número máximo "
-"de direcciones de: %s."
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] ""
+"Tu nivel de suscripción permite calcular ganancias y pérdidas de hasta %s "
+"dirección."
+msgstr[1] ""
+"Tu nivel de suscripción permite calcular ganancias y pérdidas de hasta %s "
+"direcciones."
+msgstr[2] ""
+"Tu nivel de suscripción permite calcular ganancias y pérdidas de hasta %s "
+"direcciones."
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
 msgstr "Todo el periodo"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "Este año"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30 días"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
@@ -2024,11 +2061,11 @@ msgstr ""
 "Sin suscripción, las ganancias y pérdidas están disponibles para una "
 "dirección que hayas vinculado a tu cuenta."
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr "Ese informe PDF ya no está disponible; vuelve a prepararlo abajo."
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
@@ -2036,21 +2073,21 @@ msgstr ""
 "Las ganancias y pérdidas aún se están calculando; descarga el CSV cuando "
 "aparezca la tabla."
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr ""
 "Los eventos aún se están preparando; vuelve a descargarlos en un minuto."
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "Como máximo %(limit)s por grupo."
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "Esa no es una dirección de Algorand."
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "Esa dirección ya está en este grupo."
 

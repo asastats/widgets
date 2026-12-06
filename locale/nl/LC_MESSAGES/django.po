@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr "6 uur"
 msgid "24 hours"
 msgstr "24 uur"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7 dagen"
 
@@ -488,7 +488,7 @@ msgstr "Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:25
 msgid "What counts as dust"
-msgstr "Wat telt als stof"
+msgstr "Wat telt als klein saldo"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:35
 msgid "Close dust sweep"
@@ -500,7 +500,7 @@ msgstr "Bezit opruimen met een waarde tot"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:51
 msgid "Custom dust threshold in ALGO"
-msgstr "Eigen stofdrempel in ALGO"
+msgstr "Eigen drempel voor kleine saldi in ALGO"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:59
 msgid "Which holdings to show"
@@ -768,20 +768,33 @@ msgstr "Totaal van %(address)s"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
-"Je <a href='/subscriptions/' target='_blank' "
-"rel='noopener'>abonnementsniveau</a> laat je historische gegevens waarderen "
-"voor maximaal %s adres(sen)."
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
+"Met je <a href='/subscriptions/' target='_blank' "
+"rel='noopener'>abonnementsniveau</a> kun je historische gegevens beoordelen "
+"voor maximaal %s adres."
+msgstr[1] ""
+"Met je <a href='/subscriptions/' target='_blank' "
+"rel='noopener'>abonnementsniveau</a> kun je historische gegevens beoordelen "
+"voor maximaal %s adressen."
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr ""
-"Je abonnementsniveau laat je historische gegevens waarderen voor maximaal %s "
-"adres(sen)."
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] ""
+"Met je abonnementsniveau kun je historische gegevens beoordelen voor "
+"maximaal %s adres."
+msgstr[1] ""
+"Met je abonnementsniveau kun je historische gegevens beoordelen voor "
+"maximaal %s adressen."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
@@ -1688,11 +1701,11 @@ msgstr "Hoe deze getallen tot stand komen"
 
 #: inhouse/pnl/templates/pnl/_table.html:108
 msgid "Winners and losers"
-msgstr "Winnaars en verliezers"
+msgstr "Grootste winsten en verliezen"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Gained most"
-msgstr "Meest gewonnen"
+msgstr "Grootste winst"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 #: inhouse/pnl/templates/pnl/_table.html:114
@@ -1702,7 +1715,7 @@ msgstr "Totaal"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Lost most"
-msgstr "Meest verloren"
+msgstr "Grootste verlies"
 
 #: inhouse/pnl/templates/pnl/_table.html:122
 msgid "Concentration"
@@ -1737,22 +1750,22 @@ msgstr ""
 #, python-format
 msgid "Show %(counter)s held without a current price"
 msgid_plural "Show %(counter)s held without a current price"
-msgstr[0] "%(counter)s in bezit zonder huidige prijs tonen"
-msgstr[1] "%(counter)s in bezit zonder huidige prijs tonen"
+msgstr[0] "Nog %(counter)s token in bezit zonder huidige prijs tonen"
+msgstr[1] "Nog %(counter)s tokens in bezit zonder huidige prijs tonen"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s sold out or without a market"
 msgid_plural "Show %(counter)s sold out or without a market"
-msgstr[0] "%(counter)s uitverkocht of zonder markt tonen"
-msgstr[1] "%(counter)s uitverkocht of zonder markt tonen"
+msgstr[0] "Nog %(counter)s token uitverkocht of zonder markt tonen"
+msgstr[1] "Nog %(counter)s tokens uitverkocht of zonder markt tonen"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s hidden by you"
 msgid_plural "Show %(counter)s hidden by you"
-msgstr[0] "%(counter)s door jou verborgen tonen"
-msgstr[1] "%(counter)s door jou verborgen tonen"
+msgstr[0] "Nog %(counter)s door jou verborgen token tonen"
+msgstr[1] "Nog %(counter)s door jou verborgen tokens tonen"
 
 #: inhouse/pnl/templates/pnl/_table.html:156
 msgid "Assets you hide still count in the totals."
@@ -1951,31 +1964,44 @@ msgstr "Laden…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
-"Je <a href='/subscriptions/' target='_blank' "
-"rel='noopener'>abonnementsniveau</a> staat winst en verlies toe voor "
-"maximaal %s adres(sen)."
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
+"Met je <a href='/subscriptions/' target='_blank' "
+"rel='noopener'>abonnementsniveau</a> kun je winst en verlies berekenen voor "
+"maximaal %s adres."
+msgstr[1] ""
+"Met je <a href='/subscriptions/' target='_blank' "
+"rel='noopener'>abonnementsniveau</a> kun je winst en verlies berekenen voor "
+"maximaal %s adressen."
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr ""
-"Je abonnementsniveau staat winst en verlies toe voor maximaal %s adres(sen)."
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] ""
+"Met je abonnementsniveau kun je winst en verlies berekenen voor maximaal %s "
+"adres."
+msgstr[1] ""
+"Met je abonnementsniveau kun je winst en verlies berekenen voor maximaal %s "
+"adressen."
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
-msgstr "Altijd"
+msgstr "Sinds het begin"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "Dit jaar"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30 dagen"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
@@ -1983,12 +2009,12 @@ msgstr ""
 "Zonder abonnement is winst en verlies beschikbaar voor één adres dat je aan "
 "je account hebt gekoppeld."
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr ""
 "Dat PDF-rapport is niet meer beschikbaar; maak het hieronder opnieuw aan."
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
@@ -1996,21 +2022,21 @@ msgstr ""
 "Winst en verlies wordt nog berekend; download de CSV zodra de tabel "
 "verschijnt."
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr ""
 "De gebeurtenissen worden nog voorbereid; download ze over een minuut opnieuw."
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "Maximaal %(limit)s per groep."
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "Dat is geen Algorand-adres."
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "Dat adres zit al in deze groep."
 

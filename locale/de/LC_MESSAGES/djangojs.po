@@ -191,7 +191,7 @@ msgid ""
 "Conversions are unavailable right now, so only close-outs are offered. "
 "%(reason)s"
 msgstr ""
-"Tauschvorgänge sind gerade nicht verfügbar, daher wird nur Schließen "
+"Tauschvorgänge sind gerade nicht verfügbar, daher wird nur das Schließen "
 "angeboten. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1817
@@ -447,7 +447,7 @@ msgstr "Mindestens erhalten"
 
 #: inhouse/swapcore/static/swap/swap.js:1226
 msgid "Price impact"
-msgstr "Preiseinfluss"
+msgstr "Preisauswirkung"
 
 #: inhouse/swapcore/static/swap/swap.js:1230
 msgid "Network fee"
@@ -545,14 +545,14 @@ msgstr "Wähle den Token, den du erhältst"
 #: inhouse/swapcore/static/swap/swap.js:2031
 msgid "At %(value)s% a swap can fill far below the price you were quoted."
 msgstr ""
-"Bei %(value)s% kann ein Swap weit unter dem angebotenen Preis ausgeführt "
+"Bei %(value)s % kann ein Swap weit unter dem angebotenen Preis ausgeführt "
 "werden."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
 msgid ""
 "Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
 msgstr ""
-"Unter 0,1% scheitern die meisten Swaps vor der Bestätigung, und du zahlst "
+"Unter 0,1 % scheitern die meisten Swaps vor der Bestätigung, und du zahlst "
 "die Gebühr trotzdem."
 
 #: inhouse/swapcore/static/swap/swap.js:2230

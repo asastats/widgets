@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,7 +32,7 @@ msgstr "6 godzin"
 msgid "24 hours"
 msgstr "24 godziny"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7 dni"
 
@@ -250,7 +250,7 @@ msgstr "To już wszystkie twoje alerty (%(rules_allowed)s)."
 
 #: inhouse/alerts/templates/alerts/_panel.html:267
 msgid "Upgrade for more"
-msgstr "Przejdź wyżej, aby mieć więcej"
+msgstr "Przejdź na wyższy plan, aby mieć więcej"
 
 #: inhouse/alerts/templates/alerts/_panel.html:280
 #, python-format
@@ -464,7 +464,7 @@ msgstr "Alerty trafiają do: %(devices)s na twoim koncie."
 
 #: inhouse/alerts/templates/alerts/modal.html:130
 msgid "This deployment cannot send notifications."
-msgstr "Ta instalacja nie może wysyłać powiadomień."
+msgstr "Ten serwer nie może wysyłać powiadomień."
 
 #: inhouse/alerts/templates/alerts/modal.html:131
 msgid "Rules are saved and will be delivered once it is configured."
@@ -515,7 +515,7 @@ msgstr "Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:25
 msgid "What counts as dust"
-msgstr "Co jest pyłem"
+msgstr "Co uznać za drobne salda"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:35
 msgid "Close dust sweep"
@@ -527,7 +527,7 @@ msgstr "Wyczyść pozycje warte do"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:51
 msgid "Custom dust threshold in ALGO"
-msgstr "Własny próg pyłu w ALGO"
+msgstr "Własny próg drobnych sald w ALGO"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:59
 msgid "Which holdings to show"
@@ -610,7 +610,7 @@ msgstr "Całkowita podaż"
 
 #: inhouse/historic/templates/historic/assets.html:33
 msgid "Decimals"
-msgstr "Miejsca dziesiętne"
+msgstr "Miejsca po przecinku"
 
 #: inhouse/historic/templates/historic/assets.html:38
 msgid "Official URL"
@@ -793,20 +793,43 @@ msgstr "Suma %(address)s"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
 "Twój <a href='/subscriptions/' target='_blank' rel='noopener'>poziom "
-"subskrypcji</a> pozwala wyceniać dane historyczne maksymalnie dla tylu "
-"adresów: %s."
+"subskrypcji</a> pozwala wyceniać dane historyczne maksymalnie dla %s adresu."
+msgstr[1] ""
+"Twój <a href='/subscriptions/' target='_blank' rel='noopener'>poziom "
+"subskrypcji</a> pozwala wyceniać dane historyczne maksymalnie dla %s adresów."
+msgstr[2] ""
+"Twój <a href='/subscriptions/' target='_blank' rel='noopener'>poziom "
+"subskrypcji</a> pozwala wyceniać dane historyczne maksymalnie dla %s adresów."
+msgstr[3] ""
+"Twój <a href='/subscriptions/' target='_blank' rel='noopener'>poziom "
+"subskrypcji</a> pozwala wyceniać dane historyczne maksymalnie dla %s adresu."
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr ""
-"Twój poziom subskrypcji pozwala wyceniać dane historyczne maksymalnie dla "
-"tylu adresów: %s."
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] ""
+"Twój poziom subskrypcji pozwala wyceniać dane historyczne maksymalnie dla %s "
+"adresu."
+msgstr[1] ""
+"Twój poziom subskrypcji pozwala wyceniać dane historyczne maksymalnie dla %s "
+"adresów."
+msgstr[2] ""
+"Twój poziom subskrypcji pozwala wyceniać dane historyczne maksymalnie dla %s "
+"adresów."
+msgstr[3] ""
+"Twój poziom subskrypcji pozwala wyceniać dane historyczne maksymalnie dla %s "
+"adresu."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
@@ -919,7 +942,7 @@ msgstr ""
 #: inhouse/pnl/display.py:373
 #, python-format
 msgid "%(quantity)s units"
-msgstr "%(quantity)s jednostek"
+msgstr "%(quantity)s jedn."
 
 #: inhouse/pnl/display.py:381
 msgid "Events without a price"
@@ -1046,14 +1069,14 @@ msgstr "Ustawione przez ciebie %(date)s"
 #: inhouse/pnl/templates/pnl/_asset.html:15
 #, python-format
 msgid "you paid %(amount)s %(currency)s"
-msgstr "zapłaciłeś %(amount)s %(currency)s"
+msgstr "zapłacono %(amount)s %(currency)s"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid ""
 "What you paid for this deposit in total, instead of its market value on "
 "arrival"
 msgstr ""
-"Ile łącznie zapłaciłeś za tę wpłatę, zamiast jej wartości rynkowej w chwili "
+"Ile łącznie zapłacono za tę wpłatę, zamiast jej wartości rynkowej w chwili "
 "otrzymania"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
@@ -2018,31 +2041,54 @@ msgstr "Ładowanie…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
 "Twój <a href='/subscriptions/' target='_blank' rel='noopener'>poziom "
-"subskrypcji</a> pozwala na zyski i straty maksymalnie dla tylu adresów: %s."
+"subskrypcji</a> pozwala obliczać zyski i straty maksymalnie dla %s adresu."
+msgstr[1] ""
+"Twój <a href='/subscriptions/' target='_blank' rel='noopener'>poziom "
+"subskrypcji</a> pozwala obliczać zyski i straty maksymalnie dla %s adresów."
+msgstr[2] ""
+"Twój <a href='/subscriptions/' target='_blank' rel='noopener'>poziom "
+"subskrypcji</a> pozwala obliczać zyski i straty maksymalnie dla %s adresów."
+msgstr[3] ""
+"Twój <a href='/subscriptions/' target='_blank' rel='noopener'>poziom "
+"subskrypcji</a> pozwala obliczać zyski i straty maksymalnie dla %s adresu."
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr ""
-"Twój poziom subskrypcji pozwala na zyski i straty maksymalnie dla tylu "
-"adresów: %s."
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] ""
+"Twój poziom subskrypcji pozwala obliczać zyski i straty maksymalnie dla %s "
+"adresu."
+msgstr[1] ""
+"Twój poziom subskrypcji pozwala obliczać zyski i straty maksymalnie dla %s "
+"adresów."
+msgstr[2] ""
+"Twój poziom subskrypcji pozwala obliczać zyski i straty maksymalnie dla %s "
+"adresów."
+msgstr[3] ""
+"Twój poziom subskrypcji pozwala obliczać zyski i straty maksymalnie dla %s "
+"adresu."
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
 msgstr "Cały okres"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "Ten rok"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30 dni"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
@@ -2050,30 +2096,30 @@ msgstr ""
 "Bez subskrypcji zyski i straty są dostępne dla jednego adresu powiązanego z "
 "twoim kontem."
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr "Ten raport PDF nie jest już dostępny; przygotuj go ponownie poniżej."
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
 msgstr "Zyski i straty są wciąż obliczane; pobierz CSV, gdy pojawi się tabela."
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr "Zdarzenia są wciąż przygotowywane; pobierz je ponownie za minutę."
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "Najwyżej %(limit)s na grupę."
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "To nie jest adres Algorand."
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "Ten adres jest już w tej grupie."
 
@@ -2139,8 +2185,8 @@ msgid ""
 "Quotes are free to look at. Connect the wallet holding this address when "
 "you're ready to sign."
 msgstr ""
-"Oglądanie wycen jest darmowe. Połącz portfel z tym adresem, gdy będziesz "
-"gotowy podpisać."
+"Oglądanie wycen jest darmowe. Połącz portfel z tym adresem, gdy zechcesz "
+"podpisać."
 
 #: inhouse/swapcore/templates/swap/_panel.html:160
 msgctxt "button"

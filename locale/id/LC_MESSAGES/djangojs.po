@@ -46,7 +46,7 @@ msgstr "Notifikasi diblokir di pengaturan browser ini."
 
 #: inhouse/alerts/static/alerts/alerts.js:298
 msgid "The server refused the subscription."
-msgstr "Server menolak langganan."
+msgstr "Server menolak pendaftaran notifikasi."
 
 #: inhouse/alerts/static/alerts/alerts.js:300
 msgid "This browser is on."
@@ -203,7 +203,7 @@ msgstr "Alamat ini tidak memiliki token."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr "Tidak ada debu di sini."
+msgstr "Tidak ada saldo receh di sini."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"

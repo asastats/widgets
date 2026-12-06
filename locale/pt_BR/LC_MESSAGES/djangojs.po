@@ -199,7 +199,7 @@ msgstr "Não é possível sair dos opt-ins de apps no momento. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1830
 msgid "Kept, because the app refused to be left: %(apps)s."
-msgstr "Mantidos, porque o app recusou a saída: %(apps)s."
+msgstr "Mantidos, porque os apps recusaram a saída: %(apps)s."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
 msgid "This address holds no assets."
@@ -207,7 +207,7 @@ msgstr "Este endereço não tem tokens."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr "Nada aqui é poeira."
+msgstr "Não há saldos mínimos aqui."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"

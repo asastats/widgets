@@ -199,7 +199,7 @@ msgstr "Al momento non è possibile uscire dagli opt-in alle app. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1830
 msgid "Kept, because the app refused to be left: %(apps)s."
-msgstr "Mantenute, perché l'app ha rifiutato l'uscita: %(apps)s."
+msgstr "Mantenute, perché le app hanno rifiutato l'uscita: %(apps)s."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
 msgid "This address holds no assets."
@@ -207,7 +207,7 @@ msgstr "Questo indirizzo non detiene token."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr "Qui niente è polvere."
+msgstr "Qui non ci sono saldi minimi."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"
@@ -254,7 +254,7 @@ msgstr ""
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:611
 msgid "%(time)s left"
-msgstr "%(time)s rimasti"
+msgstr "ancora %(time)s"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:623
 msgid "under a minute"

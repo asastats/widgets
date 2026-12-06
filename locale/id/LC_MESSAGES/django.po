@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr "6 jam"
 msgid "24 hours"
 msgstr "24 jam"
 
-#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:65
+#: inhouse/alerts/forms.py:45 inhouse/pnl/views.py:68
 msgid "7 days"
 msgstr "7 hari"
 
@@ -72,7 +72,7 @@ msgstr "Hapus satu untuk memantau yang lain."
 
 #: inhouse/alerts/forms.py:221
 msgid "Remove one, or upgrade to watch more."
-msgstr "Hapus satu, atau upgrade untuk memantau lebih banyak."
+msgstr "Hapus satu, atau tingkatkan paket untuk memantau lebih banyak."
 
 #: inhouse/alerts/forms.py:268
 msgid "Alerts are available from the Asastatser tier."
@@ -97,7 +97,7 @@ msgstr "Hapus satu untuk memberi ruang bagi yang lain."
 
 #: inhouse/alerts/forms.py:294
 msgid "Remove one, or upgrade for more."
-msgstr "Hapus satu, atau upgrade untuk mendapat lebih banyak."
+msgstr "Hapus satu, atau tingkatkan paket untuk mendapat lebih banyak."
 
 #: inhouse/alerts/models.py:37
 msgid "Asset price"
@@ -240,7 +240,7 @@ msgstr "Itu sudah semua %(rules_allowed)s peringatanmu."
 
 #: inhouse/alerts/templates/alerts/_panel.html:267
 msgid "Upgrade for more"
-msgstr "Upgrade untuk lebih banyak"
+msgstr "Tingkatkan paket untuk lebih banyak"
 
 #: inhouse/alerts/templates/alerts/_panel.html:280
 #, python-format
@@ -259,7 +259,7 @@ msgid ""
 "<a href=\"%(subscriptions_url)s\" class=\"link\">a larger plan</a> keeps "
 "more."
 msgstr ""
-"<a href=\"%(subscriptions_url)s\" class=\"link\">paket yang lebih besar</a> "
+"<a href=\"%(subscriptions_url)s\" class=\"link\">paket yang lebih tinggi</a> "
 "menyimpan lebih banyak."
 
 #. Translators: follows "3 of 5 left —".
@@ -474,7 +474,7 @@ msgstr "Dust Sweep"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:25
 msgid "What counts as dust"
-msgstr "Apa yang dianggap debu"
+msgstr "Apa yang dianggap saldo receh"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:35
 msgid "Close dust sweep"
@@ -486,7 +486,7 @@ msgstr "Bersihkan kepemilikan yang nilainya hingga"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:51
 msgid "Custom dust threshold in ALGO"
-msgstr "Ambang debu kustom dalam ALGO"
+msgstr "Ambang saldo receh kustom dalam ALGO"
 
 #: inhouse/dustsweep/templates/dustsweep/_sweep_modal.html:59
 msgid "Which holdings to show"
@@ -753,17 +753,23 @@ msgstr "Total %(address)s"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows you to evaluate historic data for up to %s address(es)."
-msgstr ""
+"tier</a> allows you to evaluate historic data for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows you to evaluate historic data for up to %s addresses."
+msgstr[0] ""
 "<a href='/subscriptions/' target='_blank' rel='noopener'>Tingkat "
 "langgananmu</a> memungkinkanmu menilai data historis hingga %s alamat."
 
-#: inhouse/historic/views.py:26
+#: inhouse/historic/views.py:28
 #, python-format
 msgid ""
 "Your subscription tier allows you to evaluate historic data for up to %s "
-"address(es)."
-msgstr ""
+"address."
+msgid_plural ""
+"Your subscription tier allows you to evaluate historic data for up to %s "
+"addresses."
+msgstr[0] ""
 "Tingkat langgananmu memungkinkanmu menilai data historis hingga %s alamat."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
@@ -1634,7 +1640,7 @@ msgstr "Bagaimana angka ini dibuat"
 
 #: inhouse/pnl/templates/pnl/_table.html:108
 msgid "Winners and losers"
-msgstr "Pemenang dan pecundang"
+msgstr "Kenaikan dan penurunan terbesar"
 
 #: inhouse/pnl/templates/pnl/_table.html:110
 msgid "Gained most"
@@ -1680,19 +1686,20 @@ msgstr "Posisi LP sekarang, dibandingkan dengan memegang token pembentuknya"
 #, python-format
 msgid "Show %(counter)s held without a current price"
 msgid_plural "Show %(counter)s held without a current price"
-msgstr[0] "Tampilkan %(counter)s yang dimiliki tanpa harga saat ini"
+msgstr[0] "Tampilkan %(counter)s token lagi tanpa harga saat ini"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s sold out or without a market"
 msgid_plural "Show %(counter)s sold out or without a market"
-msgstr[0] "Tampilkan %(counter)s yang habis terjual atau tanpa pasar"
+msgstr[0] ""
+"Tampilkan %(counter)s token lagi yang habis terjual atau tanpa pasar"
 
 #: inhouse/pnl/templates/pnl/_table.html:151
 #, python-format
 msgid "Show %(counter)s hidden by you"
 msgid_plural "Show %(counter)s hidden by you"
-msgstr[0] "Tampilkan %(counter)s yang kamu sembunyikan"
+msgstr[0] "Tampilkan %(counter)s token lagi yang kamu sembunyikan"
 
 #: inhouse/pnl/templates/pnl/_table.html:156
 msgid "Assets you hide still count in the totals."
@@ -1890,29 +1897,34 @@ msgstr "Memuat…"
 #, python-format
 msgid ""
 "Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
-"tier</a> allows profit and loss for up to %s address(es)."
-msgstr ""
+"tier</a> allows profit and loss for up to %s address."
+msgid_plural ""
+"Your <a href='/subscriptions/' target='_blank' rel='noopener'>subscription "
+"tier</a> allows profit and loss for up to %s addresses."
+msgstr[0] ""
 "<a href='/subscriptions/' target='_blank' rel='noopener'>Tingkat "
-"langgananmu</a> mengizinkan laba rugi untuk hingga %s alamat."
+"langgananmu</a> mengizinkan laba rugi untuk maksimal %s alamat."
 
-#: inhouse/pnl/views.py:59
+#: inhouse/pnl/views.py:61
 #, python-format
-msgid "Your subscription tier allows profit and loss for up to %s address(es)."
-msgstr "Tingkat langgananmu mengizinkan laba rugi untuk hingga %s alamat."
+msgid "Your subscription tier allows profit and loss for up to %s address."
+msgid_plural ""
+"Your subscription tier allows profit and loss for up to %s addresses."
+msgstr[0] "Tingkat langgananmu mengizinkan laba rugi untuk maksimal %s alamat."
 
-#: inhouse/pnl/views.py:62
+#: inhouse/pnl/views.py:65
 msgid "All time"
 msgstr "Sepanjang waktu"
 
-#: inhouse/pnl/views.py:63
+#: inhouse/pnl/views.py:66
 msgid "This year"
 msgstr "Tahun ini"
 
-#: inhouse/pnl/views.py:64
+#: inhouse/pnl/views.py:67
 msgid "30 days"
 msgstr "30 hari"
 
-#: inhouse/pnl/views.py:68
+#: inhouse/pnl/views.py:71
 msgid ""
 "Without a subscription, profit and loss is available for one address you "
 "have linked to your account."
@@ -1920,30 +1932,30 @@ msgstr ""
 "Tanpa langganan, laba rugi tersedia untuk satu alamat yang sudah kamu "
 "tautkan ke akunmu."
 
-#: inhouse/pnl/views.py:81
+#: inhouse/pnl/views.py:84
 msgid "That PDF report is no longer available; prepare it again below."
 msgstr "Laporan PDF itu sudah tidak tersedia; siapkan lagi di bawah."
 
-#: inhouse/pnl/views.py:83
+#: inhouse/pnl/views.py:86
 msgid ""
 "Profit and loss is still being worked out; download the CSV once the table "
 "shows."
 msgstr "Laba rugi masih dihitung; unduh CSV setelah tabelnya muncul."
 
-#: inhouse/pnl/views.py:86
+#: inhouse/pnl/views.py:89
 msgid "The events are still being prepared; download them again in a minute."
 msgstr "Peristiwa masih disiapkan; unduh lagi dalam satu menit."
 
-#: inhouse/pnl/views.py:992 inhouse/pnl/views.py:1046
+#: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
 msgstr "Paling banyak %(limit)s per grup."
 
-#: inhouse/pnl/views.py:1039
+#: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
 msgstr "Itu bukan alamat Algorand."
 
-#: inhouse/pnl/views.py:1041
+#: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
 msgstr "Alamat itu sudah ada di grup ini."
 

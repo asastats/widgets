@@ -199,7 +199,7 @@ msgstr "App-opt-ins kunnen op dit moment niet worden verlaten. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1830
 msgid "Kept, because the app refused to be left: %(apps)s."
-msgstr "Gehouden, omdat de app weigerde verlaten te worden: %(apps)s."
+msgstr "Behouden, omdat de apps het verlaten weigerden: %(apps)s."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
 msgid "This address holds no assets."
@@ -207,7 +207,7 @@ msgstr "Dit adres bezit geen tokens."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr "Niets hier is stof."
+msgstr "Hier staan geen kleine saldi."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"

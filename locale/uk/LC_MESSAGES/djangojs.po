@@ -207,11 +207,11 @@ msgstr "Залишено, бо застосунок не дозволив вий
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1860
 msgid "This address holds no assets."
-msgstr "Ця адреса не має активів."
+msgstr "Ця адреса не має токенів."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1861
 msgid "Nothing here is dust."
-msgstr "Тут немає пилу."
+msgstr "Тут немає дрібних залишків."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1879
 msgid "App opt-ins"
@@ -357,7 +357,7 @@ msgstr "Пошук найкращого маршруту"
 #: inhouse/swapcore/static/swap/swap.js:894
 msgid "No route available for this swap. Try a different amount or asset."
 msgstr ""
-"Для цього обміну немає доступного маршруту. Спробуй іншу суму чи актив."
+"Для цього обміну немає доступного маршруту. Спробуй іншу суму чи токен."
 
 #: inhouse/swapcore/static/swap/swap.js:898
 msgid "No route available"
@@ -500,7 +500,7 @@ msgstr "Обмін для цієї адреси недоступний."
 
 #: inhouse/swapcore/static/swap/swap.js:1623
 msgid "asset"
-msgstr "актив"
+msgstr "токен"
 
 #: inhouse/swapcore/static/swap/swap.js:1630
 msgid "Buying %(unit)s (#%(id)s) — type to change"
@@ -529,11 +529,11 @@ msgstr "Вибрати токен"
 
 #: inhouse/swapcore/static/swap/swap.js:1858
 msgid "Swap the two assets"
-msgstr "Поміняти активи місцями"
+msgstr "Поміняти токени місцями"
 
 #: inhouse/swapcore/static/swap/swap.js:1859
 msgid "You can only swap into this direction from an asset you hold"
-msgstr "У цьому напрямку можна обмінювати лише з активу, який ти маєш"
+msgstr "У цьому напрямку можна обмінювати лише з токена, який ти маєш"
 
 #: inhouse/swapcore/static/swap/swap.js:1929
 msgid "You hold nothing else to spend on this swap."
@@ -566,4 +566,4 @@ msgstr "Приховати"
 
 #: inhouse/swapcore/static/swap/swap.js:2370
 msgid "You hold no other assets to spend on a buy."
-msgstr "У тебе немає інших активів, щоб витратити на купівлю."
+msgstr "У тебе немає інших токенів, щоб витратити на купівлю."
