@@ -139,20 +139,17 @@ msgstr "Entferne einen, um einen anderen zu beobachten."
 
 #: inhouse/alerts/forms.py:221
 msgid "Remove one, or upgrade to watch more."
-msgstr ""
-"Entferne einen oder wechsle in eine höhere Stufe, um mehr zu beobachten."
+msgstr "Entferne einen oder wechsle in eine höhere Nutzerstufe, um mehr zu beobachten."
 
 #: inhouse/alerts/forms.py:268
 msgid "Alerts are available from the Asastatser tier."
-msgstr "Alarme sind ab der Stufe Asastatser verfügbar."
+msgstr "Alarme sind ab der Nutzerstufe Asastatser verfügbar."
 
 #: inhouse/alerts/forms.py:275
 msgid ""
 "That alert watches a portfolio, which is available from the Asastatser tier. "
 "Asset price alerts are included with your plan."
-msgstr ""
-"Dieser Alarm beobachtet ein Portfolio, was ab der Stufe Asastatser verfügbar "
-"ist. Preisalarme für Token sind in deinem Plan enthalten."
+msgstr "Dieser Alarm beobachtet ein Portfolio, was ab der Nutzerstufe Asastatser verfügbar ist. Preisalarme für Token sind in deinem Plan enthalten."
 
 #: inhouse/alerts/forms.py:289
 #, python-format
@@ -165,7 +162,7 @@ msgstr "Entferne einen, um Platz für einen anderen zu schaffen."
 
 #: inhouse/alerts/forms.py:294
 msgid "Remove one, or upgrade for more."
-msgstr "Entferne einen oder wechsle in eine höhere Stufe für mehr."
+msgstr "Entferne einen oder wechsle in eine höhere Nutzerstufe für mehr."
 
 #: inhouse/alerts/models.py:37
 msgid "Asset price"
@@ -308,7 +305,7 @@ msgstr "Das sind alle %(rules_allowed)s deiner Alarme."
 
 #: inhouse/alerts/templates/alerts/_panel.html:267
 msgid "Upgrade for more"
-msgstr "Höhere Stufe für mehr"
+msgstr "Höhere Nutzerstufe für mehr"
 
 #: inhouse/alerts/templates/alerts/_panel.html:280
 #, python-format
@@ -369,7 +366,7 @@ msgstr "Alarme"
 #: inhouse/alerts/templates/alerts/_toolbar.html:19
 #: inhouse/alerts/templates/alerts/_toolbar.html:25
 msgid "Alerts are available from the Asastatser tier"
-msgstr "Alarme sind ab der Stufe Asastatser verfügbar"
+msgstr "Alarme sind ab der Nutzerstufe Asastatser verfügbar"
 
 #: inhouse/alerts/templates/alerts/modal.html:22
 msgid "Close"
@@ -379,9 +376,7 @@ msgstr "Schließen"
 msgid ""
 "Alerts are available from the <span class=\"text-primary\">Asastatser</span> "
 "tier."
-msgstr ""
-"Alarme sind ab der Stufe <span class=\"text-primary\">Asastatser</span> "
-"verfügbar."
+msgstr "Alarme sind ab der Nutzerstufe <span class=\"text-primary\">Asastatser</span> verfügbar."
 
 #: inhouse/alerts/templates/alerts/modal.html:30
 msgid "See the plans"
@@ -604,7 +599,7 @@ msgstr ""
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:36
 msgid "Sweep this address"
-msgstr "Diese Adresse aufräumen"
+msgstr "Kleinstbeträge dieser Adresse eintauschen"
 
 #: inhouse/dustsweep/templates/dustsweep/index.html:46
 msgid "Connect the wallet that owns an address on this page to sweep it."
@@ -730,7 +725,7 @@ msgstr "Historische Daten"
 
 #: inhouse/historic/templates/historic/index.html:19
 msgid "Click to show/hide bundle's addresses"
-msgstr "Klicken, um die Adressen der Gruppe ein- oder auszublenden"
+msgstr "Klicken, um die Adressen des Adressenbündels ein- oder auszublenden"
 
 #: inhouse/historic/templates/historic/index.html:24
 #, python-format
@@ -1167,9 +1162,7 @@ msgstr "Gewinn und Verlust im Zeitverlauf wird gezeichnet…"
 msgid ""
 "Working out profit and loss for every asset. This runs in the background and "
 "can take a minute or two for large bundles."
-msgstr ""
-"Gewinn und Verlust wird für jeden Token berechnet. Das läuft im Hintergrund "
-"und kann bei großen Gruppen ein bis zwei Minuten dauern."
+msgstr "Gewinn und Verlust wird für jeden Token berechnet. Das läuft im Hintergrund und kann bei großen Adressenbündeln ein bis zwei Minuten dauern."
 
 #: inhouse/pnl/templates/pnl/_override_form.html:3
 #: inhouse/pnl/templates/pnl/index.html:16
@@ -1207,14 +1200,8 @@ msgid ""
 msgid_plural ""
 "Your tier allows profit and loss for %(counter)s addresses across all "
 "bundles, and %(used)s are in use. Remove a bundle to make room:"
-msgstr[0] ""
-"Deine Stufe erlaubt Gewinn und Verlust für %(counter)s Adresse über alle "
-"Gruppen, und %(used)s sind belegt. Entferne eine Gruppe, um Platz zu "
-"schaffen:"
-msgstr[1] ""
-"Deine Stufe erlaubt Gewinn und Verlust für %(counter)s Adressen über alle "
-"Gruppen, und %(used)s sind belegt. Entferne eine Gruppe, um Platz zu "
-"schaffen:"
+msgstr[0] "Deine Nutzerstufe erlaubt Gewinn und Verlust für %(counter)s Adresse über alle Adressenbündel, und %(used)s sind belegt. Entferne ein Adressenbündel, um Platz zu schaffen:"
+msgstr[1] "Deine Nutzerstufe erlaubt Gewinn und Verlust für %(counter)s Adressen über alle Adressenbündel, und %(used)s sind belegt. Entferne ein Adressenbündel, um Platz zu schaffen:"
 
 #: inhouse/pnl/templates/pnl/_process.html:13
 #: inhouse/pnl/templates/pnl/_wallets.html:9
@@ -1245,7 +1232,7 @@ msgstr ""
 
 #: inhouse/pnl/templates/pnl/_progress.html:6
 msgid "Bundle"
-msgstr "Gruppe"
+msgstr "Adressenbündel"
 
 #: inhouse/pnl/templates/pnl/_removed.html:1
 #, python-format
@@ -1272,18 +1259,13 @@ msgstr "PDF-Bericht wird geprüft…"
 msgid ""
 "Preparing the PDF report with every asset in full. A large bundle can take a "
 "few minutes; you can leave this page and prepare it again later."
-msgstr ""
-"Der PDF-Bericht wird mit jedem Token vollständig erstellt. Eine große Gruppe "
-"kann einige Minuten dauern; du kannst diese Seite verlassen und ihn später "
-"erneut erstellen."
+msgstr "Der PDF-Bericht wird mit jedem Token vollständig erstellt. Bei einem großen Adressenbündel kann das einige Minuten dauern; du kannst diese Seite verlassen und ihn später erneut erstellen."
 
 #: inhouse/pnl/templates/pnl/_report.html:10
 msgid ""
 "Preparing the PDF report. A large bundle can take a few minutes; you can "
 "leave this page and prepare it again later."
-msgstr ""
-"Der PDF-Bericht wird erstellt. Eine große Gruppe kann einige Minuten dauern; "
-"du kannst diese Seite verlassen und ihn später erneut erstellen."
+msgstr "Der PDF-Bericht wird erstellt. Bei einem großen Adressenbündel kann das einige Minuten dauern; du kannst diese Seite verlassen und ihn später erneut erstellen."
 
 #: inhouse/pnl/templates/pnl/_report.html:13
 msgid "Prepare PDF report"
@@ -1585,9 +1567,7 @@ msgstr "%(return)s aller Käufe"
 msgid ""
 "Profit and loss against what was brought in from outside this bundle, at its "
 "value on arrival, minus what was sent out"
-msgstr ""
-"Gewinn und Verlust gegenüber dem, was von außerhalb dieser Gruppe hereinkam, "
-"zum Wert bei Eingang, abzüglich dessen, was abgeflossen ist"
+msgstr "Gewinn und Verlust gegenüber dem, was von außerhalb dieses Adressenbündels hereinkam, zum Wert bei Eingang, abzüglich dessen, was abgeflossen ist"
 
 #: inhouse/pnl/templates/pnl/_table.html:22
 #, python-format
@@ -1877,7 +1857,7 @@ msgstr "Durchschnittskosten pro Token."
 msgid ""
 "Transfers between this bundle's addresses are not sales; sending to other "
 "addresses removes holdings at cost. Not tax advice."
-msgstr "Transfers zwischen den Adressen dieser Gruppe sind keine Verkäufe; das Senden an andere Adressen entfernt Bestände zu ihren Kosten. Keine Steuerberatung."
+msgstr "Transfers zwischen den Adressen dieses Adressenbündels sind keine Verkäufe; das Senden an andere Adressen entfernt Bestände zu ihren Kosten. Keine Steuerberatung."
 
 #: inhouse/pnl/templates/pnl/_unavailable.html:2
 msgid "Profit and loss could not be loaded just now."
@@ -2024,7 +2004,7 @@ msgstr ""
 
 #: inhouse/pnl/templates/pnl/index.html:47
 msgid "Delete this bundle's processed data and start from scratch?"
-msgstr "Die verarbeiteten Daten dieser Gruppe löschen und von vorn beginnen?"
+msgstr "Die verarbeiteten Daten dieses Adressenbündels löschen und von vorn beginnen?"
 
 #: inhouse/pnl/templates/pnl/index.html:53
 msgid "Loading…"
@@ -2099,7 +2079,7 @@ msgstr ""
 #: inhouse/pnl/views.py:995 inhouse/pnl/views.py:1049
 #, python-format
 msgid "At most %(limit)s per bundle."
-msgstr "Höchstens %(limit)s pro Gruppe."
+msgstr "Höchstens %(limit)s pro Adressenbündel."
 
 #: inhouse/pnl/views.py:1042
 msgid "That is not an Algorand address."
@@ -2107,7 +2087,7 @@ msgstr "Das ist keine Algorand-Adresse."
 
 #: inhouse/pnl/views.py:1044
 msgid "That address is already in this bundle."
-msgstr "Diese Adresse ist bereits in dieser Gruppe."
+msgstr "Diese Adresse ist bereits in diesem Adressenbündel."
 
 #: inhouse/swapcore/templates/swap/_assets.html:26
 #, python-format
