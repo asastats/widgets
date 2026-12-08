@@ -3488,3 +3488,10 @@ substring edits (de "Transfer", nl "transfer", quotes in de/nl/pl/id/tr), plus s
 "володіння"/"токени", pl alert devices sentence and swap error, nl/pt_BR/it/pl largest-holding singular, ko
 quotes "무료로", id "Service worker", "Masuk bersih", tr "değeri hesaplanamadı" and the alerts list, zh
 "项新变化"). Records: asastats_work/translations/drafts/fluency/LANG-a.json and LANG-b2.json.
+
+## scripts/makemessages.py - Russian added to LANGUAGES (2026-12-08)
+
+`ru` is in the list so the next full run keeps its catalogue, but Russian is not drafted or offered yet;
+`locale/ru` was created with this script limited to `ru`, so the other catalogues were not rewrapped, and it stays
+untracked until the draft is done (as the second-wave languages did). Plan and glossary:
+asastats_work/translations/STYLE-GUIDE.md Part 6.

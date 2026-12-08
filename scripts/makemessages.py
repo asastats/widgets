@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 WIDGETS = Path(__file__).resolve().parents[1]
-LANGUAGES = ["hr", "de", "es", "fr", "zh_Hans", "uk", "pt_BR", "nl", "it", "pl", "ja", "ko", "id", "tr"]
+LANGUAGES = ["hr", "de", "es", "fr", "zh_Hans", "uk", "pt_BR", "nl", "it", "pl", "ja", "ko", "id", "tr", "ru"]
 IGNORE = ["node_modules/*", "*/node_modules/*", "*/tests/*", "tests/*", "*/coverage/*",
           "*.min.js", "*.bundle.js", "scripts/*", "docs/*"]
 
