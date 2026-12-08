@@ -701,7 +701,7 @@ msgstr "Guthaben"
 
 #: inhouse/historic/templates/historic/assets.html:264
 msgid "Staked"
-msgstr "Gestakt"
+msgstr "Staked"
 
 #: inhouse/historic/templates/historic/assets.html:268
 msgid "Liquidity"
