@@ -820,13 +820,17 @@ class PnlProcessView(PnlAccessMixin, View):
             )
             return render(request, "pnl/_process.html", context)
 
-        _engine(
-            "pnl:process",
-            "POST",
-            self.bundle,
-            "process/",
-            json={"addresses": self.addresses},
-        )
+        try:
+            _engine(
+                "pnl:process",
+                "POST",
+                self.bundle,
+                "process/",
+                json={"addresses": self.addresses},
+            )
+        except BackendError:
+            return render(request, "pnl/_unavailable.html", self.base_context())
+
         PnlBundle.objects.update_or_create(
             user=request.user, bundle=self.bundle, defaults={"address_count": count}
         )
@@ -862,10 +866,14 @@ class PnlRemoveView(LoginRequiredMixin, View):
         :return: :class:`django.http.HttpResponse`
         """
         bundle = args[0].upper()
-        PnlBundle.objects.filter(user=request.user, bundle=bundle).delete()
-        if not PnlBundle.objects.filter(bundle=bundle).exists():
-            _engine("pnl:reset", "DELETE", bundle)
+        kept = PnlBundle.objects.filter(bundle=bundle)
+        if not kept.exclude(user=request.user).exists():
+            try:  # first: a failure keeps the reader's row, to try again
+                _engine("pnl:reset", "DELETE", bundle)
+            except BackendError:
+                return render(request, "pnl/_not_removed.html", status=503)
 
+        kept.filter(user=request.user).delete()
         return render(request, "pnl/_removed.html", {"bundle": bundle})
 
 
@@ -1167,15 +1175,23 @@ class PnlAssetView(PnlAccessMixin, View):
             raise Http404
 
         currency = self.currency()
-        data = _engine(
-            "pnl:asset",
-            "POST",
-            self.bundle,
-            "asset/",
-            json=self.with_overrides(
-                {"asset": args[1], "currency": currency, "method": self.cost_method()}
-            ),
-        )
+        try:
+            data = _engine(
+                "pnl:asset",
+                "POST",
+                self.bundle,
+                "asset/",
+                json=self.with_overrides(
+                    {
+                        "asset": args[1],
+                        "currency": currency,
+                        "method": self.cost_method(),
+                    }
+                ),
+            )
+        except BackendError:
+            return render(request, "pnl/_unavailable.html", self.base_context())
+
         if not data or data.get("type") in ("show_update", "processing", "pricing"):
             raise Http404
 

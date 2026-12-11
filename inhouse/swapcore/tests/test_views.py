@@ -2,6 +2,8 @@
 
 import json
 
+import pytest
+from api.client import BackendError
 from django.http import HttpResponse
 from django.test import RequestFactory
 
@@ -176,3 +178,26 @@ class TestInhouseSwapcoreViewsCaching:
         cache_control = response["Cache-Control"]
         assert "no-store" in cache_control
         assert "private" in cache_control
+
+
+class TestInhouseSwapcoreViewsEngineFailure:
+    """Testing class for :py:class:`widgets.inhouse.swapcore.views.EngineFailureMixin`."""
+
+    @pytest.mark.parametrize(
+        "view_class,fetch",
+        [
+            (SwapAssetsView, "fetch_asset_matches"),
+            (SwapHoldingsView, "fetch_account_holdings"),
+        ],
+    )
+    def test_inhouse_swapcore_views_engine_failure_is_503(
+        self, mocker, view_class, fetch
+    ):
+        mocker.patch(
+            f"widgets.inhouse.swapcore.views.{fetch}", side_effect=BackendError("down")
+        )
+        view = view_class()
+        view.setup(RequestFactory().get("/", {"q": "USDC"}), "A" * 58)
+        response = view.get(view.request)
+        assert response.status_code == 503
+        assert b"Values are unavailable." in response.content

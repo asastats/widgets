@@ -2,10 +2,12 @@
 
 import json
 
+import pytest
 from asgiref.sync import async_to_sync
 from django.conf import settings
 from django.template.loader import get_template
 from django.utils import translation
+from rest_framework.exceptions import ValidationError as ApiValidationError
 
 from widgets.inhouse.historic.consumers import (
     HistoricConsumer,
@@ -13,6 +15,7 @@ from widgets.inhouse.historic.consumers import (
     _restore_event_phase_keys,
     _snapshot_fiat,
     _trigger_id,
+    _viewable_addresses,
 )
 
 
@@ -316,12 +319,16 @@ class TestHistoricConsumersDispatch:
         assert consumer.language == "de"
 
 
+@pytest.mark.django_db  # database_sync_to_async closes old connections
 class TestHistoricConsumersConnect:
     """Testing class for :py:meth:`...HistoricConsumer.connect`."""
 
     def test_historic_consumers_connect_functionality(self, mocker):
         consumer = _consumer(mocker)
         consumer.scope = {"url_route": {"kwargs": {"bundle": "BUNDLE"}}}
+        mocker.patch(
+            "widgets.inhouse.historic.consumers._viewable_addresses", return_value="A1"
+        )
         consumer.accept = mocker.AsyncMock()
         mocker.patch(
             "widgets.inhouse.historic.consumers.group_name_from_bundle",
@@ -336,6 +343,65 @@ class TestHistoricConsumersConnect:
         consumer.accept.assert_awaited_once()
         load.assert_awaited_once_with("BUNDLE")
         altogether.assert_awaited_once_with({"message": {"bundle": "BUNDLE"}})
+
+    def test_historic_consumers_connect_refuses_before_reading_anything(self, mocker):
+        consumer = _consumer(mocker)
+        consumer.bundle_group_name = None
+        consumer.scope = {"url_route": {"kwargs": {"bundle": "BUNDLE"}}, "user": None}
+        consumer.accept, consumer.close = mocker.AsyncMock(), mocker.AsyncMock()
+        engine = mocker.patch("widgets.inhouse.historic.consumers.engine_request")
+        async_to_sync(consumer.connect)()
+        consumer.close.assert_awaited_once()
+        consumer.accept.assert_not_awaited()
+        engine.assert_not_called()
+        async_to_sync(consumer.disconnect)(1006)
+        consumer.channel_layer.group_discard.assert_not_awaited()
+
+
+class TestHistoricConsumersViewableAddresses:
+    """Testing class for :py:func:`...consumers._viewable_addresses`."""
+
+    @pytest.mark.parametrize(
+        "signed_in,permission,addresses,seen",
+        [
+            (False, 10**13, "A1", ""),
+            (True, 0, "A1", ""),
+            (True, 10**13, "A1 A2", "A1 A2"),
+            (True, 10**13, "", ""),
+        ],
+    )
+    def test_historic_consumers_viewable_addresses(
+        self, mocker, signed_in, permission, addresses, seen
+    ):
+        mocker.patch(
+            "widgets.inhouse.historic.consumers.bundle_and_addresses_from_path",
+            return_value=("BUNDLE", addresses),
+        )
+        mocker.patch(
+            "widgets.inhouse.historic.consumers.may_view_bundle", return_value=True
+        )
+        user = mocker.MagicMock(is_authenticated=signed_in)
+        user.profile.permission = permission
+        assert _viewable_addresses(user, "bundle") == seen
+
+    def test_historic_consumers_viewable_addresses_of_anothers_bundle(self, mocker):
+        mocker.patch(
+            "widgets.inhouse.historic.consumers.bundle_and_addresses_from_path",
+            return_value=("BUNDLE", "A1 A2"),
+        )
+        mocker.patch(
+            "widgets.inhouse.historic.consumers.may_view_bundle", return_value=False
+        )
+        user = mocker.MagicMock()
+        user.profile.permission = 10**13
+        assert _viewable_addresses(user, "bundle") == ""
+
+    def test_historic_consumers_viewable_addresses_for_an_unknown_bundle(self, mocker):
+        mocker.patch(
+            "widgets.inhouse.historic.consumers.bundle_and_addresses_from_path",
+            side_effect=ApiValidationError("no"),
+        )
+        assert _viewable_addresses(mocker.MagicMock(), "bundle") == ""
 
 
 class TestHistoricConsumersDisconnect:
@@ -389,8 +455,12 @@ class TestHistoricConsumersInitiateUpdate:
         update_cls = mocker.patch("widgets.inhouse.historic.consumers.UpdateStatus")
         update_cls.return_value.template_context.return_value = {"ctx": 1}
         engine = mocker.patch("widgets.inhouse.historic.consumers.engine_request")
+        consumer.bundle, consumer.addresses = "BUNDLE", "A1"
         message = {"bundle": "BUNDLE", "addresses": "A1"}
-        async_to_sync(consumer._initiate_update)(message)
+        # the browser's own values are not used
+        async_to_sync(consumer._initiate_update)(
+            {"bundle": "../../internal/x?", "addresses": "A9"}
+        )
         update_cls.assert_called_once_with(message)
         engine.assert_called_once_with(
             "historic:process",

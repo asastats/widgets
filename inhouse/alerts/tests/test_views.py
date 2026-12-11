@@ -2083,3 +2083,51 @@ class TestInhouseAlertsViewsDevice:
 
         assert view.test_func() is True
         gate.assert_called_once_with(1)
+
+
+@pytest.mark.django_db
+class TestInhouseAlertsViewsMalformedBodies:
+    """A body that isn't an object of texts is 400, not a crash."""
+
+    @pytest.mark.parametrize(
+        "view_class",
+        [
+            AlertsSubscribeView,
+            AlertsUnsubscribeView,
+            AlertsDeviceRegisterView,
+            AlertsDeviceUnregisterView,
+        ],
+    )
+    @pytest.mark.parametrize(
+        "body",
+        [
+            b"{bad",
+            b"[]",
+            b"null",
+            b'"x"',
+            b'{"endpoint": 1}',
+            b'{"token": [1]}',
+            b'{"keys": [1]}',
+            b'{"keys": {"auth": 1}}',
+            b'{"token": "\\u0000"}',
+            b'{"endpoint": "\\ud800"}',
+        ],
+    )
+    def test_inhouse_alerts_views_malformed_body(
+        self, reader_pro, mocker, view_class, body
+    ):
+        view = view_class()
+        view.request = mocker.MagicMock(user=reader_pro, body=body, META={})
+        assert view.post(view.request).status_code == 400
+
+    @pytest.mark.parametrize("field,size", [("endpoint", 501), ("auth", 256)])
+    def test_inhouse_alerts_views_subscription_too_long(
+        self, reader_pro, mocker, field, size
+    ):
+        sent = {"endpoint": "e", "p256dh": "p", "auth": "a", field: "x" * size}
+        body = {"endpoint": sent.pop("endpoint"), "keys": sent}
+        view = AlertsSubscribeView()
+        view.request = mocker.MagicMock(
+            user=reader_pro, body=json.dumps(body).encode(), META={}
+        )
+        assert view.post(view.request).status_code == 400

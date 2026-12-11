@@ -3,14 +3,20 @@
 import json
 
 from asgiref.sync import sync_to_async
+from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncWebsocketConsumer
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.template.loader import get_template, render_to_string
 from django.utils import translation
+from rest_framework.exceptions import ValidationError as ApiValidationError
 
 from api.client import engine_request
+from api.widgets import bundle_and_addresses_from_path
+from core.helpers import may_view_bundle
 from languages.services import language_from_scope
 from utils.fiat import USD_FIAT, fiat_for_user
+from widgethost.manifest import can_access
 
 from .charts import consolidated_view_charts_from_assets_data
 from .helpers import check_chart_period, group_name_from_bundle
@@ -92,6 +98,33 @@ def _trigger_id(message):
     return (message.get("headers") or {}).get("HX-Source", "").partition("#")[2]
 
 
+def _viewable_addresses(user, bundle):
+    """Return `bundle`'s addresses if `user` may see its historic data, else "".
+
+    The same gate as `HistoricView`, which a socket client never has to visit.
+
+    :param user: the connecting user
+    :type user: :class:`django.contrib.auth.models.User`
+    :param bundle: bundle hash found in the socket's URL
+    :type bundle: str
+    :return: str
+    """
+    profile = getattr(user, "profile", None)
+    if not getattr(user, "is_authenticated", False) or profile is None:
+        return ""
+
+    try:
+        _, addresses = bundle_and_addresses_from_path(bundle.upper())
+    except (ValidationError, ApiValidationError):
+        return ""
+
+    allowed = can_access(
+        profile.permission, MANIFEST.required_permission, len(addresses.split())
+    )
+    allowed = allowed and may_view_bundle(user, addresses)
+    return addresses if addresses and allowed else ""
+
+
 class HistoricConsumer(AsyncWebsocketConsumer):
     """Websocket consumer for processing bundle/address historic data.
 
@@ -104,6 +137,8 @@ class HistoricConsumer(AsyncWebsocketConsumer):
     """
 
     bundle_group_name = None
+    bundle = None
+    addresses = ""
     language = None
     update = None
     view = None
@@ -122,6 +157,13 @@ class HistoricConsumer(AsyncWebsocketConsumer):
         :type bundle: str
         """
         bundle = self.scope["url_route"]["kwargs"]["bundle"]
+        self.addresses = await database_sync_to_async(_viewable_addresses)(
+            self.scope.get("user"), bundle
+        )
+        if not self.addresses:
+            return await self.close()
+
+        self.bundle = bundle
         self.bundle_group_name = group_name_from_bundle(bundle)
 
         await self.channel_layer.group_add(self.bundle_group_name, self.channel_name)
@@ -137,6 +179,9 @@ class HistoricConsumer(AsyncWebsocketConsumer):
         :var close_code: unique code of the event that caused connection closing
         :type close_code: int
         """
+        if self.bundle_group_name is None:  # refused
+            return
+
         await self.channel_layer.group_discard(self.bundle_group_name, self.channel_name)
 
     async def receive(self, text_data):
@@ -203,11 +248,13 @@ class HistoricConsumer(AsyncWebsocketConsumer):
         :param message: processing message data sent by htmx
         :type message: dict
         """
+        # The browser's own values would choose the engine path and what is processed.
+        message = {**message, "bundle": self.bundle, "addresses": self.addresses}
         self.update = UpdateStatus(message)
         await sync_to_async(engine_request, thread_sensitive=False)(
             "historic:process",
             "POST",
-            f"/api/v2/historic/{message['bundle']}/process/",
+            f"/api/v2/historic/{self.bundle}/process/",
             MANIFEST.engine_endpoints,
             json=message,
         )

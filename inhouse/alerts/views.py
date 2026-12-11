@@ -31,6 +31,7 @@ from api.widgets import bundle_and_addresses_from_path, page_key_from_addresses
 from core.appclient import purchase_hidden
 from languages.services import offered_codes
 from utils.fiat import fiat_for_user
+from utils.helpers import is_storable_text
 from widgethost.enforcement import WidgetAccessMixin
 
 from .display import describe, disclosure, plain_threshold
@@ -218,7 +219,7 @@ class AlertsView(WidgetAccessMixin, AlertsContextMixin, TemplateView):
         context.update(self.alerts_context(self.bundle))
         # `?asset_id=&asset_unit=`: opened from a watchlist row, a price rule.
         asset_id = str(self.request.GET.get("asset_id", ""))
-        if asset_id.isdigit():
+        if asset_id.isdecimal() and len(asset_id) <= 20:
             context["form"] = AlertRuleForm(
                 initial={
                     "subject": Subject.ASA_PRICE,
@@ -503,6 +504,25 @@ class AlertsRuleDeleteView(WidgetAccessMixin, AlertsContextMixin, View):
         return self.manifest_test_func(len(self.addresses.split(" ")))
 
 
+def text_body(request):
+    """Return the JSON object of `request`, or None if a field isn't usable text.
+
+    :param request: the incoming request
+    :return: dict or None
+    """
+    try:
+        body = json.loads(request.body or "{}")
+    except ValueError:
+        return None
+    if not isinstance(body, dict) or not isinstance(body.get("keys") or {}, dict):
+        return None
+
+    sent = [body.get(name) for name in ("endpoint", "token", "platform")]
+    sent += (body.get("keys") or {}).values()
+    texts = all(value is None or is_storable_text(value) for value in sent)
+    return body if texts else None
+
+
 @method_decorator(never_cache, name="dispatch")
 class AlertsSubscribeView(WidgetAccessMixin, View):
     """Record the browser a reader wants notified on.
@@ -529,14 +549,17 @@ class AlertsSubscribeView(WidgetAccessMixin, View):
 
         :return: :class:`django.http.JsonResponse`
         """
-        try:
-            body = json.loads(request.body or "{}")
-        except ValueError:
+        body = text_body(request)
+        if body is None:
             return JsonResponse({"error": "Malformed subscription."}, status=400)
 
         endpoint = body.get("endpoint") or ""
         keys = body.get("keys") or {}
         if not endpoint or not keys.get("p256dh") or not keys.get("auth"):
+            return JsonResponse({"error": "Incomplete subscription."}, status=400)
+
+        # What the columns hold.
+        if len(endpoint) > 500 or max(map(len, (keys["p256dh"], keys["auth"]))) > 255:
             return JsonResponse({"error": "Incomplete subscription."}, status=400)
 
         PushSubscription.objects.update_or_create(
@@ -582,9 +605,8 @@ class AlertsUnsubscribeView(WidgetAccessMixin, View):
 
         :return: :class:`django.http.JsonResponse`
         """
-        try:
-            body = json.loads(request.body or "{}")
-        except ValueError:
+        body = text_body(request)
+        if body is None:
             return JsonResponse({"error": "Malformed request."}, status=400)
 
         PushSubscription.objects.filter(
@@ -616,13 +638,13 @@ class AlertsDeviceRegisterView(WidgetAccessMixin, View):
 
         :return: :class:`django.http.JsonResponse`
         """
-        try:
-            body = json.loads(request.body or "{}")
-        except ValueError:
+        body = text_body(request)
+        if body is None:
             return JsonResponse({"error": "Malformed device."}, status=400)
 
         token = body.get("token") or ""
         platform = body.get("platform") or ""
+        app_version = str(body.get("app_version") or "")[:30]
         if not token or len(token) > 500 or platform not in NativePlatform.values:
             return JsonResponse({"error": "Incomplete device."}, status=400)
 
@@ -631,7 +653,7 @@ class AlertsDeviceRegisterView(WidgetAccessMixin, View):
             defaults={
                 "user": request.user,
                 "platform": platform,
-                "app_version": str(body.get("app_version") or "")[:30],
+                "app_version": app_version if is_storable_text(app_version) else "",
             },
         )
         return JsonResponse({"ok": True})
@@ -655,9 +677,8 @@ class AlertsDeviceUnregisterView(WidgetAccessMixin, View):
 
         :return: :class:`django.http.JsonResponse`
         """
-        try:
-            body = json.loads(request.body or "{}")
-        except ValueError:
+        body = text_body(request)
+        if body is None:
             return JsonResponse({"error": "Malformed request."}, status=400)
 
         NativePushDevice.objects.filter(

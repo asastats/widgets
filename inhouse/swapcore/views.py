@@ -8,17 +8,21 @@ widget; only this generic data is consolidated.
 """
 
 import json
+import logging
 
+from django.shortcuts import render
 from django.utils.decorators import method_decorator
 from django.utils.safestring import mark_safe
 from django.views.decorators.cache import never_cache
 from django.views.generic.base import TemplateView
 
-from api.client import fetch_account_holdings, fetch_asset_matches
+from api.client import BackendError, fetch_account_holdings, fetch_asset_matches
 from walletauth.gating import is_linked_to_user
 from widgethost.enforcement import WidgetAccessMixin
 
 from .manifest import MANIFEST
+
+logger = logging.getLogger(__name__)
 
 #: Characters that must be escaped when embedding JSON inside a <script> element
 #: (and the JS line separators). Prevents a crafted asset name/unit from breaking
@@ -49,8 +53,23 @@ def holdings_json_island(holdings):
     return mark_safe(json.dumps(holdings).translate(_JSON_SCRIPT_ESCAPES))
 
 
+class EngineFailureMixin:
+    """Answer 503 and a line of text when the engine fails; htmx swaps it in."""
+
+    def get(self, request, *args, **kwargs):
+        """Render the partial, or the line.
+
+        :return: :class:`django.http.HttpResponse`
+        """
+        try:
+            return super().get(request, *args, **kwargs)
+        except BackendError as error:
+            logger.error("Swap: the engine refused or failed: %s", error)
+            return render(request, "swap/_unavailable.html", status=503)
+
+
 @method_decorator(never_cache, name="dispatch")
-class SwapHoldingsView(WidgetAccessMixin, TemplateView):
+class SwapHoldingsView(WidgetAccessMixin, EngineFailureMixin, TemplateView):
     """htmx partial: fresh holdings for one linked address via ``account:holdings``.
 
     Gated to the user's own (linked) address so the engine call is both bounded
@@ -104,7 +123,7 @@ class SwapHoldingsView(WidgetAccessMixin, TemplateView):
 
 
 @method_decorator(never_cache, name="dispatch")
-class SwapAssetsView(WidgetAccessMixin, TemplateView):
+class SwapAssetsView(WidgetAccessMixin, EngineFailureMixin, TemplateView):
     """htmx partial: ranked asset metadata for a query via ``assets:lookup``.
 
     Used by the target-asset search box. Asset metadata is public, so this only

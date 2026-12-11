@@ -666,6 +666,20 @@ class TestPnlViewsProcessAndRemove:
         engine.assert_called_once_with("pnl:reset", "DELETE", BUNDLE)
         assert not PnlBundle.objects.exists()
 
+    def test_pnl_views_remove_keeps_the_bundle_when_the_engine_fails(
+        self, django_user_model, mocker
+    ):
+        user = django_user_model.objects.create(username="first")
+        PnlBundle.objects.create(user=user, bundle=BUNDLE, address_count=2)
+        mocker.patch(
+            "widgets.inhouse.pnl.views._engine", side_effect=BackendError("down")
+        )
+        request = RequestFactory().post("/")
+        request.user = user
+        response = PnlRemoveView().post(request, BUNDLE)
+        assert response.status_code == 503
+        assert PnlBundle.objects.filter(user=user, bundle=BUNDLE).exists()
+
 
 @pytest.mark.django_db
 class TestPnlViewsReset:

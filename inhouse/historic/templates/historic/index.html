@@ -91,7 +91,7 @@
             {% blocktranslate trimmed %}After you get confirmation that bugs which have affected your data
             have been fixed, click below to start from scratch.{% endblocktranslate %}
           </p>
-          <form id="id-reset" method="get" action="{% url 'historic_reset' bundle %}">
+          <form id="id-reset" method="post" action="{% url 'historic_reset' bundle %}">
             {% csrf_token %}
             <button class="danger" type="submit" name="reset">{% translate "Reset" %}</button>
           </form>

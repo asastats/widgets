@@ -5,10 +5,10 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
 from django.utils.safestring import mark_safe
-from django.utils.translation import gettext_lazy as _, ngettext_lazy
+from django.utils.translation import gettext, gettext_lazy as _, ngettext_lazy
 from django.views.generic.base import RedirectView, TemplateView
 
-from api.client import engine_request
+from api.client import BackendError, engine_request
 from api.widgets import bundle_and_addresses_from_path
 from core.appclient import purchase_hidden, subscriptions_redirect
 from utils.fiat import fiat_for_user
@@ -112,11 +112,12 @@ class HistoricResetView(WidgetAccessMixin, RedirectView):
     :type manifest: :class:`widgethost.manifest.Manifest`
     """
 
+    http_method_names = ["post"]
     permanent = False
     pattern_name = "historic"
     manifest = MANIFEST
 
-    def get(self, request, *args, **kwargs):
+    def post(self, request, *args, **kwargs):
         """Delete the bundle's engine data after the gate, then redirect.
 
         The permission gate runs in ``dispatch`` before this method, so the
@@ -128,13 +129,16 @@ class HistoricResetView(WidgetAccessMixin, RedirectView):
         :type bundle: str
         """
         bundle = args[0]
-        engine_request(
-            "historic:reset",
-            "DELETE",
-            f"/api/v2/historic/{bundle}/",
-            self.manifest.engine_endpoints,
-        )
-        return super().get(request, *args, **kwargs)
+        try:
+            engine_request(
+                "historic:reset",
+                "DELETE",
+                f"/api/v2/historic/{bundle}/",
+                self.manifest.engine_endpoints,
+            )
+        except BackendError:
+            messages.error(request, gettext("Values are unavailable."))
+        return super().post(request, *args, **kwargs)
 
     def get_redirect_url(self, *args, **kwargs):
         """Return URL for bundle historic page."""

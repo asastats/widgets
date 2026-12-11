@@ -3495,3 +3495,32 @@ quotes "무료로", id "Service worker", "Masuk bersih", tr "değeri hesaplanama
 `locale/ru` was created with this script limited to `ru`, so the other catalogues were not rewrapped, and it stays
 untracked until the draft is done (as the second-wave languages did). Plan and glossary:
 asastats_work/translations/STYLE-GUIDE.md Part 6.
+
+## inhouse/alerts, inhouse/pnl, inhouse/swapcore views — malformed requests and a failing engine (2026-12-10)
+
+Found by the frontend's `config/tests/test_malformed_requests.py`; all were 500.
+
+- alerts: subscribe, unsubscribe and the two device endpoints read the body with `text_body`; a body that isn't an
+  object of texts, or a subscription longer than its columns, is 400. The signed webhooks are unchanged.
+- pnl: removing a bundle asks the engine first. Before, the reader's row was deleted and then the engine failed, so
+  the engine kept data nobody could reset. Now a failure answers 503 and keeps the row.
+- swapcore: the assets and holdings panels answer 503 with "Values are unavailable.", which htmx swaps in.
+
+## inhouse/historic/consumers.py — the websocket was open to anybody (2026-12-10)
+
+**Security.** `HistoricView` checks the tier; the websocket it opens checked nothing. A signed-out client could connect
+for any bundle and get the historic data that starts at Asastatser. "Process" also built the engine's path from the
+`bundle` the browser sent, so it could POST to another engine endpoint with our key.
+
+`connect` now applies the page's own gate (`_viewable_addresses`) before anything is read, and `_initiate_update` uses the
+bundle of the socket's URL and its resolved addresses, not the browser's.
+
+Also: `historic_reset`, `pnl_process` and `pnl_asset` no longer answer 500 while the engine is down.
+
+Left for the user: `historic_reset` deletes on GET, and any reader of the tier may reset any bundle's data.
+
+## inhouse/historic — private bundles and the reset (2026-12-10)
+
+The websocket also applies `may_view_bundle`, as the frontend's `WidgetAccessMixin` now does for pages. `historic_reset`
+is POST only, with the form's CSRF token: a GET that deletes can be fired by a link. Any Asastatser who may open a
+bundle can still reset its data, since the data is shared and is processed again on request.

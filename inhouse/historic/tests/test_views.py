@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.exceptions import PermissionDenied
 from django.template.loader import get_template
 
+from api.client import BackendError
 from widgets.inhouse.historic.views import HistoricResetView, HistoricView
 
 
@@ -97,14 +98,14 @@ class TestHistoricViewsHistoricView:
 class TestHistoricViewsHistoricResetView:
     """Testing class for :py:class:`...historic.views.HistoricResetView`."""
 
-    def test_historic_views_historic_reset_view_get(self, mocker):
+    def test_historic_views_historic_reset_view_post(self, mocker):
         view = HistoricResetView()
         view.manifest = mocker.MagicMock(engine_endpoints=["historic:reset"])
         engine = mocker.patch("widgets.inhouse.historic.views.engine_request")
         parent = mocker.patch(
-            "django.views.generic.base.RedirectView.get", return_value="redirect"
+            "django.views.generic.base.RedirectView.post", return_value="redirect"
         )
-        assert view.get(mocker.MagicMock(), "BUNDLE") == "redirect"
+        assert view.post(mocker.MagicMock(), "BUNDLE") == "redirect"
         engine.assert_called_once_with(
             "historic:reset",
             "DELETE",
@@ -112,6 +113,20 @@ class TestHistoricViewsHistoricResetView:
             ["historic:reset"],
         )
         assert parent.called
+
+    def test_historic_views_historic_reset_view_refuses_get(self):
+        assert HistoricResetView.http_method_names == ["post"]
+
+    def test_historic_views_historic_reset_view_survives_a_failing_engine(self, mocker):
+        mocker.patch(
+            "widgets.inhouse.historic.views.engine_request", side_effect=BackendError("")
+        )
+        error = mocker.patch("widgets.inhouse.historic.views.messages.error")
+        mocker.patch(
+            "django.views.generic.base.RedirectView.post", return_value="redirect"
+        )
+        assert HistoricResetView().post(mocker.MagicMock(), "BUNDLE") == "redirect"
+        error.assert_called_once()
 
     def test_historic_views_historic_reset_view_test_func(self, mocker):
         view = HistoricResetView()
