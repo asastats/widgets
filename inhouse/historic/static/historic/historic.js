@@ -243,7 +243,9 @@ function showAssetsError() {
     .removeAttr("aria-busy")
     .html(
       '<div class="assets-loading">' +
-        '<p class="assets-loading-text">Couldn\'t load this timestamp. Please try again.</p>' +
+        '<p class="assets-loading-text">' +
+        gettext("Couldn't load this timestamp. Please try again.") +
+        "</p>" +
         "</div>",
     );
 }

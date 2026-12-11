@@ -225,6 +225,10 @@ msgstr "Ditandatangani. Dikirim sebagai %(txid)s."
 msgid "Loading portfolio for %(when)s"
 msgstr "Memuat portofolio untuk %(when)s"
 
+#: inhouse/historic/static/historic/historic.js:246
+msgid "Couldn't load this timestamp. Please try again."
+msgstr "Data untuk waktu ini tidak bisa dimuat. Coba lagi."
+
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
 msgstr "Memuat portofolio…"

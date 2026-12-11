@@ -234,6 +234,10 @@ msgstr "Firmado. Enviado como %(txid)s."
 msgid "Loading portfolio for %(when)s"
 msgstr "Cargando la cartera de %(when)s"
 
+#: inhouse/historic/static/historic/historic.js:246
+msgid "Couldn't load this timestamp. Please try again."
+msgstr "No se pudieron cargar los datos de este momento. Inténtalo de nuevo."
+
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
 msgstr "Cargando la cartera…"

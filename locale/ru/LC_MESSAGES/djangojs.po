@@ -226,6 +226,10 @@ msgstr "Подписано. Отправлено как %(txid)s."
 msgid "Loading portfolio for %(when)s"
 msgstr "Загрузка портфеля на %(when)s"
 
+#: inhouse/historic/static/historic/historic.js:246
+msgid "Couldn't load this timestamp. Please try again."
+msgstr "Не удалось загрузить данные на этот момент. Попробуй ещё раз."
+
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
 msgstr "Загрузка портфеля…"

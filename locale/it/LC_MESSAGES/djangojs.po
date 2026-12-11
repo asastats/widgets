@@ -229,6 +229,10 @@ msgstr "Firmato. Inviato come %(txid)s."
 msgid "Loading portfolio for %(when)s"
 msgstr "Caricamento del portafoglio per %(when)s"
 
+#: inhouse/historic/static/historic/historic.js:246
+msgid "Couldn't load this timestamp. Please try again."
+msgstr "Non è stato possibile caricare i dati di questo momento. Riprova."
+
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
 msgstr "Caricamento del portafoglio…"

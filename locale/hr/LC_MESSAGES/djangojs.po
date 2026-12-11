@@ -232,6 +232,10 @@ msgstr "Potpisano. Poslano kao %(txid)s."
 msgid "Loading portfolio for %(when)s"
 msgstr "Učitava se portfelj za %(when)s"
 
+#: inhouse/historic/static/historic/historic.js:246
+msgid "Couldn't load this timestamp. Please try again."
+msgstr "Podatke za ovaj trenutak nije bilo moguće učitati. Pokušaj ponovno."
+
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
 msgstr "Učitava se portfelj…"

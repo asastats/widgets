@@ -124,7 +124,10 @@ describe("nftgroups.js", () => {
     expect(G.state().groups[0].items).toHaveLength(3);
     G.state().groups.push({ name: "Big", items: new Array(G.LIMITS.items - 4).fill({ c: "q", id: 1 }) });
     expect(G.addItem("C", { c: "w", all: true })).toBe("");
-    expect(G.removeItem("C", 1, "w", [1, 2, 3])).toContain("grouped NFTs");
+    const english = global.gettext;
+    global.gettext = (msgid) => "hr: " + msgid;
+    expect(G.removeItem("C", 1, "w", [1, 2, 3])).toBe("hr: A page can hold " + G.LIMITS.items + " grouped NFTs.");
+    global.gettext = english;
     expect(G.state().groups[2].items).toEqual([{ c: "w", all: true }]);
   });
 

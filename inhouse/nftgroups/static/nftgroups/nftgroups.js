@@ -200,7 +200,7 @@
         });
       }
       if (itemCount() - group.items.length + items.length > LIMITS.items) {
-        refused = "A page can hold " + LIMITS.items + " grouped NFTs.";
+        refused = interpolate(gettext("A page can hold %(count)s grouped NFTs."), { count: LIMITS.items }, true);
         return;
       }
       group.items = items;

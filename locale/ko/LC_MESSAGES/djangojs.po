@@ -221,6 +221,10 @@ msgstr "서명했어요. 트랜잭션을 제출했어요: %(txid)s."
 msgid "Loading portfolio for %(when)s"
 msgstr "%(when)s 포트폴리오 불러오는 중"
 
+#: inhouse/historic/static/historic/historic.js:246
+msgid "Couldn't load this timestamp. Please try again."
+msgstr "이 시점의 데이터를 불러오지 못했어요. 다시 시도해 주세요."
+
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
 msgstr "포트폴리오 불러오는 중…"

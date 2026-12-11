@@ -230,6 +230,10 @@ msgstr "Signiert. Übermittelt als %(txid)s."
 msgid "Loading portfolio for %(when)s"
 msgstr "Portfolio für %(when)s wird geladen"
 
+#: inhouse/historic/static/historic/historic.js:246
+msgid "Couldn't load this timestamp. Please try again."
+msgstr "Die Daten zu diesem Zeitpunkt konnten nicht geladen werden. Versuch es erneut."
+
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
 msgstr "Portfolio wird geladen…"

@@ -3552,3 +3552,9 @@ Reported by the user in Croatian with EUR: every figure of a snapshot read "NaN 
   (`consumers._snapshot_date`). The candles followed the browser's language; Luxon's default locale is the page's now.
   English is as it was.
 - `cur` and `dec6` wrote "en-US" figures on every language's page; they use the site's `numbers.js`.
+
+## inhouse/historic, inhouse/nftgroups - two texts left in English (2026-12-11)
+
+"Couldn't load this timestamp. Please try again." and, when taking an NFT out of a group would pass the page's limit,
+"A page can hold ... grouped NFTs." were not marked for translation. The second uses the string `addItem` already had;
+the first is new in all 15 catalogues, added by hand without makemessages, and not yet read by native readers.

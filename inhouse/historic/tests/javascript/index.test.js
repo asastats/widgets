@@ -316,6 +316,14 @@ describe("SECTION: Assets loading state", () => {
     expect(assets.innerHTML).toBe("");
     expect(document.getElementById("tupdate").hidden).toBe(false);
   });
+  it("showAssetsError speaks the reader's language", () => {
+    const english = global.gettext;
+    global.gettext = (msgid) => "hr: " + msgid;
+    historic.showAssetsError();
+    global.gettext = english;
+    expect($("#id-assets").text()).toBe("hr: Couldn't load this timestamp. Please try again.");
+  });
+
   it("showAssetsError shows a retryable message", () => {
     historic.submitShow(3, "ALGO", null);
     historic.showAssetsError();

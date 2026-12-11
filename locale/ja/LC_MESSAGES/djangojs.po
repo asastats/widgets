@@ -222,6 +222,10 @@ msgstr "署名しました。%(txid)s として送信しました。"
 msgid "Loading portfolio for %(when)s"
 msgstr "%(when)s のポートフォリオを読み込み中"
 
+#: inhouse/historic/static/historic/historic.js:246
+msgid "Couldn't load this timestamp. Please try again."
+msgstr "この時点のデータを読み込めませんでした。もう一度お試しください。"
+
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
 msgstr "ポートフォリオを読み込み中…"

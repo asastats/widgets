@@ -225,6 +225,10 @@ msgstr "İmzalandı. %(txid)s olarak gönderildi."
 msgid "Loading portfolio for %(when)s"
 msgstr "%(when)s için portföy yükleniyor"
 
+#: inhouse/historic/static/historic/historic.js:246
+msgid "Couldn't load this timestamp. Please try again."
+msgstr "Bu zamana ait veriler yüklenemedi. Tekrar dene."
+
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
 msgstr "Portföy yükleniyor…"

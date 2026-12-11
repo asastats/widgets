@@ -220,6 +220,10 @@ msgstr "已签名。交易已提交：%(txid)s。"
 msgid "Loading portfolio for %(when)s"
 msgstr "正在加载 %(when)s 的投资组合"
 
+#: inhouse/historic/static/historic/historic.js:246
+msgid "Couldn't load this timestamp. Please try again."
+msgstr "无法加载该时间点的数据。请重试。"
+
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
 msgstr "正在加载投资组合…"
