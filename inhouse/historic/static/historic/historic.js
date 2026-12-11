@@ -86,6 +86,7 @@ function mainHistoric() {
   $(".totalnonft").find("input[type=checkbox]").on("change", toggleTotalNoNft);
   $("#id-reset").on("click", openModalConfirmReset);
   $("#id_confirm").on("click", resetData);
+  $("#id_cclose").on("click", closeModalConfirmReset);
 }
 
 /**
@@ -561,17 +562,18 @@ function fiat() {
  * @param {String} code
  * @returns {String}
  */
-function currencyLabel(code) {
+function axisLabel(code) {
   return fiat().isFiatSide(code) ? fiat().code() : "ALGO";
 }
 
 /**
  * Return the shown snapshot's fiat: its code and its rate from USD on that date.
  * The rate is the snapshot's own (`data-snapshot-rate`), not today's; USD without it.
+ * Not named `snapshotFiat`: consolidated.js, on the same page, has its own.
  * @param {Element} elem the snapshot's `.pricetip`
  * @returns {{code: String, rate: Number}}
  */
-function snapshotFiat(elem) {
+function historicFiat(elem) {
   var code = fiat().code();
   var rate = parseFloat(elem.dataset.snapshotRate);
   if (code === "USD" || !(rate > 0)) return { code: "USD", rate: 1 };
@@ -596,7 +598,7 @@ function axisTitle() {
   } catch (e) {
     // Private mode or storage blocked. ALGO is what the engine sent.
   }
-  return { display: true, text: currencyLabel(code) };
+  return { display: true, text: axisLabel(code) };
 }
 
 /**
@@ -613,7 +615,7 @@ function setAxisTitle(chart, code) {
   if (!chart || !chart.options || !chart.options.scales) return;
   var y = chart.options.scales.y;
   if (!y) return;
-  y.title = { display: true, text: currencyLabel(code) };
+  y.title = { display: true, text: axisLabel(code) };
 }
 
 /**
@@ -703,7 +705,7 @@ function setCurrency(code) {
   var price = elem.dataset.price;
   var pricealgo = elem.dataset.pricealgo;
   var total = elem.dataset.total;
-  var shown = snapshotFiat(elem);
+  var shown = historicFiat(elem);
   if (fiat().isFiatSide(code)) {
     $(".pricetip").each(function () {
       setHistoricTip(this, cur(total * price) + " ALGO (" + dec6(price / shown.rate) + " ALGO/" + shown.code + ")");
@@ -887,6 +889,16 @@ function openModalConfirmReset(event) {
   var modal = document.querySelector("#id_modalconfirm");
   if (modal && modal.showModal)
     modal.showModal();
+}
+
+/**
+ * Close the reset's confirmation dialog.
+ * @function closeModalConfirmReset
+ *
+ */
+function closeModalConfirmReset() {
+  var modal = document.querySelector("#id_modalconfirm");
+  if (modal && modal.close) modal.close();
 }
 
 /**
@@ -1560,8 +1572,8 @@ if (typeof exports !== "undefined") {
     setCurrency,
     toggleCurrency,
     fiat,
-    currencyLabel,
-    snapshotFiat,
+    axisLabel,
+    historicFiat,
     chartInCurrency,
     chartsInCurrency,
     currentCurrency,

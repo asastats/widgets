@@ -1324,6 +1324,7 @@ describe("SECTION: Helper functions", () => {
     document.body.innerHTML = `
       <button id="id-reset"></button>
       <button id="id_confirm"></button>
+      <button id="id_cclose"></button>
       <p id="id_pconfirm"></p>
       <dialog id="id_modalconfirm"></dialog>
       <form id="id-reset-form"></form>
@@ -1349,6 +1350,14 @@ describe("SECTION: Helper functions", () => {
 
     delete dialog.showModal;
     expect(function () { $("#id-reset").trigger("click"); }).not.toThrow();
+
+    dialog.close = jest.fn();
+    $("#id_cclose").trigger("click");
+    expect(dialog.close).toHaveBeenCalled();
+    delete dialog.close;
+    expect(function () { $("#id_cclose").trigger("click"); }).not.toThrow();
+    dialog.remove();
+    expect(function () { $("#id_cclose").trigger("click"); }).not.toThrow();
   });
 });
 
@@ -1771,7 +1780,7 @@ describe("a reader whose fiat is EUR", () => {
     historic.setCurrency("EUR");
 
     expect(price.innerHTML).toBe("100.00 USD");
-    expect(historic.snapshotFiat(price)).toEqual({ code: "USD", rate: 1 });
+    expect(historic.historicFiat(price)).toEqual({ code: "USD", rate: 1 });
   });
 
   it("stores the reader's fiat when switched on", () => {
@@ -1786,8 +1795,8 @@ describe("a reader whose fiat is EUR", () => {
 
   it("labels the axes with the reader's fiat", () => {
     page();
-    expect(historic.currencyLabel("USD")).toBe("EUR");
-    expect(historic.currencyLabel("ALGO")).toBe("ALGO");
+    expect(historic.axisLabel("USD")).toBe("EUR");
+    expect(historic.axisLabel("ALGO")).toBe("ALGO");
   });
 
   it("converts each bar at its own rate and each candle price at its own time", () => {
@@ -1863,7 +1872,7 @@ describe("a host without fiat.js", () => {
     expect(fallback.isFiatSide("USD")).toBe(true);
     expect(fallback.isFiatSide("ALGO")).toBe(false);
     expect(fallback.isFiatSide(null)).toBe(false);
-    expect(historic.currencyLabel("USD")).toBe("USD");
+    expect(historic.axisLabel("USD")).toBe("USD");
   });
 });
 

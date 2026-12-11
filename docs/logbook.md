@@ -3524,3 +3524,14 @@ Left for the user: `historic_reset` deletes on GET, and any reader of the tier m
 The websocket also applies `may_view_bundle`, as the frontend's `WidgetAccessMixin` now does for pages. `historic_reset`
 is POST only, with the form's CSRF token: a GET that deletes can be fired by a link. Any Asastatser who may open a
 bundle can still reset its data, since the data is shared and is processed again on request.
+
+## inhouse/historic/static/historic/historic.js — every snapshot stopped half-loaded (2026-12-11)
+
+Found by the frontend's new `functional_tests/test_historic_widget.py`. Since 2026-10-15 (`3aceb88` here and the
+frontend's `606a45bf`) both this file and `consolidated.js`, on the same page, declared `snapshotFiat` and
+`currencyLabel`. This file loads last, so its `snapshotFiat(elem)` took over, and `consolidated.js`, which calls it
+with no argument, threw. `resetHistoric` died there on every snapshot: the currency switch and filter for it, the
+copy buttons, the large NFT images and the scroll to the clicked asset never ran. Here they are now `historicFiat`
+and `axisLabel`. The unit tests load each file alone, so they could not see it.
+
+Also: the reset dialog's Close button did nothing (`emails.js` binds it on its own page only).
