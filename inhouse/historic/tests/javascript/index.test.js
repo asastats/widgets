@@ -1912,3 +1912,91 @@ describe("phone-width charts", () => {
     expect(global.Chart.mock.calls[1][1].options.aspectRatio).toBe(2);
   });
 });
+
+describe("dates and figures in the page's language", () => {
+  const STAMP = 1721779200; // 2024-07-24 00:00 UTC
+  const root = document.documentElement;
+  let browser;
+
+  const charts = (labels, timestamps) => ({
+    bars: { data: { labels: labels, datasets: [] }, xmin: 0, xmax: 1 },
+    candles: {},
+    timestamps: timestamps,
+  });
+  const labelled = (label) =>
+    historic.withLocalDates(charts([label], [STAMP])).bars.data.labels[0];
+
+  beforeEach(() => {
+    browser = jest.spyOn(navigator, "language", "get").mockReturnValue("en-GB");
+    root.setAttribute("lang", "hr");
+  });
+  afterEach(() => {
+    browser.mockRestore();
+    root.removeAttribute("lang");
+    delete global.luxon;
+    delete global.Numbers;
+  });
+
+  it("the page's language wins over the browser's", () => {
+    expect(historic.pageLocale()).toBe("hr");
+    root.setAttribute("lang", "en");
+    browser.mockReturnValue("de");
+    expect(historic.pageLocale()).toBe("en");
+  });
+  it("an English page keeps the reader's own English", () => {
+    root.setAttribute("lang", "en");
+    expect(historic.pageLocale()).toBe("en-GB");
+  });
+  it("is English where neither says", () => {
+    root.removeAttribute("lang");
+    browser.mockReturnValue("");
+    expect(historic.pageLocale()).toBe("en");
+  });
+
+  it.each([
+    ["hr", "Jul 2024", "srp 2024."],
+    ["de", "Jul 2024", "Juli 2024"],
+    ["ja", "Jul 2024", "2024年7月"],
+    ["de", "7/24/2024", "24.7.2024"],
+    ["de", "7/24/24 00:00", "24.7.24, 00:00"],
+    ["de", "7/24 00:00:00", "24.7., 00:00:00"],
+    ["hr", "2024-07-24", "2024-07-24"],
+  ])("in %s %s reads %s", (lang, label, expected) => {
+    root.setAttribute("lang", lang);
+    expect(labelled(label)).toBe(expected);
+  });
+  it("the payload it was given is not changed", () => {
+    const source = charts(["Jul 2024"], [STAMP]);
+    historic.withLocalDates(source);
+    expect(source.bars.data.labels).toEqual(["Jul 2024"]);
+  });
+  it.each([
+    ["without timestamps", charts(["Jul 2024"])],
+    ["with another number of timestamps", charts(["Jul 2024"], [])],
+    ["without labels", { bars: { data: {} }, timestamps: [STAMP] }],
+    ["without bars' data", { bars: {}, timestamps: [STAMP] }],
+    ["without bars", { timestamps: [STAMP] }],
+  ])("is left alone %s", (_, source) => {
+    expect(historic.withLocalDates(source)).toBe(source);
+  });
+  it("is left alone in English", () => {
+    root.setAttribute("lang", "en");
+    const source = charts(["Jul 2024"], [STAMP]);
+    expect(historic.withLocalDates(source)).toBe(source);
+  });
+
+  it("the candles' dates follow the page", () => {
+    global.luxon = { Settings: {} };
+    historic.mainHistoric();
+    expect(global.luxon.Settings.defaultLocale).toBe("hr");
+  });
+  it("figures are the site's numbers", () => {
+    global.Numbers = { format: jest.fn(() => "4,65") };
+    expect(historic.cur("4.65")).toBe("4,65");
+    expect(global.Numbers.format).toHaveBeenCalledWith(4.65, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    expect(historic.dec6("4.65")).toBe("4,65");
+  });
+});

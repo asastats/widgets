@@ -241,13 +241,13 @@
   {% endcomment %}
   <h2 class="historic-total">
     <span class="sr-only">{% translate "Total value:" %}</span>
-    <span class="pricetip htip" tabindex="0" aria-describedby="id-total-tip" data-price={{ data.total.priceusdc }} data-pricealgo={{ data.total.pricealgo }} data-total={{ data.total.totalusdc }} data-totalwnft={{ data.total.total }} data-totalnft={{ data.total.nft }} data-snapshot-rate="{{ snapshot_fiat.rate|default:1|unlocalize }}" data-tip='{% fiat_figure data.total.totalusdc snapshot_fiat "2g" %} {{ snapshot_fiat.code|default:"USD" }} ({% fiat_figure data.total.pricealgo snapshot_fiat "2g" %} {{ snapshot_fiat.code|default:"USD" }}/ALGO)'>{{ data.total.total|floatformat:"2g" }} ALGO</span>
+    <span class="pricetip htip" tabindex="0" aria-describedby="id-total-tip" data-price="{{ data.total.priceusdc|unlocalize }}" data-pricealgo="{{ data.total.pricealgo|unlocalize }}" data-total="{{ data.total.totalusdc|unlocalize }}" data-totalwnft="{{ data.total.total|unlocalize }}" data-totalnft="{{ data.total.nft|unlocalize }}" data-snapshot-rate="{{ snapshot_fiat.rate|default:1|unlocalize }}" data-tip='{% fiat_figure data.total.totalusdc snapshot_fiat "2g" %} {{ snapshot_fiat.code|default:"USD" }} ({% fiat_figure data.total.pricealgo snapshot_fiat "2g" %} {{ snapshot_fiat.code|default:"USD" }}/ALGO)'>{{ data.total.total|floatformat:"2g" }} ALGO</span>
     <span id="id-total-tip" class="sr-only">{% fiat_figure data.total.totalusdc snapshot_fiat "2g" %} {{ snapshot_fiat.code|default:"USD" }} ({% fiat_figure data.total.pricealgo snapshot_fiat "2g" %} {{ snapshot_fiat.code|default:"USD" }}/ALGO)</span>
   </h2>
 
   <div class="consolidated">
     <details id="id-cons" open>
-        <summary id="id-cons-header" class="item-header consolidated" data-balance={{ consolidated.balance }} data-staked={{ consolidated.staked }} data-liquidity={{ consolidated.liquidity }} data-defi={{ consolidated.defi }}>
+        <summary id="id-cons-header" class="item-header consolidated" data-balance="{{ consolidated.balance|unlocalize }}" data-staked="{{ consolidated.staked|unlocalize }}" data-liquidity="{{ consolidated.liquidity|unlocalize }}" data-defi="{{ consolidated.defi|unlocalize }}">
           <div class="cons-grid">
             <div class="cons">
               <span class="cons-text">{% translate "Balance" %}</span>

@@ -57,6 +57,8 @@ window.onload = initHistoric;
  */
 function mainHistoric() {
   $(".historic-progress").prop("hidden", false);
+  // The candles' dates, which Luxon writes in the browser's language otherwise.
+  if (typeof luxon !== "undefined") luxon.Settings.defaultLocale = pageLocale();
   // Nothing to construct: the disclosures are native <details>, the
   // confirmation is a native <dialog>, and the tabs follow the same shape as
   // the login dialog's (static/js/authmodal.js) -- anchors carrying
@@ -619,16 +621,30 @@ function setAxisTitle(chart, code) {
 }
 
 /**
+ * Return the number in the reader's format; numbers.js is the site's, and absent in jest.
+ * @function figure
+ *
+ * @param {Number|String} num
+ * @param {object} options Intl.NumberFormat options
+ *
+ * @returns {String}
+ *
+ */
+function figure(num, options) {
+  var value = parseFloat(num);
+  return typeof Numbers !== "undefined"
+    ? Numbers.format(value, options)
+    : value.toLocaleString("en-US", options);
+}
+
+/**
  * Shows provided number as currency
  *
  * @param {jQuery} num
  *
  */
 function cur(num) {
-  return parseFloat(num).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+  return figure(num, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 /**
@@ -638,10 +654,7 @@ function cur(num) {
  *
  */
 function dec6(num) {
-  return parseFloat(num).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 6,
-  });
+  return figure(num, { minimumFractionDigits: 2, maximumFractionDigits: 6 });
 }
 
 /**
@@ -1118,8 +1131,8 @@ function populateCandlesChart(chartData) {
  *
  */
 function populateCharts(chartsData) {
-  chartsSource = chartsData;
-  var charts = chartsInCurrency(chartsData, currentCurrency(), currentPrice());
+  chartsSource = withLocalDates(chartsData);
+  var charts = chartsInCurrency(chartsSource, currentCurrency(), currentPrice());
 
   if (typeof chartBars !== "undefined") {
     suppressZoom = true;
@@ -1130,6 +1143,66 @@ function populateCharts(chartsData) {
     populateBarsChart(charts.bars);
     populateCandlesChart(charts.candles);
   }
+}
+
+/**
+ * Return the language dates are written in: the page's, or the reader's own English.
+ * @function pageLocale
+ *
+ * @returns {String} language tag, as Intl takes it
+ *
+ */
+function pageLocale() {
+  var lang = document.documentElement.getAttribute("lang") || "en";
+  var own = navigator.language || "en";
+  return /^en\b/.test(lang) && /^en\b/.test(own) ? own : lang;
+}
+
+// The engine's English labels (`DATE_FORMATS_FOR_TIMESTAMPS_INTERVAL` in its
+// historic/constants.py), and what the same date shows in another language.
+var BAR_LABELS = [
+  [/^[A-Z][a-z]{2} \d{4}$/, { month: "short", year: "numeric" }],
+  [/^\d+\/\d+\/\d{4}$/, { day: "numeric", month: "numeric", year: "numeric" }],
+  [
+    /^\d+\/\d+\/\d{2} \d+:\d+$/,
+    { day: "numeric", month: "numeric", year: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" },
+  ],
+  [
+    /^\d+\/\d+ \d+:\d+:\d+$/,
+    { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" },
+  ],
+];
+
+/**
+ * Return the charts' data with the bars' labels in the page's language.
+ * @function withLocalDates
+ *
+ * @param {object} chartsData charts payload as the consumer sent it
+ *
+ * @returns {object} a copy, or the same object where nothing changes
+ *
+ */
+function withLocalDates(chartsData) {
+  var stamps = chartsData.timestamps;
+  var data = chartsData.bars && chartsData.bars.data;
+  var labels = data && data.labels;
+  var locale = pageLocale();
+  if (/^en\b/.test(locale) || !stamps || !labels) return chartsData;
+  if (stamps.length !== labels.length) return chartsData;
+
+  var local = labels.map(function (label, index) {
+    var known = BAR_LABELS.find(function (each) {
+      return each[0].test(label);
+    });
+    if (!known) return label;
+    var options = Object.assign({ timeZone: "UTC" }, known[1]);
+    return new Intl.DateTimeFormat(locale, options).format(stamps[index] * 1000);
+  });
+  return Object.assign({}, chartsData, {
+    bars: Object.assign({}, chartsData.bars, {
+      data: Object.assign({}, data, { labels: local }),
+    }),
+  });
 }
 
 /**
@@ -1573,6 +1646,8 @@ if (typeof exports !== "undefined") {
     toggleCurrency,
     fiat,
     axisLabel,
+    pageLocale,
+    withLocalDates,
     historicFiat,
     chartInCurrency,
     chartsInCurrency,

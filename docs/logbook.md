@@ -3535,3 +3535,20 @@ copy buttons, the large NFT images and the scroll to the clicked asset never ran
 and `axisLabel`. The unit tests load each file alone, so they could not see it.
 
 Also: the reset dialog's Close button did nothing (`emails.js` binds it on its own page only).
+
+## inhouse/historic - NaN figures and English dates outside English (2026-12-11)
+
+Reported by the user in Croatian with EUR: every figure of a snapshot read "NaN EUR".
+
+- **NaN**: the scaffold's `.pricetip` gave the script its prices as `{{ data.total.priceusdc }}`, which a language with a
+  decimal comma writes `5,25`. All of them but English, Chinese, Japanese and Korean. The attributes are `unlocalize`d and quoted now, the
+  consolidated totals' too. The address pages already did this. It had been so since the languages came, but until
+  `f8f40d1` `resetHistoric` died before rewriting the figures, so it showed only after the switch was pressed. The
+  functional test ran in English alone.
+- **Dates**: the engine writes the bars' labels and the snapshot's date in English ("Jul 2024", "7/24/2024"). The
+  consumer now sends `extended_timestamps` with the charts, one per label, and `historic.js:withLocalDates` writes the
+  labels with Intl in the page's language, in the engine's UTC. A label of a form it doesn't know, or a count that
+  differs, is left alone: a new engine format needs a row in `BAR_LABELS`. The snapshot's date is Django's
+  (`consumers._snapshot_date`). The candles followed the browser's language; Luxon's default locale is the page's now.
+  English is as it was.
+- `cur` and `dec6` wrote "en-US" figures on every language's page; they use the site's `numbers.js`.

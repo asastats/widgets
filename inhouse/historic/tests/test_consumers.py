@@ -1,11 +1,12 @@
 """Testing module for :py:mod:`widgets.inhouse.historic.consumers` module."""
 
 import json
+import re
 
 import pytest
 from asgiref.sync import async_to_sync
 from django.conf import settings
-from django.template.loader import get_template
+from django.template.loader import get_template, render_to_string
 from django.utils import translation
 from rest_framework.exceptions import ValidationError as ApiValidationError
 
@@ -13,6 +14,7 @@ from widgets.inhouse.historic.consumers import (
     HistoricConsumer,
     _preferred_explorer_for_user,
     _restore_event_phase_keys,
+    _snapshot_date,
     _snapshot_fiat,
     _trigger_id,
     _viewable_addresses,
@@ -153,7 +155,9 @@ class TestHistoricConsumersProcessForPeriod:
         async_to_sync(consumer._process_for_period)((1, 2))
         consumer.view.record_timestamps.assert_called_once_with([1, 2, 3])
         consumer.send.assert_awaited_once_with(
-            text_data=json.dumps({"type": "update_charts", "data": {"bar": 1}})
+            text_data=json.dumps(
+                {"type": "update_charts", "data": {"bar": 1, "timestamps": [1, 2, 3]}}
+            )
         )
 
     def test_historic_consumers_process_for_period_resets_on_initial(self, mocker):
@@ -595,6 +599,42 @@ class TestHistoricConsumersFramesSwapOutOfBand:
             context={"address": "A1"}
         )
         assert '<div id="id-A1-content" hx-swap-oob="true">' in html
+
+    @pytest.mark.parametrize("language", ["en", "hr", "fr", "de", "pl"])
+    def test_historic_consumers_scaffold_gives_the_script_plain_numbers(self, language):
+        total = {"priceusdc": 5.25, "pricealgo": 0.19, "totalusdc": 1234.5}
+        total.update({"total": 6481.125, "nft": 0.5})
+        names = ("balance", "staked", "liquidity", "defi")
+        context = {
+            "data": {"total": total},
+            "consolidated": dict.fromkeys(names, 1234.5),
+            "distchart": {},
+            "snapshot_fiat": {"code": "EUR", "rate": 0.92},
+        }
+        with translation.override(language):
+            html = render_to_string("historic/assets.html#scaffold", context)
+        found = dict(re.findall(r"data-(\w+)=[\"']?([^\"' >]*)", html))
+        shown = {name: float(found[name]) for name in (*names, "price", "pricealgo")}
+        assert shown == {**dict.fromkeys(names, 1234.5), "price": 5.25, "pricealgo": 0.19}
+        assert float(found["total"]) == 1234.5
+        assert float(found["totalwnft"]) == 6481.125
+        assert float(found["totalnft"]) == 0.5
+
+    @pytest.mark.parametrize(
+        "language,date",
+        [
+            ("en", "15 Nov 2023 22:13:20"),
+            ("hr", "15. studenoga 2023. 22:13:20"),
+            ("de", "15. November 2023 22:13:20"),
+            ("ja", "2023年11月15日 22:13:20"),
+        ],
+    )
+    def test_historic_consumers_snapshot_date_in_the_readers_language(
+        self, language, date
+    ):
+        data = {"timestamp": 1_700_086_400, "date": "15 Nov 2023 22:13:20"}
+        with translation.override(language):
+            assert _snapshot_date(data) == date
 
     def test_historic_consumers_scaffold_frame_is_out_of_band(self):
         source = get_template("historic/assets.html").template.source

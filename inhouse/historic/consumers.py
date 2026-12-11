@@ -1,6 +1,7 @@
 """Module containing historic widget's websocket consumers."""
 
 import json
+from datetime import UTC, datetime
 
 from asgiref.sync import sync_to_async
 from channels.db import database_sync_to_async
@@ -8,7 +9,7 @@ from channels.generic.websocket import AsyncWebsocketConsumer
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.template.loader import get_template, render_to_string
-from django.utils import translation
+from django.utils import formats, translation
 from rest_framework.exceptions import ValidationError as ApiValidationError
 
 from api.client import engine_request
@@ -123,6 +124,23 @@ def _viewable_addresses(user, bundle):
     )
     allowed = allowed and may_view_bundle(user, addresses)
     return addresses if addresses and allowed else ""
+
+
+def _snapshot_date(data):
+    """Return a snapshot's date and time, UTC, in the active language's format.
+
+    English keeps the engine's own text, and so does an answer without a timestamp.
+
+    :param data: engine's answer for the snapshot
+    :type data: dict
+    :return: str
+    """
+    timestamp = data.get("timestamp")
+    if timestamp is None or (translation.get_language() or "en").startswith("en"):
+        return data.get("date")
+
+    moment = datetime.fromtimestamp(timestamp, UTC)
+    return f"{formats.date_format(moment, 'DATE_FORMAT')} {moment:%H:%M:%S}"
 
 
 class HistoricConsumer(AsyncWebsocketConsumer):
@@ -331,8 +349,10 @@ class HistoricConsumer(AsyncWebsocketConsumer):
         if period is None:
             self.view.reset_current_range()
 
+        # the bars' labels are English; historic.js writes them from the timestamps
+        charts_data = {**data["charts_data"], "timestamps": data["extended_timestamps"]}
         await self.send(
-            text_data=json.dumps({"type": "update_charts", "data": data["charts_data"]})
+            text_data=json.dumps({"type": "update_charts", "data": charts_data})
         )
         await self.channel_layer.group_send(
             self.bundle_group_name,
@@ -396,6 +416,7 @@ class HistoricConsumer(AsyncWebsocketConsumer):
             **data,
             "data": assets_data,
             **consolidated,
+            "date": _snapshot_date(data),
             "label": message.get("label"),
             "base_cdn_url": settings.BASE_CDN_URL,
             "preferred_explorer": preferred_explorer,
