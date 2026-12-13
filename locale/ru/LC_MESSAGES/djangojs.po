@@ -120,7 +120,7 @@ msgstr "Неизвестное приложение"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1453
 msgid "You recover"
-msgstr "Ты вернёшь"
+msgstr "Вы вернёте"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1454
 msgid "Network fees"
@@ -175,14 +175,14 @@ msgstr "Подпись %(current)s из %(total)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1735
 msgid "Reading your holdings…"
-msgstr "Считывание твоих активов…"
+msgstr "Считывание ваших активов…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1799
 msgid ""
 "Your holdings could not be checked against this address's portfolio, so only "
 "empty holdings are offered - nothing that still holds a balance will be "
 "touched. %(reason)s"
-msgstr "Не удалось сверить твои активы с портфелем этого адреса, поэтому предлагаются только пустые позиции — ничего, на чём ещё есть баланс, не будет затронуто. %(reason)s"
+msgstr "Не удалось сверить ваши активы с портфолио этого адреса, поэтому предлагаются только пустые позиции — ничего, на чём ещё есть баланс, не будет затронуто. %(reason)s"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:1809
 msgid ""
@@ -212,11 +212,11 @@ msgstr "Opt-in приложений"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2018
 msgid "Connect your wallet to sign this group."
-msgstr "Подключи кошелёк, чтобы подписать эту группу."
+msgstr "Подключите кошелёк, чтобы подписать эту группу."
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2025
 msgid "Check your wallet…"
-msgstr "Проверь кошелёк…"
+msgstr "Проверьте кошелёк…"
 
 #: inhouse/dustsweep/static/dustsweep/dustsweep.js:2035
 msgid "Signed. Submitted as %(txid)s."
@@ -224,19 +224,19 @@ msgstr "Подписано. Отправлено как %(txid)s."
 
 #: inhouse/historic/static/historic/historic.js:218
 msgid "Loading portfolio for %(when)s"
-msgstr "Загрузка портфеля на %(when)s"
+msgstr "Загрузка портфолио на %(when)s"
 
 #: inhouse/historic/static/historic/historic.js:246
 msgid "Couldn't load this timestamp. Please try again."
-msgstr "Не удалось загрузить данные на этот момент. Попробуй ещё раз."
+msgstr "Не удалось загрузить данные на этот момент. Попробуйте ещё раз."
 
 #: inhouse/historic/static/historic/historic.js:219
 msgid "Loading portfolio…"
-msgstr "Загрузка портфеля…"
+msgstr "Загрузка портфолио…"
 
 #: inhouse/historic/static/historic/historic.js:882
 msgid "Are you sure you want to delete all the existing data?"
-msgstr "Ты действительно хочешь удалить все существующие данные?"
+msgstr "Вы действительно хотите удалить все существующие данные?"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:412
 msgid "%(count)s new"
@@ -249,7 +249,7 @@ msgstr "Обновлять эту страницу в реальном врем�
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:528
 msgid ""
 "Reload this page about once a minute, waiting for a pause if you are reading"
-msgstr "Обновлять эту страницу примерно раз в минуту, дожидаясь паузы, если ты читаешь"
+msgstr "Обновлять эту страницу примерно раз в минуту, дожидаясь паузы, если вы читаете"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:611
 msgid "%(time)s left"
@@ -317,7 +317,7 @@ msgstr "Убрать из группы"
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:286
 msgid "This group could not be loaded. Close and open it again to retry."
-msgstr "Не удалось загрузить эту группу. Закрой и открой её снова, чтобы повторить попытку."
+msgstr "Не удалось загрузить эту группу. Закройте и откройте её снова, чтобы повторить попытку."
 
 #: inhouse/nftgroups/static/nftgroups/nftgroups.js:309
 msgid "My groups"
@@ -349,7 +349,7 @@ msgstr "Поиск лучшего маршрута"
 
 #: inhouse/swapcore/static/swap/swap.js:894
 msgid "No route available for this swap. Try a different amount or asset."
-msgstr "Для этого обмена нет доступного маршрута. Попробуй другую сумму или токен."
+msgstr "Для этого обмена нет доступного маршрута. Попробуйте другую сумму или токен."
 
 #: inhouse/swapcore/static/swap/swap.js:898
 msgid "No route available"
@@ -373,7 +373,7 @@ msgstr "Недостаточно, чтобы покрыть это"
 
 #: inhouse/swapcore/static/swap/swap.js:940
 msgid "Connect the wallet for this address to swap."
-msgstr "Подключи кошелёк этого адреса, чтобы обменивать."
+msgstr "Подключите кошелёк этого адреса, чтобы обменивать."
 
 #: inhouse/swapcore/static/swap/swap.js:950
 msgid "Re-checking balance…"
@@ -398,7 +398,7 @@ msgstr "Ожидание подписи…"
 #: inhouse/swapcore/static/swap/swap.js:1019
 #: inhouse/swapcore/static/swap/swap.js:1033
 msgid "Check your wallet"
-msgstr "Проверь кошелёк"
+msgstr "Проверьте кошелёк"
 
 #: inhouse/swapcore/static/swap/swap.js:984
 msgid "Building transaction…"
@@ -462,19 +462,19 @@ msgstr[3] "Лучший маршрут через %(count)s площадки"
 
 #: inhouse/swapcore/static/swap/swap.js:1275
 msgid "Need up to %(need)s but you have %(have)s."
-msgstr "Нужно до %(need)s, а у тебя %(have)s."
+msgstr "Нужно до %(need)s, а у вас %(have)s."
 
 #: inhouse/swapcore/static/swap/swap.js:1276
 msgid "You only have %(have)s (tried to sell %(need)s)."
-msgstr "У тебя только %(have)s (попытка продать %(need)s)."
+msgstr "У вас только %(have)s (попытка продать %(need)s)."
 
 #: inhouse/swapcore/static/swap/swap.js:1343
 msgid "Select a token"
-msgstr "Выбери токен"
+msgstr "Выберите токен"
 
 #: inhouse/swapcore/static/swap/swap.js:1344
 msgid "Enter an amount"
-msgstr "Введи сумму"
+msgstr "Введите сумму"
 
 #: inhouse/swapcore/static/swap/swap.js:1345
 msgid "Opt in and swap"
@@ -496,7 +496,7 @@ msgstr "токен"
 
 #: inhouse/swapcore/static/swap/swap.js:1630
 msgid "Buying %(unit)s (#%(id)s) — type to change"
-msgstr "Покупка %(unit)s (#%(id)s) — начни вводить, чтобы изменить"
+msgstr "Покупка %(unit)s (#%(id)s) — начните вводить, чтобы изменить"
 
 #: inhouse/swapcore/static/swap/swap.js:1661
 #: inhouse/swapcore/static/swap/swap.js:2015
@@ -509,7 +509,7 @@ msgstr "Обмен отправлен: "
 
 #: inhouse/swapcore/static/swap/swap.js:1804
 msgid "Connect wallet to swap"
-msgstr "Подключи кошелёк, чтобы обменивать"
+msgstr "Подключите кошелёк, чтобы обменивать"
 
 #: inhouse/swapcore/static/swap/swap.js:1823
 msgid "Select"
@@ -525,19 +525,19 @@ msgstr "Поменять токены местами"
 
 #: inhouse/swapcore/static/swap/swap.js:1859
 msgid "You can only swap into this direction from an asset you hold"
-msgstr "В этом направлении можно обменивать только с токена, который у тебя есть"
+msgstr "В этом направлении можно обменивать только с токена, который у вас есть"
 
 #: inhouse/swapcore/static/swap/swap.js:1929
 msgid "You hold nothing else to spend on this swap."
-msgstr "У тебя нет ничего другого, что можно потратить на этот обмен."
+msgstr "У вас нет ничего другого, что можно потратить на этот обмен."
 
 #: inhouse/swapcore/static/swap/swap.js:1946
 msgid "Select a token to pay with"
-msgstr "Выбери токен для оплаты"
+msgstr "Выберите токен для оплаты"
 
 #: inhouse/swapcore/static/swap/swap.js:1946
 msgid "Select a token to receive"
-msgstr "Выбери токен для получения"
+msgstr "Выберите токен для получения"
 
 #: inhouse/swapcore/static/swap/swap.js:2031
 msgid "At %(value)s% a swap can fill far below the price you were quoted."
@@ -546,7 +546,7 @@ msgstr "При %(value)s% обмен может пройти намного ни
 #: inhouse/swapcore/static/swap/swap.js:2037
 msgid ""
 "Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr "Ниже 0,1% большинство обменов не проходит до подтверждения, а комиссию ты платишь в любом случае."
+msgstr "Ниже 0,1% большинство обменов не проходит до подтверждения, а комиссию вы платите в любом случае."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"
@@ -554,4 +554,4 @@ msgstr "Скрыть"
 
 #: inhouse/swapcore/static/swap/swap.js:2370
 msgid "You hold no other assets to spend on a buy."
-msgstr "У тебя нет других токенов, которые можно потратить на покупку."
+msgstr "У вас нет других токенов, которые можно потратить на покупку."
