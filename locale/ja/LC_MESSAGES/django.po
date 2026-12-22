@@ -1350,12 +1350,12 @@ msgstr ""
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
 msgid "farm yield %(income)s, %(unpriced)s without a price"
-msgstr "ファーム利回り %(income)s、価格なし %(unpriced)s"
+msgstr "ファーム収益 %(income)s、価格なし %(unpriced)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 #, python-format
 msgid "farm yield %(income)s"
-msgstr "ファーム利回り %(income)s"
+msgstr "ファーム収益 %(income)s"
 
 #: inhouse/pnl/templates/pnl/_row.html:10
 #: inhouse/pnl/templates/pnl/_table.html:110

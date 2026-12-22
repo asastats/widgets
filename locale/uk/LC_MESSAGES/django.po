@@ -410,7 +410,7 @@ msgstr ""
 
 #: inhouse/alerts/templates/alerts/modal.html:55
 msgid "This iOS is too old for web alerts."
-msgstr "Ця версія iOS занадто стара для вебсповіщень."
+msgstr "Ця версія iOS занадто стара для вебалертів."
 
 #: inhouse/alerts/templates/alerts/modal.html:56
 msgid ""
@@ -1130,7 +1130,7 @@ msgstr "Встановлено тобою %(date)s"
 #: inhouse/pnl/templates/pnl/_asset.html:15
 #, python-format
 msgid "you paid %(amount)s %(currency)s"
-msgstr "ти заплатив %(amount)s %(currency)s"
+msgstr "сплачено %(amount)s %(currency)s"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid ""

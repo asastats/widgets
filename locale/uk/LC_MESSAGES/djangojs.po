@@ -446,11 +446,11 @@ msgstr "Котирування готове"
 
 #: inhouse/swapcore/static/swap/swap.js:1217
 msgid "Maximum sent"
-msgstr "Максимум надіслано"
+msgstr "Надішлеш щонайбільше"
 
 #: inhouse/swapcore/static/swap/swap.js:1219
 msgid "Minimum received"
-msgstr "Мінімум отримано"
+msgstr "Отримаєш щонайменше"
 
 #: inhouse/swapcore/static/swap/swap.js:1226
 msgid "Price impact"

@@ -815,7 +815,7 @@ msgstr[3] "Ваш тариф подписки позволяет оценива�
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group could not be loaded. Close and open it again to retry."
-msgstr "Не удалось загрузить эту группу. Закрой и открой её снова, чтобы повторить попытку."
+msgstr "Не удалось загрузить эту группу. Закройте и откройте её снова, чтобы повторить попытку."
 
 #: inhouse/nftgroups/templates/nftgroups/_items.html:9
 msgid "This group holds no NFTs on this page."
@@ -928,7 +928,7 @@ msgstr "События без цены"
 
 #: inhouse/pnl/display.py:382
 msgid "Each counts as zero; open the asset to see which."
-msgstr "Каждое считается нулём; открой токен, чтобы увидеть, какие именно."
+msgstr "Каждое считается нулём; откройте токен, чтобы увидеть, какие именно."
 
 #: inhouse/pnl/display.py:386
 #, python-format
@@ -1297,7 +1297,7 @@ msgstr "Нереализовано"
 msgid ""
 "Rewards paid by the farms and staking this asset was in, in %(paid_in)s: "
 "open those assets for the reward events. Already counted as their income."
-msgstr "Награды, выплаченные фермами и стейкингом, где был этот токен, в %(paid_in)s: открой эти токены, чтобы увидеть события наград. Они уже учтены как их доход."
+msgstr "Награды, выплаченные фермами и стейкингом, где был этот токен, в %(paid_in)s: откройте эти токены, чтобы увидеть события наград. Они уже учтены как их доход."
 
 #: inhouse/pnl/templates/pnl/_row.html:9
 msgid ""

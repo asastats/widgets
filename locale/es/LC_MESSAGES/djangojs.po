@@ -257,8 +257,7 @@ msgstr "Actualizar esta página en tiempo real"
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:528
 msgid ""
 "Reload this page about once a minute, waiting for a pause if you are reading"
-msgstr ""
-"Recargar esta página una vez por minuto, esperando una pausa si estás leyendo"
+msgstr "Recargar esta página más o menos una vez por minuto, esperando una pausa si estás leyendo"
 
 #: inhouse/liverefresh/static/liverefresh/liverefresh.js:611
 msgid "%(time)s left"
@@ -518,7 +517,7 @@ msgstr "Intercambio enviado: "
 
 #: inhouse/swapcore/static/swap/swap.js:1804
 msgid "Connect wallet to swap"
-msgstr "Conectar la billetera para intercambiar"
+msgstr "Conecta la billetera para intercambiar"
 
 #: inhouse/swapcore/static/swap/swap.js:1823
 msgid "Select"

@@ -3585,3 +3585,9 @@ that a contract rejects: "A failed Smart Contract call to an ApprovalProgram is 
 blockchain" (https://dev.algorand.co/concepts/smart-contracts/avm/), and a fee is taken only from what is written. The clause
 is gone, in English and in the 15 catalogues, where the first half stays as it was. An opt-in sent before the swap is a
 transaction of its own and does cost its fee.
+
+## locale/{es,ja,ru,uk}/LC_MESSAGES - eleven corrections (2026-12-22)
+
+"Maximum sent" and "Minimum received" in the Ukrainian swap panel said that the amounts had already moved ("Максимум надіслано"), and
+"farm yield" before an amount was a rate in Japanese. The others follow the glossary or the site's own texts; three Russian texts
+still had "ты". Edited without makemessages, compiled with `msgfmt --check-format`, not read by native speakers.
