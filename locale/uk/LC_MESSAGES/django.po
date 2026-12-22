@@ -1136,9 +1136,7 @@ msgstr "сплачено %(amount)s %(currency)s"
 msgid ""
 "What you paid for this deposit in total, instead of its market value on "
 "arrival"
-msgstr ""
-"Скільки ти загалом заплатив за цей депозит, замість його ринкової вартості "
-"на момент надходження"
+msgstr "Скільки загалом сплачено за цей депозит, замість його ринкової вартості на момент надходження"
 
 #: inhouse/pnl/templates/pnl/_asset.html:15
 msgid "Set cost"

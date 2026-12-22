@@ -3591,3 +3591,8 @@ transaction of its own and does cost its fee.
 "Maximum sent" and "Minimum received" in the Ukrainian swap panel said that the amounts had already moved ("Максимум надіслано"), and
 "farm yield" before an amount was a rate in Japanese. The others follow the glossary or the site's own texts; three Russian texts
 still had "ты". Edited without makemessages, compiled with `msgfmt --check-format`, not read by native speakers.
+
+## locale/uk/LC_MESSAGES/django.po - "What you paid" without a gender (2026-12-22)
+
+"Скільки ти загалом заплатив" on the field for an own cost assumed a man; "сплачено" does not. The website's texts about the same field
+changed on the same day. Edited without makemessages, not read by a native speaker.
