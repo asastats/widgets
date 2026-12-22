@@ -554,11 +554,8 @@ msgstr ""
 "À %(value)s %, un échange peut s'exécuter bien en dessous du prix coté."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
-"En dessous de 0,1 %, la plupart des échanges échouent avant confirmation, et "
-"tu paies quand même les frais."
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "En dessous de 0,1 %, la plupart des échanges échouent avant confirmation."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

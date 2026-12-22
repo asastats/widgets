@@ -555,11 +555,8 @@ msgstr ""
 "cotizado."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
-"Por debajo del 0,1 % la mayoría de los intercambios fallan antes de "
-"confirmarse, y pagas la comisión igualmente."
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "Por debajo del 0,1 % la mayoría de los intercambios fallan antes de confirmarse."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

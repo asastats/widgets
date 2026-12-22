@@ -3577,3 +3577,11 @@ The "Official URL" link used `asset.url`, which does not exist there, so its add
 before a marketplace's name and had been translated as a price in eleven languages; it is "Listed on" now, as on the site. The
 site's catalogues already had all six, so their translations were copied into the 15 here, by hand without makemessages.
 "Listed at" goes with the next makemessages.
+
+## inhouse/swapcore/static/swap/swap.js:slippageWarning - a failed swap costs no fee (2026-12-22)
+
+The advice under 0.1% ended with "and you pay the fee anyway". That is Ethereum's rule. On Algorand the node refuses a group
+that a contract rejects: "A failed Smart Contract call to an ApprovalProgram is not a valid transaction, thus not written to the
+blockchain" (https://dev.algorand.co/concepts/smart-contracts/avm/), and a fee is taken only from what is written. The clause
+is gone, in English and in the 15 catalogues, where the first half stays as it was. An opt-in sent before the swap is a
+transaction of its own and does cost its fee.

@@ -3586,6 +3586,7 @@ describe("slippage", () => {
   test("warns about a tolerance that costs the user either way", () => {
     expect(F.slippageWarning(0.5)).toBe("");
     expect(F.slippageWarning(0.05)).toContain("most swaps fail");
+    expect(F.slippageWarning(0.05)).not.toContain("fee"); // a failed swap costs none (logbook)
     expect(F.slippageWarning(5)).toContain("far below the price");
   });
   test("writes through to the hidden input the controller reads", () => {

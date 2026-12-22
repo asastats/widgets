@@ -552,11 +552,8 @@ msgstr ""
 "Bij %(value)s% kan een swap ver onder de opgegeven koers worden uitgevoerd."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
-"Onder 0,1% mislukken de meeste swaps voordat ze bevestigd zijn, en je "
-"betaalt de kosten toch."
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "Onder 0,1% mislukken de meeste swaps voordat ze bevestigd zijn."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

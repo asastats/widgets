@@ -541,11 +541,8 @@ msgstr ""
 "%(value)s% では、提示された価格を大きく下回って約定することがあります。"
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
-"0.1% 未満では、ほとんどのスワップが確定前に失敗し、それでも手数料はかかりま"
-"す。"
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "0.1% 未満では、ほとんどのスワップが確定前に失敗します。"
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

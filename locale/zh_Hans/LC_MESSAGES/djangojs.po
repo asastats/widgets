@@ -535,9 +535,8 @@ msgid "At %(value)s% a swap can fill far below the price you were quoted."
 msgstr "在 %(value)s% 时，兑换的成交价可能远低于你获得的报价。"
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr "低于 0.1% 时，大多数兑换会在确认前失败，而你仍需支付手续费。"
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "低于 0.1% 时，大多数兑换会在确认前失败。"
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

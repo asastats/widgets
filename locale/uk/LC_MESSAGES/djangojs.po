@@ -558,11 +558,8 @@ msgstr ""
 "котирували."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
-"Нижче 0,1% більшість обмінів не проходить до підтвердження, а комісію ти "
-"платиш однаково."
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "Нижче 0,1% більшість обмінів не проходить до підтвердження."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

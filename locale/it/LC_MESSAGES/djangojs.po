@@ -553,11 +553,8 @@ msgstr ""
 "ti è stato quotato."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
-"Sotto lo 0,1% la maggior parte degli swap fallisce prima della conferma, e "
-"paghi comunque la commissione."
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "Sotto lo 0,1% la maggior parte degli swap fallisce prima della conferma."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

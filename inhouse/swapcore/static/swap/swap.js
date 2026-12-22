@@ -2034,7 +2034,7 @@ function slippageWarning(value) {
     );
   }
   if (value > 0 && value < 0.1) {
-    return gettext("Below 0.1% most swaps fail before they confirm, and you pay the fee anyway.");
+    return gettext("Below 0.1% most swaps fail before they confirm.");
   }
   return "";
 }

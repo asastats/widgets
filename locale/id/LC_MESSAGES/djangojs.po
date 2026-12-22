@@ -544,11 +544,8 @@ msgstr ""
 "kepadamu."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
-"Di bawah 0,1% sebagian besar swap gagal sebelum dikonfirmasi, dan kamu tetap "
-"membayar biayanya."
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "Di bawah 0,1% sebagian besar swap gagal sebelum dikonfirmasi."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

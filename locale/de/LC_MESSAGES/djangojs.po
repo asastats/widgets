@@ -553,11 +553,8 @@ msgstr ""
 "werden."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
-"Unter 0,1 % scheitern die meisten Swaps vor der Bestätigung, und du zahlst "
-"die Gebühr trotzdem."
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "Unter 0,1 % scheitern die meisten Swaps vor der Bestätigung."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

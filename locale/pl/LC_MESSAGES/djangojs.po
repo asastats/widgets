@@ -552,11 +552,8 @@ msgid "At %(value)s% a swap can fill far below the price you were quoted."
 msgstr "Przy %(value)s% swap może zostać wykonany dużo poniżej podanej wyceny."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
-"Poniżej 0,1% większość swapów nie dochodzi do potwierdzenia, a opłatę i tak "
-"płacisz."
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "Poniżej 0,1% większość swapów nie dochodzi do potwierdzenia."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

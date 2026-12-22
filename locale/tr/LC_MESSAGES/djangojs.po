@@ -547,11 +547,8 @@ msgstr ""
 "gerçekleşebilir."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
-"%0,1'in altında çoğu swap onaylanmadan başarısız olur ve ücreti yine de "
-"ödersin."
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "%0,1'in altında çoğu swap onaylanmadan başarısız olur."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"

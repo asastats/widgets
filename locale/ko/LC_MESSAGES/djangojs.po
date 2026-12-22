@@ -536,11 +536,8 @@ msgid "At %(value)s% a swap can fill far below the price you were quoted."
 msgstr "%(value)s%에서는 스왑이 제시된 가격보다 훨씬 낮게 체결될 수 있어요."
 
 #: inhouse/swapcore/static/swap/swap.js:2037
-msgid ""
-"Below 0.1% most swaps fail before they confirm, and you pay the fee anyway."
-msgstr ""
-"0.1% 미만에서는 대부분의 스왑이 확정 전에 실패하며, 그래도 수수료는 내야 해"
-"요."
+msgid "Below 0.1% most swaps fail before they confirm."
+msgstr "0.1% 미만에서는 대부분의 스왑이 확정 전에 실패해요."
 
 #: inhouse/swapcore/static/swap/swap.js:2230
 msgid "Hide"
