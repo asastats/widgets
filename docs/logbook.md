@@ -3558,3 +3558,15 @@ Reported by the user in Croatian with EUR: every figure of a snapshot read "NaN 
 "Couldn't load this timestamp. Please try again." and, when taking an NFT out of a group would pass the page's limit,
 "A page can hold ... grouped NFTs." were not marked for translation. The second uses the string `addItem` already had;
 the first is new in all 15 catalogues, added by hand without makemessages, and not yet read by native readers.
+
+## inhouse/historic/templates/historic/assets.html - text from the chain is escaped (2026-12-22)
+
+The scaffold and the three batches were wrapped in `{% autoescape off %}`. Asset names, unit names, URLs, NFT titles and their
+traits come from the chain, so whoever makes an asset writes them. A 53-byte asset URL and a 31-byte name arrived as working
+HTML with htmx attributes: `<b hx-post=/accounts/logout/ hx-trigger=load>` would have logged the reader out. The site's CSP
+blocks scripts, not that. Nothing in the parts needed the switch: the charts' JSON goes through `json_script`, and no value is
+HTML. Old and new output were compared in English and French on the wire fixture, with an ampersand and an apostrophe in the
+names: only the escaping and the links below differ.
+
+The "Official URL" link used `asset.url`, which does not exist there, so its address was empty or a bare `https://`.
+`tests/test_escaping.py` covers both.

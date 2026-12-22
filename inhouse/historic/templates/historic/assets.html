@@ -34,7 +34,7 @@
 
   {% if item.info.url %}
   <dt>URL</dt>
-  <dd class="truncate"><a href="{% if item.info.url|slice:':4' != 'http' %}https://{% endif %}{{ asset.url }}" target="_blank" rel="noopener" title="{% translate "Official URL" %}">{{ item.info.url }}</a></dd>
+  <dd class="truncate"><a href="{% if item.info.url|slice:':4' != 'http' %}https://{% endif %}{{ item.info.url }}" target="_blank" rel="noopener" title="{% translate "Official URL" %}">{{ item.info.url }}</a></dd>
   {% endif %}
 </dl>
 {% endpartialdef asainfo %}
@@ -210,14 +210,14 @@
 {% endpartialdef notevalitem %}
 
 {% comment %} ---- STREAMED SECTION BATCHES (OOB append into the scaffold lists) ---- {% endcomment %}
-{% partialdef asa_batch %}{% autoescape off %}<div id="id-asa-list" hx-swap-oob="beforeend">{% for item in items %}{% if item.body %}{% partial asaitem %}{% endif %}{% endfor %}</div>{% endautoescape %}{% endpartialdef asa_batch %}
+{% partialdef asa_batch %}<div id="id-asa-list" hx-swap-oob="beforeend">{% for item in items %}{% if item.body %}{% partial asaitem %}{% endif %}{% endfor %}</div>{% endpartialdef asa_batch %}
 
-{% partialdef nft_batch %}{% autoescape off %}<div id="id-nft-list" hx-swap-oob="beforeend">{% for item in items %}{% partial nftitem %}{% endfor %}</div>{% endautoescape %}{% endpartialdef nft_batch %}
+{% partialdef nft_batch %}<div id="id-nft-list" hx-swap-oob="beforeend">{% for item in items %}{% partial nftitem %}{% endfor %}</div>{% endpartialdef nft_batch %}
 
-{% partialdef noteval_batch %}{% autoescape off %}<div id="id-noteval-list" hx-swap-oob="beforeend">{% for item in items %}{% partial notevalitem %}{% endfor %}</div>{% endautoescape %}{% endpartialdef noteval_batch %}
+{% partialdef noteval_batch %}<div id="id-noteval-list" hx-swap-oob="beforeend">{% for item in items %}{% partial notevalitem %}{% endfor %}</div>{% endpartialdef noteval_batch %}
 
 {% comment %} ---- SCAFFOLD (replaces #id-assets; carries charts + empty section lists) ---- {% endcomment %}
-{% partialdef scaffold %}{% autoescape off %}
+{% partialdef scaffold %}
 <div id="id-assets" hx-swap-oob="true" data-timestamp={{ timestamp }} data-label="{{ label }}">
 
   {{ asachart|json_script:"asachart" }}{{ nftchart|json_script:"nftchart" }}{{ ratiochart|json_script:"ratiochart" }}{{ distchart|json_script:"distchart" }}{{ consolidated|json_script:"consolidated" }}
@@ -329,4 +329,4 @@
   {% endif %}
 
 </div>
-{% endautoescape %}{% endpartialdef scaffold %}
+{% endpartialdef scaffold %}
