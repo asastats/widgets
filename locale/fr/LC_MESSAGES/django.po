@@ -2233,3 +2233,32 @@ msgstr "routeur intelligent"
 #: inhouse/swapcore/templates/swap/_swap_modal.html:66
 msgid "Change default router"
 msgstr "Changer le routeur par défaut"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Asset id"
+msgstr "ID du token"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Explorer"
+msgstr "Explorateur"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(amount)s from"
+msgstr "%(amount)s de"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "Description: %(description)s"
+msgstr "Description : %(description)s"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Listed on"
+msgstr "En vente sur"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(counter)s not evaluated"
+msgid_plural "%(counter)s not evaluated"
+msgstr[0] "%(counter)s non évalué"
+msgstr[1] "%(counter)s non évalués"

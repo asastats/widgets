@@ -2102,3 +2102,31 @@ msgstr "스마트 라우터"
 #: inhouse/swapcore/templates/swap/_swap_modal.html:66
 msgid "Change default router"
 msgstr "기본 라우터 변경"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Asset id"
+msgstr "토큰 ID"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Explorer"
+msgstr "탐색기"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(amount)s from"
+msgstr "%(amount)s개:"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "Description: %(description)s"
+msgstr "설명: %(description)s"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Listed on"
+msgstr "판매처:"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(counter)s not evaluated"
+msgid_plural "%(counter)s not evaluated"
+msgstr[0] "평가 안 됨 %(counter)s개"

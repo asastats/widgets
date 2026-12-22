@@ -20,7 +20,7 @@
 {% endcomment %}
 <span class="title">{{ item.info.name|escape }}</span>
 <dl class="asa-meta">
-  <dt class="asa-meta-hidden">{% if item.info.id != 0 %}Asset id{% else %}Explorer{% endif %}</dt>
+  <dt class="asa-meta-hidden">{% if item.info.id != 0 %}{% translate "Asset id" %}{% else %}{% translate "Explorer" %}{% endif %}</dt>
   <dd class="asa-meta-wide"><a href="{% if item.info.id != 0 %}{% explorer_url 'asset' item.info.id %}{% else %}{% explorer_base %}{% endif %}" target="_blank" title="{% explorer_name as explorer %}{% blocktranslate %}Show in {{ explorer }}{% endblocktranslate %}">{% if item.info.id != 0 %}{{ item.info.id }}{% else %}{% explorer_name %}{% endif %}</a>{% if item.info.id != 0 %}<span class="copy">&nbsp;&#128203;&nbsp;</span>{% endif %}</dd>
 
   <dt>{% translate "Unit name" %}</dt>
@@ -84,7 +84,7 @@
 {% comment %} NFT {% endcomment %}
 {% partialdef nftheader %}
 <div class="nftleft">
-  <span>&nbsp;{{ item.header.amount }}&nbsp;from&nbsp;</span><span class="unit">{{ item.header.label|escape }}</span>&nbsp;&nbsp;
+  <span>&nbsp;{% blocktranslate with amount=item.header.amount %}{{ amount }} from{% endblocktranslate %}&nbsp;</span><span class="unit">{{ item.header.label|escape }}</span>&nbsp;&nbsp;
 </div>
 <div class="nftmid">
   {% for elem in item.body %}
@@ -127,7 +127,7 @@
 {% if nft.asset.desc %}
   <div class="nft-description">
     <div>
-      Description: {% autoescape on %}{{ nft.asset.desc }}{% endautoescape %}
+      {% autoescape on %}{% blocktranslate with description=nft.asset.desc %}Description: {{ description }}{% endblocktranslate %}{% endautoescape %}
     </div>
   </div>
 {% endif %}
@@ -136,7 +136,7 @@
 {% partialdef nftprogram %}
 <div class="asa-program">
   <div><small><sub>BETA</sub></small> {% translate "Estimated value" %}: <span class="val" data-val="{{ nft.value|unlocalize }}">{{ nft.value|floatformat:'2g' }} ALGO</span></div>
-  {% if nft.url %}<div>{% if nft.type == "Amount" %}{% translate "Listed at" %} {% endif %}<a href="{{ nft.url }}" target="_blank" title="{% blocktranslate with name=nft.name %}Go to {{ name }} page{% endblocktranslate %}">{{ nft.name }}</a></div>{% endif %}
+  {% if nft.url %}<div>{% if nft.type == "Amount" %}{% translate "Listed on" %} {% endif %}<a href="{{ nft.url }}" target="_blank" title="{% blocktranslate with name=nft.name %}Go to {{ name }} page{% endblocktranslate %}">{{ nft.name }}</a></div>{% endif %}
   <div><span{% if nft.type == "Balance" %} class="balance"{% endif %}>{{ nft.type }}</span>: {{ nft.amount }} {{ item.info.unit }}</div>
 </div>
 {% endpartialdef nftprogram %}
@@ -320,7 +320,7 @@
   {% if data.noteval %}
   <div class="notevalsec section-list">
       <details>
-        <summary class="item-header">{{ data.noteval|length }} not evaluated</summary>
+        <summary class="item-header">{% blocktranslate count counter=data.noteval|length %}{{ counter }} not evaluated{% plural %}{{ counter }} not evaluated{% endblocktranslate %}</summary>
         <div class="item-body">
           <div id="id-noteval-list"></div>
         </div>

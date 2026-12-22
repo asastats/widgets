@@ -2240,3 +2240,33 @@ msgstr "pametni usmjerivač"
 #: inhouse/swapcore/templates/swap/_swap_modal.html:66
 msgid "Change default router"
 msgstr "Promijeni zadani usmjerivač"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Asset id"
+msgstr "ID tokena"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Explorer"
+msgstr "Preglednik blokova"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(amount)s from"
+msgstr "%(amount)s iz"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "Description: %(description)s"
+msgstr "Opis: %(description)s"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Listed on"
+msgstr "Izlistano na"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(counter)s not evaluated"
+msgid_plural "%(counter)s not evaluated"
+msgstr[0] "Neprocijenjeno: %(counter)s"
+msgstr[1] "Neprocijenjeno: %(counter)s"
+msgstr[2] "Neprocijenjeno: %(counter)s"

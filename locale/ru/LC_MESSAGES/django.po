@@ -2063,3 +2063,34 @@ msgstr "умный маршрутизатор"
 #: inhouse/swapcore/templates/swap/_swap_modal.html:66
 msgid "Change default router"
 msgstr "Изменить маршрутизатор по умолчанию"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Asset id"
+msgstr "ID токена"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Explorer"
+msgstr "Эксплорер"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(amount)s from"
+msgstr "%(amount)s шт.:"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "Description: %(description)s"
+msgstr "Описание: %(description)s"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Listed on"
+msgstr "Выставлено на"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(counter)s not evaluated"
+msgid_plural "%(counter)s not evaluated"
+msgstr[0] "Не оценено: %(counter)s"
+msgstr[1] "Не оценено: %(counter)s"
+msgstr[2] "Не оценено: %(counter)s"
+msgstr[3] "Не оценено: %(counter)s"

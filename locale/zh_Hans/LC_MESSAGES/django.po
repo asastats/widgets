@@ -2061,3 +2061,31 @@ msgstr "智能路由"
 #: inhouse/swapcore/templates/swap/_swap_modal.html:66
 msgid "Change default router"
 msgstr "更改默认路由"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Asset id"
+msgstr "代币 ID"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Explorer"
+msgstr "区块浏览器"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(amount)s from"
+msgstr "%(amount)s 来自"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "Description: %(description)s"
+msgstr "描述：%(description)s"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Listed on"
+msgstr "挂单于"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(counter)s not evaluated"
+msgid_plural "%(counter)s not evaluated"
+msgstr[0] "%(counter)s 个未评估"

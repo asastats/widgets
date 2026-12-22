@@ -2169,3 +2169,32 @@ msgstr "akıllı yönlendirici"
 #: inhouse/swapcore/templates/swap/_swap_modal.html:66
 msgid "Change default router"
 msgstr "Varsayılan yönlendiriciyi değiştir"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Asset id"
+msgstr "Token ID"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Explorer"
+msgstr "Blok gezgini"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(amount)s from"
+msgstr "%(amount)s adet:"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "Description: %(description)s"
+msgstr "Açıklama: %(description)s"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Listed on"
+msgstr "Satışta:"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(counter)s not evaluated"
+msgid_plural "%(counter)s not evaluated"
+msgstr[0] "Değerlendirilmeyen: %(counter)s"
+msgstr[1] "Değerlendirilmeyen: %(counter)s"

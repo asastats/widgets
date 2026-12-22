@@ -2130,3 +2130,31 @@ msgstr "スマートルーター"
 #: inhouse/swapcore/templates/swap/_swap_modal.html:66
 msgid "Change default router"
 msgstr "既定のルーターを変更"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Asset id"
+msgstr "トークン ID"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Explorer"
+msgstr "エクスプローラー"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(amount)s from"
+msgstr "%(amount)s 点："
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "Description: %(description)s"
+msgstr "説明：%(description)s"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Listed on"
+msgstr "出品先："
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(counter)s not evaluated"
+msgid_plural "%(counter)s not evaluated"
+msgstr[0] "未評価 %(counter)s 件"

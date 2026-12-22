@@ -2209,3 +2209,32 @@ msgstr "smart router"
 #: inhouse/swapcore/templates/swap/_swap_modal.html:66
 msgid "Change default router"
 msgstr "Standaardrouter wijzigen"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Asset id"
+msgstr "Token-id"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Explorer"
+msgstr "Explorer"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(amount)s from"
+msgstr "%(amount)s van"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "Description: %(description)s"
+msgstr "Beschrijving: %(description)s"
+
+#: inhouse/historic/templates/historic/assets.html
+msgid "Listed on"
+msgstr "Te koop op"
+
+#: inhouse/historic/templates/historic/assets.html
+#, python-format
+msgid "%(counter)s not evaluated"
+msgid_plural "%(counter)s not evaluated"
+msgstr[0] "%(counter)s niet gewaardeerd"
+msgstr[1] "%(counter)s niet gewaardeerd"

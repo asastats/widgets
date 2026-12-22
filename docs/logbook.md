@@ -3570,3 +3570,10 @@ names: only the escaping and the links below differ.
 
 The "Official URL" link used `asset.url`, which does not exist there, so its address was empty or a bare `https://`.
 `tests/test_escaping.py` covers both.
+
+## inhouse/historic/templates/historic/assets.html - five texts left in English (2026-12-22)
+
+"Asset id", "Explorer", "... from", "Description:" and "... not evaluated" were not marked for translation. "Listed at" stood
+before a marketplace's name and had been translated as a price in eleven languages; it is "Listed on" now, as on the site. The
+site's catalogues already had all six, so their translations were copied into the 15 here, by hand without makemessages.
+"Listed at" goes with the next makemessages.
