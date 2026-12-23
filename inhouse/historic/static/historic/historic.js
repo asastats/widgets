@@ -59,6 +59,8 @@ function mainHistoric() {
   $(".historic-progress").prop("hidden", false);
   // The candles' dates, which Luxon writes in the browser's language otherwise.
   if (typeof luxon !== "undefined") luxon.Settings.defaultLocale = pageLocale();
+  // Once per page: consolidated.js fills `chartDatasets` again with every snapshot.
+  ChartTheme.follow(chartDatasets);
   // Nothing to construct: the disclosures are native <details>, the
   // confirmation is a native <dialog>, and the tabs follow the same shape as
   // the login dialog's (static/js/authmodal.js) -- anchors carrying

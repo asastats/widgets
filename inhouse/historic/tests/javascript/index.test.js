@@ -8,6 +8,8 @@ const jquery = require("../../static/historic/jquery-2.2.4.min.js");
 window.$ = jquery;
 // Mock external plugins and globals
 window.mainConsolidated = jest.fn();
+window.ChartTheme = { follow: jest.fn() };
+window.chartDatasets = {}; // consolidated.js
 window.scrollToView = jest.fn(() => true);
 window.htmx = { trigger: jest.fn() };
 // `window.setTotalCharts = jest.fn()` used to sit here. It stubbed a function
@@ -100,6 +102,12 @@ describe("SECTION: Initialization", function () {
     // tests below.
     expect($._data($(".historic-tabs")[0], "events").click).toBeDefined();
     expect($._data($(".historic-tabs")[0], "events").click).toHaveLength(1);
+  });
+  it("mainHistoric draws the charts in the reader's theme", function () {
+    window.ChartTheme.follow.mockClear();
+    historic.mainHistoric();
+    expect(window.ChartTheme.follow).toHaveBeenCalledTimes(1);
+    expect(window.ChartTheme.follow).toHaveBeenCalledWith(window.chartDatasets);
   });
   it("resetHistoric rebinds events and runs view setup", function () {
     document.body.innerHTML += '<div id="id-assets" data-label="ALGO"></div>';

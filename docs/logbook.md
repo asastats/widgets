@@ -3596,3 +3596,9 @@ still had "ты". Edited without makemessages, compiled with `msgfmt --check-for
 
 "Скільки ти загалом заплатив" on the field for an own cost assumed a man; "сплачено" does not. The website's texts about the same field
 changed on the same day. Edited without makemessages, not read by a native speaker.
+
+## inhouse/historic/templates/historic/index.html, static/historic/historic.js - charts in the theme's colours (2026-12-23)
+
+The page loads the website's `js/charttheme.js` before `js/consolidated.js`, which needs it since the same day. `mainHistoric` calls
+`ChartTheme.follow` once, because `mainConsolidated` runs again with every snapshot and would add an observer each time. The text and
+grid lines of the bars and candles follow the theme too; the colours of their data come from the engine and stay.
